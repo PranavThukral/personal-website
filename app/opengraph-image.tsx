@@ -1,13 +1,9 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Pranav Thukral, Waterloo CS/BBA";
+export const alt =
+  "Pranav Thukral — CS + Business at Waterloo. Engineering, business, and things I've built.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const rows = [
-  { label: "Waterloo National Mathematics Scholarship", figure: "$20,000" },
-  { label: "Less incident lookup time, SWE @ RBC", figure: "68%" },
-];
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -19,36 +15,50 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          padding: "64px 72px",
-          background: "#fcfdfb",
-          color: "#10231a",
+          background: "#ffffff",
+          color: "#1c2125",
+          padding: "56px 64px",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 112, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>
-            Pranav Thukral
-          </div>
-          <div style={{ display: "flex", marginTop: 20, fontSize: 32, color: "#4c5f55" }}>
-            Computer Science and Business Administration, Waterloo
-          </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: "1px solid #e0e3e7",
+            paddingBottom: 28,
+          }}
+        >
+          <span style={{ fontSize: 28 }}>Pranav Thukral</span>
+          <span style={{ fontSize: 20, color: "#545a61" }}>
+            pranavthukral.com
+          </span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", borderTop: "2px solid #10231a", borderBottom: "6px solid #10231a" }}>
-          {rows.map((row, i) => (
-            <div
-              key={row.label}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: "18px 20px",
-                background: i % 2 === 0 ? "#eaf2ec" : "#fcfdfb",
-                fontSize: 32,
-              }}
-            >
-              <div style={{ display: "flex" }}>{row.label}</div>
-              <div style={{ display: "flex", fontSize: 52, fontWeight: 800 }}>{row.figure}</div>
-            </div>
-          ))}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            fontSize: 72,
+            letterSpacing: -3,
+            lineHeight: 1.15,
+          }}
+        >
+          <span>CS + Business</span>
+          <span style={{ color: "#545a61" }}>at Waterloo.</span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "1px solid #e0e3e7",
+            paddingTop: 24,
+            color: "#545a61",
+            fontSize: 21,
+          }}
+        >
+          <span>Engineering, business, and things I’ve built.</span>
+          <span>↗</span>
         </div>
       </div>
     ),
