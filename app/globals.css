@@ -34,7 +34,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.65;
+  opacity: 1;
 }
 .ambient-background canvas {
   display: block;
@@ -262,7 +262,7 @@ ul {
 }
 .section-heading h2 {
   font-family: var(--font-sans), Arial, sans-serif;
-  font-weight: 550;
+  font-weight: 600;
   font-size: 22px;
   letter-spacing: -0.035em;
   line-height: 1.2;
@@ -319,7 +319,7 @@ ul {
   font-size: 18px;
   line-height: 1.3;
   letter-spacing: -0.025em;
-  font-weight: 550;
+  font-weight: 600;
 }
 .entry-role {
   color: var(--secondary);
@@ -414,12 +414,13 @@ ul {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 27px;
   font-style: italic;
+  font-weight: 500;
   line-height: 1.25;
   margin-bottom: 30px;
 }
 .contact-intro h2 {
   font-size: 24px;
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.4;
 }
@@ -429,7 +430,7 @@ ul {
 .small-detail h3 {
   font-size: 14px;
   margin-bottom: 14px;
-  font-weight: 550;
+  font-weight: 600;
 }
 .interest-list {
   display: flex;
@@ -636,6 +637,7 @@ ul {
 .article-facts dt,
 .article-abstract h2 {
   font-size: 14px;
+  font-weight: 650;
   margin-bottom: 6px;
 }
 .article-facts dd {
@@ -661,6 +663,7 @@ ul {
 .article-body h2 {
   color: var(--foreground);
   font-size: 22px;
+  font-weight: 600;
   line-height: 1.3;
   margin-bottom: 20px;
   letter-spacing: -0.025em;

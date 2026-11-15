@@ -23,29 +23,44 @@ export function AmbientBackground() {
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      context.font = "11px ui-monospace, monospace";
+      const responsive = finePointer.matches && !reducedMotion.matches;
+      if (responsive && pointer.x > -500) {
+        const glow = context.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          0,
+          pointer.x,
+          pointer.y,
+          240,
+        );
+        glow.addColorStop(0, "rgba(170, 192, 208, 0.20)");
+        glow.addColorStop(0.4, "rgba(195, 211, 222, 0.11)");
+        glow.addColorStop(1, "rgba(220, 230, 238, 0)");
+        context.fillStyle = glow;
+        context.fillRect(pointer.x - 240, pointer.y - 240, 480, 480);
+      }
+      context.font = "12px ui-monospace, monospace";
       context.textAlign = "center";
       for (let column = 0; column < Math.ceil(width / 56); column++) {
         for (let row = 0; row < Math.ceil(height / 48); row++) {
           const seed = ((column * 73856093) ^ (row * 19349663)) >>> 0;
-          if (seed % 4 !== 0) continue;
           const x = column * 56 + 24 + (seed % 13);
           const y =
             (row * 48 + (seed % 29) + elapsed * (3 + (seed % 5))) %
             (height + 24);
           const distance = Math.hypot(x - pointer.x, y - pointer.y);
-          const response =
-            finePointer.matches && !reducedMotion.matches
-              ? Math.max(0, 1 - distance / 170)
-              : 0;
-          context.fillStyle = `rgba(60, 70, 80, ${0.035 + response * 0.16})`;
+          const response = responsive ? Math.max(0, 1 - distance / 220) : 0;
+          // Keep the page quiet at rest; the full character field appears near the pointer.
+          const alpha = (seed % 4 === 0 ? 0.045 : 0) + response * 0.3;
+          if (alpha < 0.005) continue;
+          context.fillStyle = `rgba(60, 70, 80, ${alpha})`;
           context.fillText(characters[seed % characters.length], x, y);
         }
       }
     };
 
     const tick = (time: number) => {
-      if (time - lastDraw >= 50) {
+      if (time - lastDraw >= 1000 / 30) {
         elapsed += Math.min(time - lastDraw, 100) / 1000;
         lastDraw = time;
         draw();

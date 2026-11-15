@@ -1,0 +1,243 @@
+.artwork {
+  isolation: isolate;
+  overflow: hidden;
+  background: #101b19;
+  container-type: inline-size;
+}
+
+.artwork::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.075;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+.artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 54%, rgb(0 0 0 / 14%));
+  box-shadow: inset 0 0 70px rgb(0 0 0 / 12%);
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contour {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgb(255 255 255 / 11%);
+}
+
+.mainWindow {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: clamp(5px, 1.2cqw, 10px);
+  background: #f4f5f2;
+  box-shadow:
+    0 24px 55px rgb(0 0 0 / 42%),
+    0 2px 8px rgb(0 0 0 / 16%);
+  transform-origin: center;
+}
+
+.windowChrome {
+  height: clamp(10px, 2.8cqw, 22px);
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0 1.7cqw;
+  background: #e5e8e4;
+  border-bottom: 1px solid rgb(34 45 39 / 8%);
+}
+
+.windowChrome span {
+  display: block;
+  width: clamp(2px, 0.6cqw, 5px);
+  height: clamp(2px, 0.6cqw, 5px);
+  border-radius: 50%;
+  background: #a9b1a9;
+}
+
+.windowChrome i {
+  display: block;
+  width: 28%;
+  height: 35%;
+  border-radius: 2px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgb(255 255 255 / 45%);
+}
+
+.mainScreenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.detailWindow {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: clamp(4px, 1.2cqw, 10px);
+  background: #f7f8f5;
+  box-shadow:
+    0 18px 45px rgb(0 0 0 / 32%),
+    0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.detailScreenshot {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.pitch {
+  background: #10251d;
+}
+
+.pitch .light {
+  background:
+    radial-gradient(
+      ellipse at 72% 80%,
+      rgb(121 161 105 / 45%),
+      transparent 64%
+    ),
+    radial-gradient(ellipse at 15% 0%, rgb(229 226 181 / 17%), transparent 60%);
+}
+
+.pitch .contour {
+  width: 80%;
+  height: 130%;
+  left: 42%;
+  top: -29%;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 44px rgb(181 214 158 / 5%);
+}
+
+.pitch .mainWindow {
+  width: 83%;
+  left: 5%;
+  top: 14%;
+  transform: perspective(1100px) rotateX(9deg) rotateY(-13deg) rotateZ(-5deg);
+}
+
+.pitch .detailWindow {
+  width: 31%;
+  right: 4%;
+  bottom: 7%;
+  transform: perspective(900px) rotateY(-7deg) rotateZ(4deg);
+}
+
+.banking {
+  background: #0e1927;
+}
+
+.banking .light {
+  background:
+    radial-gradient(ellipse at 18% 78%, rgb(63 127 135 / 42%), transparent 62%),
+    radial-gradient(ellipse at 90% 10%, rgb(95 114 151 / 20%), transparent 60%);
+}
+
+.banking .contour {
+  width: 110%;
+  height: 44%;
+  left: -14%;
+  bottom: -4%;
+  border-color: rgb(123 202 195 / 17%);
+  transform: rotate(-14deg);
+}
+
+.banking .mainWindow {
+  width: 76%;
+  left: 4%;
+  top: 15%;
+  transform: perspective(1100px) rotateX(8deg) rotateY(11deg) rotateZ(-5deg);
+}
+
+.banking .detailWindow {
+  width: 34%;
+  right: 5%;
+  top: 30%;
+  transform: perspective(900px) rotateY(-8deg) rotateZ(4deg);
+}
+
+.threadline {
+  background: #181c32;
+}
+
+.threadline .light {
+  background:
+    radial-gradient(
+      ellipse at 75% 24%,
+      rgb(124 130 187 / 42%),
+      transparent 63%
+    ),
+    radial-gradient(ellipse at 10% 88%, rgb(93 156 151 / 26%), transparent 62%);
+}
+
+.threadline .contour {
+  width: 86%;
+  height: 94%;
+  left: -27%;
+  top: 2%;
+  border-radius: 50%;
+  border-color: rgb(192 188 229 / 14%);
+  transform: rotate(33deg);
+}
+
+.threadline .mainWindow {
+  width: 86%;
+  right: -1%;
+  top: 13%;
+  transform: perspective(1100px) rotateX(8deg) rotateY(-10deg) rotateZ(5deg);
+}
+
+.threadline .windowChrome {
+  background: #273c49;
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
+
+.threadline .windowChrome span {
+  background: #71838d;
+}
+
+.threadline .windowChrome i {
+  background: rgb(255 255 255 / 10%);
+}
+
+.threadline .detailWindow {
+  width: 31%;
+  left: 5%;
+  bottom: 8%;
+  transform: perspective(900px) rotateY(7deg) rotateZ(-4deg);
+}
+
+@media (max-width: 700px) {
+  .mainWindow {
+    box-shadow: 0 13px 25px rgb(0 0 0 / 36%);
+  }
+
+  .detailWindow {
+    box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
+  }
+}
+
+@media print {
+  .artwork {
+    print-color-adjust: exact;
+  }
+}

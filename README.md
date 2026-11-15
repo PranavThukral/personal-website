@@ -20,6 +20,7 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 - `app/globals.css`: layout, typography, responsive styles, and reduced-motion/print support.
 - `app/components/scroll-rail.tsx`: section navigation with the current section marked while scrolling.
 - `app/components/ambient-background.tsx`: a sparse character backdrop with a subtle cursor response. Animation pauses in hidden tabs and stays still for reduced motion and touch devices.
+- `app/components/project-artwork.tsx` and its CSS module: art-directed project covers built from the original screenshots, with perspective, real UI crops, lighting, and grain. No generated or redrawn product UI.
 - `public/shots/`: project screenshots. `public/resume.pdf`: linked résumé.
 
 The contact form opens a prefilled draft in the visitor's email app. It does not submit to a server or claim to send an email. No credentials or external mail service are required.

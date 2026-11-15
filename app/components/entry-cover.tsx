@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Entry } from "../portfolio";
+import { ProjectArtwork } from "./project-artwork";
 
 export function EntryCover({
   entry,
@@ -8,6 +9,10 @@ export function EntryCover({
   entry: Entry;
   article?: boolean;
 }) {
+  if (entry.kind === "projects") {
+    return <ProjectArtwork entry={entry} article={article} />;
+  }
+
   if (entry.image) {
     return (
       <div
@@ -58,7 +63,6 @@ export function EntryCover({
       )}
       <div className="cover-bottomline">
         <span>{entry.subtitle}</span>
-        <span>↗</span>
       </div>
     </div>
   );
