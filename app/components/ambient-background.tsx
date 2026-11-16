@@ -1,124 +1,131 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./ambient-background.module.css";
 
-// A small, decorative canvas. Pointer movement stays outside React's render loop.
+const SPOTLIGHT_SIZE = 440;
+const characters = "01{}[]/;:+=";
+
+function glyphs(
+  columns: number,
+  rows: number,
+  opacity: number,
+  sparse = false,
+) {
+  let markup = "";
+  for (let column = 0; column < columns; column++) {
+    for (let row = 0; row < rows; row++) {
+      const seed = ((column * 73856093) ^ (row * 19349663)) >>> 0;
+      if (sparse && seed % 4 !== 0) continue;
+      markup += `<text x="${column * 56 + 24 + (seed % 13)}" y="${row * 48 + 14 + (seed % 23)}" opacity="${opacity}">${characters[seed % characters.length]}</text>`;
+    }
+  }
+  return markup;
+}
+
+function imageUrl(markup: string) {
+  return `url("data:image/svg+xml,${encodeURIComponent(markup)}")`;
+}
+
+// Both textures are constant, small images. Moving the spotlight does not redraw
+// characters, gradients, or a viewport-sized canvas.
+const fieldStyle = {
+  backgroundImage: imageUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="336" height="288"><g fill="#3c4650" font-family="monospace" font-size="12" text-anchor="middle">${glyphs(6, 6, 0.045, true)}</g></svg>`,
+  ),
+};
+
+const spotlightStyle = {
+  backgroundImage: imageUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440"><defs><radialGradient id="glow"><stop stop-color="#aac0d0" stop-opacity=".20"/><stop offset=".4" stop-color="#c3d3de" stop-opacity=".11"/><stop offset="1" stop-color="#dce6ee" stop-opacity="0"/></radialGradient><radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="reveal"><circle cx="220" cy="220" r="220" fill="url(#fade)"/></mask></defs><circle cx="220" cy="220" r="220" fill="url(#glow)"/><g mask="url(#reveal)" fill="#3c4650" font-family="monospace" font-size="12" text-anchor="middle">${glyphs(8, 9, 0.3)}</g></svg>`,
+  ),
+};
+
 export function AmbientBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
+    const spotlight = spotlightRef.current;
+    if (!spotlight) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const pointer = { x: -1000, y: -1000 };
-    const characters = "01{}[]<>/;:+=";
-    let width = 0;
-    let height = 0;
     let frame = 0;
-    let lastDraw = 0;
-    let elapsed = 0;
+    let x = 0;
+    let y = 0;
+    let renderedX = Number.NaN;
+    let renderedY = Number.NaN;
+    let visible = false;
+    let focused = document.hasFocus();
 
-    const draw = () => {
-      context.clearRect(0, 0, width, height);
-      const responsive = finePointer.matches && !reducedMotion.matches;
-      if (responsive && pointer.x > -500) {
-        const glow = context.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          240,
-        );
-        glow.addColorStop(0, "rgba(170, 192, 208, 0.20)");
-        glow.addColorStop(0.4, "rgba(195, 211, 222, 0.11)");
-        glow.addColorStop(1, "rgba(220, 230, 238, 0)");
-        context.fillStyle = glow;
-        context.fillRect(pointer.x - 240, pointer.y - 240, 480, 480);
-      }
-      context.font = "12px ui-monospace, monospace";
-      context.textAlign = "center";
-      for (let column = 0; column < Math.ceil(width / 56); column++) {
-        for (let row = 0; row < Math.ceil(height / 48); row++) {
-          const seed = ((column * 73856093) ^ (row * 19349663)) >>> 0;
-          const x = column * 56 + 24 + (seed % 13);
-          const y =
-            (row * 48 + (seed % 29) + elapsed * (3 + (seed % 5))) %
-            (height + 24);
-          const distance = Math.hypot(x - pointer.x, y - pointer.y);
-          const response = responsive ? Math.max(0, 1 - distance / 220) : 0;
-          // Keep the page quiet at rest; the full character field appears near the pointer.
-          const alpha = (seed % 4 === 0 ? 0.045 : 0) + response * 0.3;
-          if (alpha < 0.005) continue;
-          context.fillStyle = `rgba(60, 70, 80, ${alpha})`;
-          context.fillText(characters[seed % characters.length], x, y);
-        }
-      }
-    };
+    const enabled = () =>
+      finePointer.matches &&
+      !reducedMotion.matches &&
+      !document.hidden &&
+      focused;
 
-    const tick = (time: number) => {
-      if (time - lastDraw >= 1000 / 30) {
-        elapsed += Math.min(time - lastDraw, 100) / 1000;
-        lastDraw = time;
-        draw();
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    const configure = () => {
+    const hide = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      lastDraw = performance.now();
-      draw();
-      if (!reducedMotion.matches && finePointer.matches && !document.hidden)
-        frame = requestAnimationFrame(tick);
+      if (visible) spotlight.style.opacity = "0";
+      visible = false;
     };
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      draw();
+    const paint = () => {
+      frame = 0;
+      if (!enabled()) return hide();
+      spotlight.style.transform = `translate3d(${x - SPOTLIGHT_SIZE / 2}px, ${y - SPOTLIGHT_SIZE / 2}px, 0)`;
+      if (!visible) spotlight.style.opacity = "1";
+      renderedX = x;
+      renderedY = y;
+      visible = true;
     };
     const move = (event: PointerEvent) => {
-      if (finePointer.matches && event.pointerType !== "touch") {
-        pointer.x = event.clientX;
-        pointer.y = event.clientY;
-      }
+      if (event.pointerType === "touch" || !enabled()) return;
+      x = Math.round(event.clientX);
+      y = Math.round(event.clientY);
+      if (visible && x === renderedX && y === renderedY) return;
+      if (!frame) frame = requestAnimationFrame(paint);
     };
     const leave = (event: PointerEvent) => {
-      if (!event.relatedTarget) {
-        pointer.x = -1000;
-        pointer.y = -1000;
-      }
+      if (!event.relatedTarget) hide();
+    };
+    const blur = () => {
+      focused = false;
+      hide();
+    };
+    const focus = () => {
+      focused = true;
     };
 
-    resize();
-    configure();
-    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerout", leave, { passive: true });
-    document.addEventListener("visibilitychange", configure);
-    reducedMotion.addEventListener("change", configure);
-    finePointer.addEventListener("change", configure);
+    window.addEventListener("pointercancel", hide, { passive: true });
+    window.addEventListener("blur", blur);
+    window.addEventListener("focus", focus);
+    document.addEventListener("visibilitychange", hide);
+    reducedMotion.addEventListener("change", hide);
+    finePointer.addEventListener("change", hide);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      hide();
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerout", leave);
-      document.removeEventListener("visibilitychange", configure);
-      reducedMotion.removeEventListener("change", configure);
-      finePointer.removeEventListener("change", configure);
+      window.removeEventListener("pointercancel", hide);
+      window.removeEventListener("blur", blur);
+      window.removeEventListener("focus", focus);
+      document.removeEventListener("visibilitychange", hide);
+      reducedMotion.removeEventListener("change", hide);
+      finePointer.removeEventListener("change", hide);
     };
   }, []);
 
   return (
     <div className="ambient-background" aria-hidden="true">
-      <canvas ref={canvasRef} />
+      <div className={styles.field} style={fieldStyle} />
+      <div
+        ref={spotlightRef}
+        className={styles.spotlight}
+        style={spotlightStyle}
+      />
     </div>
   );
 }
