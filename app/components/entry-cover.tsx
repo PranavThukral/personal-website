@@ -39,28 +39,30 @@ export function EntryCover({
       aria-hidden="true"
     >
       <div className="cover-topline">
-        <span>
-          {entry.cover === "rbc" ? "Engineering" : "Research & strategy"}
-        </span>
         <span>{entry.cover === "rbc" ? "Summer 2026" : "2025 – 2026"}</span>
       </div>
-      {entry.cover === "rbc" ? (
-        <Image
-          className="rbc-logo"
-          src="/logos/rbc.svg"
-          width={96}
-          height={128}
-          alt=""
-        />
-      ) : (
-        <Image
-          className="foes-logo"
-          src="/logos/foes.svg"
-          width={240}
-          height={90}
-          alt=""
-        />
-      )}
+      <div className="brand-orbit" />
+      <div className="brand-orbit brand-orbit-inner" />
+      <div className="brand-grid" />
+      <div className="brand-mark">
+        {entry.cover === "rbc" ? (
+          <Image
+            className="rbc-logo"
+            src="/logos/rbc.svg"
+            width={96}
+            height={128}
+            alt=""
+          />
+        ) : (
+          <Image
+            className="foes-logo"
+            src="/logos/foes.svg"
+            width={240}
+            height={90}
+            alt=""
+          />
+        )}
+      </div>
       <div className="cover-bottomline">
         <span>{entry.subtitle}</span>
       </div>

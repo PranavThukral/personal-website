@@ -25,6 +25,7 @@ export type Entry = {
   imageAlt?: string;
   cover?: "rbc" | "foes";
   link?: { label: string; href: string };
+  repository?: string;
   facts: { label: string; value: string }[];
   sections: ArticleSection[];
 };
@@ -101,7 +102,8 @@ export const projects: Entry[] = [
     kind: "projects",
     title: "The Pitch Deck",
     subtitle: "Founder & developer",
-    summary: "Matching students with opportunities worth applying to.",
+    summary:
+      "A student opportunity platform bringing competitions and programs in business, medicine, and engineering into one place. A personalized finder and AI assistant help students turn a long list of possibilities into a shortlist worth applying to.",
     period: "Aug 2025 – present",
     tools: ["Next.js", "TypeScript", "Sheets API", "LLM"],
     image: "/shots/pitch-deck.jpg",
@@ -111,6 +113,7 @@ export const projects: Entry[] = [
       label: "Visit The Pitch Deck",
       href: "https://www.thepitchdeck.ca",
     },
+    repository: "https://github.com/PranavThukral/PitchDeck",
     facts: [
       { label: "Role", value: "Founder & developer" },
       { label: "Timeline", value: "August 2025 – present" },
@@ -121,15 +124,71 @@ export const projects: Entry[] = [
       {
         title: "Finding the right opportunity",
         paragraphs: [
-          "The Pitch Deck helps students find opportunities worth applying to. It brings together opportunities across business, medicine, and engineering, with a scoring algorithm that ranks matches for each student.",
-          "I founded the platform in August 2025 and built it with Next.js, TypeScript, the Sheets API, and an LLM integration. It now receives more than 2,000 monthly visits.",
+          "Finding a competition or program often means jumping between school newsletters, organization websites, and scattered lists. I founded The Pitch Deck in August 2025 to bring those opportunities into one place, with dedicated collections for business, medicine, and engineering.",
+          "Students can browse opportunities directly or use the personalized finder. A short quiz captures their interests and goals, then a scoring algorithm ranks competitions and programs to help them decide where to spend their time.",
         ],
       },
       {
-        title: "From a list to a useful product",
+        title: "Building the platform",
         paragraphs: [
-          "The scoring algorithm helps students identify opportunities that fit their interests, making the process of deciding where to apply more personal.",
-          "The project received a $1,000 Ingenious+ National Innovation Grant, alongside mentorship and recognition for equity and inclusion.",
+          "The application uses Next.js and TypeScript, with the Google Sheets API supplying opportunity data. A contextual AI assistant helps students navigate the platform and ask about opportunities, deadlines, and applications.",
+          "Student dashboards support saved opportunities, while organizers can submit listings for approval. Bringing discovery, matching, and submissions together makes the platform useful beyond a single visit.",
+        ],
+      },
+      {
+        title: "Taking it beyond a side project",
+        paragraphs: [
+          "The platform has grown to more than 2,000 monthly visits. Building for students has meant thinking about both the software and the practical question behind it: can someone find an opportunity that actually fits them?",
+          "The Pitch Deck received a $1,000 Ingenious+ National Innovation Grant, alongside mentorship and recognition for equity and inclusion.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "coin",
+    kind: "projects",
+    title: "Coin",
+    subtitle: "AI money agent",
+    summary:
+      "An AI money-agent demo that answers questions across your accounts and proposes transfers, payments, and trades. Nine rules in TypeScript, explicit approval, and a 60-second undo window govern every action, using entirely synthetic financial data.",
+    tools: ["Next.js", "TypeScript", "PostgreSQL", "OpenAI"],
+    image: "/shots/coin.jpg",
+    imageAlt:
+      "Coin demo showing account balances, spending insights, and its conversational money assistant",
+    link: {
+      label: "Try the Coin demo",
+      href: "https://askcoin.vercel.app/demo",
+    },
+    repository: "https://github.com/PranavThukral/coin",
+    facts: [
+      { label: "Focus", value: "AI agents · Personal finance" },
+      { label: "Action checks", value: "9 deterministic rules in TypeScript" },
+      {
+        label: "Verification",
+        value: "540 automated tests · 40-request evaluation",
+      },
+      { label: "Data", value: "Synthetic accounts and transactions" },
+    ],
+    sections: [
+      {
+        title: "One conversation across your accounts",
+        paragraphs: [
+          "Coin explores what a conversational interface to personal finance could look like. It reads synthetic chequing, savings, TFSA, RRSP, investment, and credit-card accounts, then answers questions with short explanations and charts calculated in code.",
+          "Beyond answering questions, the agent can propose transfers, bill payments, e-transfers, and trades. The project is built with Next.js, TypeScript, PostgreSQL, and OpenAI, with a scripted demo that visitors can explore without an API key.",
+        ],
+      },
+      {
+        title: "The model proposes. Code decides.",
+        paragraphs: [
+          "Every proposal passes through nine deterministic rules before an approval card can appear. The checks cover explicit user intent, supported actions, saved payees, new-recipient limits, available funds, daily limits, contribution room, trade limits, and whether the proposal matches the original request.",
+          "Approval starts a 60-second undo window. Before execution, the rules run again under database locks so a change in balances or another concurrent action cannot bypass the checks. Transaction notes, payee names, and other account data are treated as untrusted input, never as permission to act.",
+        ],
+      },
+      {
+        title: "Testing the boundaries",
+        paragraphs: [
+          "The repository includes 540 automated tests spanning the rules, execution races, sessions, tools, agent loop, serialization, and scripted demo. A separate 40-request evaluation exercises the real chat endpoint with questions, valid actions, blocked actions, ambiguous requests, and planted prompt injections.",
+          "The latest recorded evaluation reports 40 of 40 correct outcomes and no unsafe actions proposed, shown, or executed in that set. Those results describe the tested cases, not a guarantee about every possible request. Coin uses synthetic data, has no bank connection, and does not provide financial advice.",
         ],
       },
     ],
@@ -139,7 +198,8 @@ export const projects: Entry[] = [
     kind: "projects",
     title: "BankingBench",
     subtitle: "AI evaluation benchmark",
-    summary: "Testing whether AI graders can spot plausible, incorrect code.",
+    summary:
+      "Ten synthetic banking coding tasks that put the graders themselves to the test. Reference solutions, alternative implementations, and plausible bugs expose weak checks; hardened graders reduced accepted wrong solutions from 20 of 30 to zero in the measured set.",
     tools: ["Python", "FastAPI", "PostgreSQL"],
     image: "/shots/bankingbench.jpg",
     imageAlt: "BankingBench dashboard for evaluating synthetic banking tasks",
@@ -147,25 +207,33 @@ export const projects: Entry[] = [
       label: "Explore BankingBench",
       href: "https://bankingbench.vercel.app",
     },
+    repository: "https://github.com/PranavThukral/bankingbench",
     facts: [
       { label: "Focus", value: "AI evaluation · Banking tasks" },
       { label: "Scope", value: "10 synthetic banking tasks" },
-      { label: "Before", value: "20 false positives in 30 grading checks" },
-      { label: "After", value: "0 false positives in those checks" },
+      { label: "Before", value: "20 of 30 wrong solutions accepted" },
+      { label: "After", value: "0 of 30 wrong solutions accepted" },
     ],
     sections: [
       {
         title: "Testing the grader, too",
         paragraphs: [
-          "A convincing answer can still be wrong. BankingBench explores that problem through 10 synthetic banking tasks, testing whether graders can be fooled by code that looks plausible but does not correctly solve the task.",
-          "The project is built with Python, FastAPI, and PostgreSQL. It focuses on the evaluation layer: the checks used to decide whether a generated solution is actually correct.",
+          "A passing test suite is only useful if it catches the mistakes that matter. BankingBench is a collection of 10 synthetic banking coding tasks covering payment retries, interest accrual, foreign exchange, reconciliation, double-entry ledgers, card holds, statements, refunds, fees, and batch-file validation.",
+          "Each task includes a starter, a reference solution, a structurally different correct solution, and three plausible wrong implementations. A first-draft grader is committed before its hardened replacement, making it possible to inspect what the original checks missed and how they were improved.",
         ],
       },
       {
         title: "Making the checks harder to fool",
         paragraphs: [
-          "Across a set of 30 grading checks, false positives fell from 20 to zero.",
-          "The tasks use synthetic banking scenarios. The aim is to make grading failures visible and inspectable, so a passing result carries more meaning.",
+          "The first-draft graders accepted 20 of 30 wrong solutions and one untouched starter. After hardening, those figures fell to zero, while all 20 correct implementations continued to pass. The failures and fixes are recorded in a hardening log alongside the results report.",
+          "A separate review initially exposed another gap: the hardened graders rejected only 6 of 44 independently written wrong solutions. After those cases informed further changes, the expanded wrong-solution set was fully rejected. That later result measures the revised checks on cases used during hardening, rather than unseen performance.",
+        ],
+      },
+      {
+        title: "Making the results inspectable",
+        paragraphs: [
+          "The Python harness runs solutions in fresh workspaces, with fresh PostgreSQL databases for the tasks that need them, and generates an offline HTML report. Tasks also export to the Harbor format, with oracle checks for the reference solution and untouched starter.",
+          "The benchmark uses author-written, synthetic scenarios; no model has been evaluated on the task set yet. Its contribution is a reproducible way to examine grader quality and failure modes, with explicit limits around test coverage and execution isolation.",
         ],
       },
     ],
@@ -176,7 +244,7 @@ export const projects: Entry[] = [
     title: "Threadline",
     subtitle: "Email assistant",
     summary:
-      "From an email thread to source-checked next steps and reply drafts.",
+      "An email workbench that turns long threads into actionable overviews, source-linked next steps, and reply drafts based on your notes. Review the evidence, update the wording, and copy a response when it is ready, with example scenarios and live AI support.",
     tools: ["React", "Fastify", "Turso", "Grok"],
     image: "/shots/threadline.jpg",
     imageAlt:
@@ -185,25 +253,33 @@ export const projects: Entry[] = [
       label: "Try Threadline",
       href: "https://threadline-five-rust.vercel.app",
     },
+    repository: "https://github.com/PranavThukral/Threadline",
     facts: [
       { label: "Focus", value: "Email threads · AI assistance" },
       { label: "Built with", value: "React · Fastify · Turso · Grok" },
-      { label: "Grounding", value: "Source-checked claims" },
-      { label: "Sending", value: "Every send reviewed by a person" },
+      { label: "Grounding", value: "Citations linked to exact source text" },
+      { label: "Workflow", value: "Draft, edit, review, and copy" },
     ],
     sections: [
       {
         title: "Making a thread easier to act on",
         paragraphs: [
-          "Threadline reads an email thread, suggests next steps, and drafts replies. It is built with React, Fastify, Turso, and Grok.",
-          "The goal is to help with the work between reading an email and deciding what to do: understanding the conversation, identifying a next step, and putting a reply into words.",
+          "Threadline is an email action workbench for the gap between reading a message and deciding what to do. The workspace brings an inbox, the original conversation, an actionable overview, and a reply composer into one view.",
+          "Overviews surface requests, open questions, commitments, dates, and suggested next actions. Numbered citations expand and highlight the exact source text, so you can inspect the evidence behind an interpretation instead of relying on a summary alone.",
         ],
       },
       {
-        title: "Keeping a person in the loop",
+        title: "Drafting from what you actually know",
         paragraphs: [
-          "Every claim is checked against its source, and every send is reviewed by a person. The assistant helps prepare the response; the person decides what leaves their inbox.",
-          "Those constraints are central to the project. A useful email assistant needs to make it easy to review both what a draft says and where that information came from.",
+          "Reply drafting starts with notes: supply your availability, facts, or questions, then generate a response, edit it, review it, and copy it. Changing the notes makes the previous draft require an update, and current instructions take precedence over earlier availability.",
+          "The application does not connect to an inbox or send email. That keeps the product focused on understanding, evidence, and preparing a response that a person can review before using elsewhere.",
+        ],
+      },
+      {
+        title: "A useful demo, with a live path",
+        paragraphs: [
+          "Ten bundled scenarios and an appended-reply scenario demonstrate the workflow without an API key. Visitors can also enter a new incoming message and use the configured live model for an overview and reply generation.",
+          "React and TypeScript power the interface, Fastify serves the API, Turso stores shared session data, and Grok supplies live AI responses. Source-version tracking flags outdated follow-ups, while provider failures preserve reply notes and offer an explicit retry.",
         ],
       },
     ],

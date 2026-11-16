@@ -20,8 +20,10 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 - `app/globals.css`: layout, typography, responsive styles, and reduced-motion/print support.
 - `app/components/scroll-rail.tsx`: section navigation with the current section marked while scrolling.
 - `app/components/ambient-background.tsx` and its CSS module: a cached character texture and a small cursor spotlight moved with transforms. No continuous render loop or idle redraws; the spotlight stays off for reduced motion, touch devices, hidden tabs, and unfocused windows.
-- `app/components/project-artwork.tsx` and its CSS module: art-directed project covers built from the original screenshots, with perspective, real UI crops, lighting, and a small static grain texture. No generated or redrawn product UI.
+- `app/components/project-artwork.tsx` and its CSS module: coordinated project covers with individual palettes, original product screenshots, and enlarged detail crops. RBC and FOES use complementary brand compositions in `entry-cover.tsx` and `globals.css`.
 - `public/shots/`: project screenshots. `public/resume.pdf`: linked résumé.
+
+The selected projects include The Pitch Deck, Coin, BankingBench, and Threadline. Project articles include live demo and GitHub links. The descriptions were checked against their repositories; Coin uses synthetic financial data, BankingBench reports results on its authored task sets, and Threadline prepares replies for review and copying.
 
 The contact form opens a prefilled draft in the visitor's email app. It does not submit to a server or claim to send an email. No credentials or external mail service are required.
 
@@ -43,4 +45,4 @@ A verified, standalone Git bundle is also saved locally at `deliverables/spreads
 git clone -b archive/spreadsheet-2026-11-15 deliverables/spreadsheet-2026-11-15.bundle "../Spreadsheet Backup"
 ```
 
-The redesign is being developed on `redesign/editorial-portfolio`. Publishing and deployment are separate steps.
+Production deploys from `main` through the existing Vercel GitHub integration.

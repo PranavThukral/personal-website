@@ -335,9 +335,10 @@ ul {
 }
 .entry-summary {
   color: var(--secondary);
-  line-height: 1.4;
-  margin-top: 5px;
+  line-height: 1.65;
+  margin-top: 8px;
   font-size: 15px;
+  max-width: 64ch;
 }
 .entry-meta {
   color: var(--muted);
@@ -346,11 +347,56 @@ ul {
   line-height: 1.5;
 }
 .brand-cover {
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(18px, 2.2vw, 32px);
+}
+.brand-cover::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/textures/grain.png");
+  opacity: 0.05;
+}
+.brand-orbit {
+  position: absolute;
+  width: 103%;
+  aspect-ratio: 1;
+  left: 28%;
+  top: -50%;
+  border-radius: 50%;
+  border: 1px solid rgb(215 231 255 / 18%);
+  pointer-events: none;
+}
+.brand-orbit-inner {
+  width: 80%;
+  left: 39.5%;
+  top: -29.5%;
+}
+.brand-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 49.9%,
+    rgb(255 255 255 / 7%) 50%,
+    transparent 50.1%
+  );
+}
+.brand-mark {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .cover-topline,
 .cover-bottomline {
@@ -361,35 +407,68 @@ ul {
   gap: 12px;
   font-size: 11px;
   letter-spacing: 0.015em;
+  z-index: 3;
 }
 .cover-topline {
   top: clamp(18px, 2.2vw, 32px);
   opacity: 0.72;
+  justify-content: flex-end;
 }
 .cover-bottomline {
   bottom: clamp(18px, 2.2vw, 32px);
+  opacity: 0.8;
 }
 .rbc-cover {
   color: #eff3ff;
-  background: #12337a;
+  background:
+    radial-gradient(
+      ellipse at 48% 110%,
+      rgb(64 111 187 / 65%),
+      transparent 65%
+    ),
+    radial-gradient(ellipse at 0% 0%, #284f96, transparent 65%), #102d65;
 }
 .rbc-logo {
-  width: clamp(52px, 7vw, 90px);
+  width: 12cqw;
   height: auto;
-  max-height: 42%;
   object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 15%));
 }
 .foes-cover {
-  background: #e4e2db;
-  color: #292b25;
+  background:
+    radial-gradient(ellipse at 15% 0%, #fbf7ef, transparent 70%),
+    radial-gradient(ellipse at 100% 100%, #cccdbd, transparent 70%), #e9e6dc;
+  color: #414637;
+  border: 1px solid #ddded2;
+}
+.foes-cover .brand-orbit {
+  border-color: rgb(97 112 73 / 17%);
+  width: 92%;
+  left: -60%;
+  top: -37%;
+}
+.foes-cover .brand-orbit-inner {
+  width: 72%;
+  left: -50%;
+  top: -19%;
+}
+.foes-cover .brand-grid {
+  inset: 15% 8%;
+  border-top: 1px solid rgb(97 112 73 / 10%);
+  border-bottom: 1px solid rgb(97 112 73 / 10%);
+  background: linear-gradient(
+    90deg,
+    transparent 49.9%,
+    rgb(97 112 73 / 10%) 50%,
+    transparent 50.1%
+  );
 }
 .foes-logo {
-  width: clamp(140px, 19vw, 260px);
+  width: 33cqw;
   height: auto;
-  max-height: 38%;
   object-fit: contain;
   filter: brightness(0);
-  opacity: 0.86;
+  opacity: 0.77;
 }
 
 .personal-section {
@@ -587,6 +666,10 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+.article-external-links {
+  display: flex;
+  gap: 20px;
 }
 .article-nav a:hover {
   color: var(--foreground);
@@ -923,10 +1006,15 @@ ul {
     margin-bottom: 58px;
   }
   .rbc-logo {
-    width: 62px;
+    width: 12cqw;
   }
   .foes-logo {
-    width: 170px;
+    width: 33cqw;
+  }
+  .cover-topline,
+  .cover-bottomline {
+    font-size: 9px;
+    inset-inline: 6%;
   }
   .personal-section {
     grid-template-columns: 1fr;
@@ -981,6 +1069,9 @@ ul {
   .article-nav {
     font-size: 12px;
     gap: 16px;
+  }
+  .article-external-links {
+    gap: 14px;
   }
   .article-heading {
     margin-top: 42px;

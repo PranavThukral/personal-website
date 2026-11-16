@@ -2,27 +2,36 @@ import Image from "next/image";
 import type { Entry } from "../portfolio";
 import styles from "./project-artwork.module.css";
 
-const compositions = {
+type Composition = {
+  theme: string;
+  domain: string;
+  detail: { x: number; y: number; width: number; height: number };
+};
+
+const compositions: Record<string, Composition> = {
   "the-pitch-deck": {
     theme: "pitch",
-    // The Business opportunity card, taken from the real homepage screenshot.
+    domain: "thepitchdeck.ca",
     detail: { x: 55, y: 568, width: 375, height: 230 },
+  },
+  coin: {
+    theme: "coin",
+    domain: "askcoin.vercel.app",
+    detail: { x: 867, y: 78, width: 380, height: 326 },
   },
   bankingbench: {
     theme: "banking",
-    // The comparison card, including the original before/after evaluation data.
+    domain: "bankingbench.vercel.app",
     detail: { x: 719, y: 164, width: 472, height: 461 },
   },
   threadline: {
     theme: "threadline",
-    // The actual response-needed state and next-action panel.
+    domain: "threadline-five-rust.vercel.app",
     detail: { x: 964, y: 235, width: 285, height: 252 },
   },
-} as const;
+};
 
-type ProjectSlug = keyof typeof compositions;
-
-/** Art direction around genuine product pixels; no interface is redrawn here. */
+/** Editorial compositions around original product screenshots. */
 export function ProjectArtwork({
   entry,
   article = false,
@@ -30,29 +39,47 @@ export function ProjectArtwork({
   entry: Entry;
   article?: boolean;
 }) {
-  const composition = compositions[entry.slug as ProjectSlug];
-  if (!entry.image || !composition) return null;
+  const composition = compositions[entry.slug];
+  if (!entry.image) return null;
+
+  if (!composition) {
+    return (
+      <div className="entry-cover image-cover">
+        <Image
+          src={entry.image}
+          alt={entry.imageAlt ?? entry.title}
+          fill
+          sizes="(max-width: 700px) 100vw, 768px"
+          preload={article}
+        />
+      </div>
+    );
+  }
 
   const { detail } = composition;
-  // The zoomed detail can span 1.4x the cover width. Share that sharper source
-  // between both layers so the browser can reuse a single image request.
+  // Both layers share the same source, including a higher resolution detail crop.
   const sizes = article
-    ? "(max-width: 800px) 140vw, 1080px"
-    : "(max-width: 700px) 140vw, (max-width: 1440px) 70vw, 980px";
+    ? "(max-width: 800px) 110vw, 960px"
+    : "(max-width: 700px) 110vw, (max-width: 1440px) 55vw, 800px";
 
   return (
     <div
       className={`entry-cover ${styles.artwork} ${styles[composition.theme]}`}
-      aria-hidden="true"
+      role="img"
+      aria-label={`${entry.title}: ${entry.imageAlt ?? entry.title}`}
     >
-      <div className={styles.light} />
-      <div className={styles.contour} />
-      <div className={styles.mainWindow}>
+      <div className={styles.light} aria-hidden="true" />
+      <div className={styles.orbit} aria-hidden="true" />
+      <div className={styles.orbitInner} aria-hidden="true" />
+      <div className={styles.mainWindow} aria-hidden="true">
         <div className={styles.windowChrome}>
-          <span />
-          <span />
-          <span />
-          <i />
+          <div className={styles.windowDots}>
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className={styles.windowAddress}>{composition.domain}</span>
+          <span className={styles.windowDot} />
         </div>
         <Image
           className={styles.mainScreenshot}
@@ -67,6 +94,7 @@ export function ProjectArtwork({
       <div
         className={styles.detailWindow}
         style={{ aspectRatio: `${detail.width} / ${detail.height}` }}
+        aria-hidden="true"
       >
         <Image
           className={styles.detailScreenshot}

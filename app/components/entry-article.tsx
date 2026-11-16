@@ -21,11 +21,22 @@ export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
           <Icon name="back" /> Back to{" "}
           {entry.kind === "work" ? "experience" : "projects"}
         </Link>
-        {entry.link ? (
-          <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
-            Website <Icon name="arrow" />
-          </a>
-        ) : null}
+        <div className="article-external-links">
+          {entry.link ? (
+            <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
+              Website <Icon name="arrow" />
+            </a>
+          ) : null}
+          {entry.repository ? (
+            <a
+              href={entry.repository}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub <Icon name="arrow" />
+            </a>
+          ) : null}
+        </div>
       </div>
       <article>
         <header className="article-heading">

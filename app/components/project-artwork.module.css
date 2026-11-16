@@ -1,8 +1,10 @@
 .artwork {
   isolation: isolate;
   overflow: hidden;
-  background: #101b19;
   container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .artwork::before {
@@ -11,7 +13,7 @@
   inset: 0;
   z-index: 5;
   pointer-events: none;
-  opacity: 0.075;
+  opacity: 0.055;
   background-image: url("/textures/grain.png");
 }
 
@@ -21,62 +23,90 @@
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 54%, rgb(0 0 0 / 14%));
-  box-shadow: inset 0 0 70px rgb(0 0 0 / 12%);
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 3%);
 }
 
 .light {
   position: absolute;
   inset: 0;
   z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgb(255 255 255 / 65%), transparent 65%),
+    radial-gradient(
+      ellipse at 85% 100%,
+      color-mix(in srgb, var(--accent) 24%, transparent),
+      transparent 65%
+    );
 }
 
-.contour {
+.orbit,
+.orbitInner {
   position: absolute;
   z-index: 1;
+  width: 75%;
+  aspect-ratio: 1;
+  top: -43%;
+  right: -31%;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: 50%;
   pointer-events: none;
-  border: 1px solid rgb(255 255 255 / 11%);
+}
+
+.orbitInner {
+  width: 60%;
+  top: -29%;
+  right: -23.5%;
 }
 
 .mainWindow {
   position: absolute;
   z-index: 2;
+  width: 79%;
+  left: 7%;
+  top: 13%;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 35%);
-  border-radius: clamp(5px, 1.2cqw, 10px);
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 1.1cqw;
   background: #f4f5f2;
   box-shadow:
-    0 24px 55px rgb(0 0 0 / 42%),
-    0 2px 8px rgb(0 0 0 / 16%);
+    0 4cqw 8cqw -2cqw color-mix(in srgb, var(--ink) 30%, transparent),
+    0 0.4cqw 1cqw rgb(0 0 0 / 6%);
+  transform: perspective(1400px) rotateY(-7deg) rotateZ(-5deg);
   transform-origin: center;
 }
 
 .windowChrome {
-  height: clamp(10px, 2.8cqw, 22px);
+  height: 3.6cqw;
   display: flex;
   align-items: center;
-  gap: 0.8cqw;
-  padding: 0 1.7cqw;
-  background: #e5e8e4;
+  justify-content: space-between;
+  gap: 1cqw;
+  padding: 0 1.3cqw;
+  color: #7b8481;
+  background: #f0f2ef;
   border-bottom: 1px solid rgb(34 45 39 / 8%);
 }
 
-.windowChrome span {
-  display: block;
-  width: clamp(2px, 0.6cqw, 5px);
-  height: clamp(2px, 0.6cqw, 5px);
-  border-radius: 50%;
-  background: #a9b1a9;
+.windowDots {
+  display: flex;
+  gap: 0.5cqw;
 }
 
-.windowChrome i {
-  display: block;
-  width: 28%;
-  height: 35%;
-  border-radius: 2px;
-  margin-left: auto;
-  margin-right: auto;
-  background: rgb(255 255 255 / 45%);
+.windowDots span,
+.windowDot {
+  width: 0.65cqw;
+  height: 0.65cqw;
+  border-radius: 50%;
+  background: #b7c0b9;
+}
+
+.windowAddress {
+  font-size: 1.1cqw;
+  letter-spacing: 0.02em;
+}
+
+.windowDot {
+  opacity: 0;
 }
 
 .mainScreenshot {
@@ -88,13 +118,17 @@
 .detailWindow {
   position: absolute;
   z-index: 3;
+  width: 29%;
+  right: 5%;
+  bottom: 10%;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 65%);
-  border-radius: clamp(4px, 1.2cqw, 10px);
+  border: 0.6cqw solid rgb(255 255 255 / 90%);
+  border-radius: 1.6cqw;
   background: #f7f8f5;
   box-shadow:
-    0 18px 45px rgb(0 0 0 / 32%),
-    0 2px 8px rgb(0 0 0 / 12%);
+    0 2cqw 5cqw color-mix(in srgb, var(--ink) 20%, transparent),
+    0 0.3cqw 1cqw rgb(0 0 0 / 7%);
+  transform: rotate(5deg);
 }
 
 .detailScreenshot {
@@ -104,135 +138,97 @@
 }
 
 .pitch {
-  background: #10251d;
+  --ink: #244834;
+  --accent: #547d58;
+  --paper: #e3e9d9;
 }
 
-.pitch .light {
-  background:
-    radial-gradient(
-      ellipse at 72% 80%,
-      rgb(121 161 105 / 45%),
-      transparent 64%
-    ),
-    radial-gradient(ellipse at 15% 0%, rgb(229 226 181 / 17%), transparent 60%);
+.coin {
+  --ink: #693f26;
+  --accent: #bd8d54;
+  --paper: #f0e3d1;
 }
 
-.pitch .contour {
-  width: 80%;
-  height: 130%;
-  left: 42%;
-  top: -29%;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  box-shadow: 0 0 44px rgb(181 214 158 / 5%);
-}
-
-.pitch .mainWindow {
-  width: 83%;
+.coin .mainWindow {
+  width: 81%;
   left: 5%;
   top: 14%;
-  transform: perspective(1100px) rotateX(9deg) rotateY(-13deg) rotateZ(-5deg);
+  transform: perspective(1400px) rotateY(6deg) rotateZ(-4deg);
 }
 
-.pitch .detailWindow {
-  width: 31%;
-  right: 4%;
-  bottom: 7%;
-  transform: perspective(900px) rotateY(-7deg) rotateZ(4deg);
+.coin .detailWindow {
+  width: 29%;
+  bottom: 10%;
+  right: 5%;
+  transform: rotate(5deg);
+}
+
+.coin .orbit,
+.coin .orbitInner {
+  border-width: 1.5cqw;
+  border-color: rgb(189 141 84 / 8%);
 }
 
 .banking {
-  background: #0e1927;
+  --ink: #28455e;
+  --accent: #6f91ad;
+  --paper: #dfe8ef;
 }
 
 .banking .light {
   background:
-    radial-gradient(ellipse at 18% 78%, rgb(63 127 135 / 42%), transparent 62%),
-    radial-gradient(ellipse at 90% 10%, rgb(95 114 151 / 20%), transparent 60%);
-}
-
-.banking .contour {
-  width: 110%;
-  height: 44%;
-  left: -14%;
-  bottom: -4%;
-  border-color: rgb(123 202 195 / 17%);
-  transform: rotate(-14deg);
+    linear-gradient(90deg, rgb(255 255 255 / 12%) 1px, transparent 1px),
+    linear-gradient(0deg, rgb(255 255 255 / 16%) 1px, transparent 1px),
+    radial-gradient(ellipse at 10% 0%, rgb(255 255 255 / 65%), transparent 80%);
+  background-size:
+    5cqw 5cqw,
+    5cqw 5cqw,
+    auto;
 }
 
 .banking .mainWindow {
-  width: 76%;
-  left: 4%;
-  top: 15%;
-  transform: perspective(1100px) rotateX(8deg) rotateY(11deg) rotateZ(-5deg);
+  width: 77%;
+  left: 7%;
+  top: 14%;
+  transform: perspective(1400px) rotateY(-5deg) rotateZ(-4deg);
 }
 
 .banking .detailWindow {
-  width: 34%;
+  width: 27%;
   right: 5%;
-  top: 30%;
-  transform: perspective(900px) rotateY(-8deg) rotateZ(4deg);
+  bottom: 10%;
+  transform: rotate(4deg);
 }
 
 .threadline {
-  background: #181c32;
-}
-
-.threadline .light {
-  background:
-    radial-gradient(
-      ellipse at 75% 24%,
-      rgb(124 130 187 / 42%),
-      transparent 63%
-    ),
-    radial-gradient(ellipse at 10% 88%, rgb(93 156 151 / 26%), transparent 62%);
-}
-
-.threadline .contour {
-  width: 86%;
-  height: 94%;
-  left: -27%;
-  top: 2%;
-  border-radius: 50%;
-  border-color: rgb(192 188 229 / 14%);
-  transform: rotate(33deg);
+  --ink: #214e4b;
+  --accent: #638f87;
+  --paper: #dce9e5;
 }
 
 .threadline .mainWindow {
-  width: 86%;
-  right: -1%;
-  top: 13%;
-  transform: perspective(1100px) rotateX(8deg) rotateY(-10deg) rotateZ(5deg);
-}
-
-.threadline .windowChrome {
-  background: #273c49;
-  border-bottom-color: rgb(255 255 255 / 10%);
-}
-
-.threadline .windowChrome span {
-  background: #71838d;
-}
-
-.threadline .windowChrome i {
-  background: rgb(255 255 255 / 10%);
+  width: 80%;
+  left: 9%;
+  top: 14%;
+  transform: perspective(1400px) rotateY(-6deg) rotateZ(4deg);
 }
 
 .threadline .detailWindow {
-  width: 31%;
+  width: 27%;
   left: 5%;
-  bottom: 8%;
-  transform: perspective(900px) rotateY(7deg) rotateZ(-4deg);
+  right: auto;
+  bottom: 10%;
+  transform: rotate(-5deg);
 }
 
-@media (max-width: 700px) {
-  .mainWindow {
-    box-shadow: 0 13px 25px rgb(0 0 0 / 36%);
-  }
+.threadline .windowChrome {
+  background: #1e3540;
+  color: #cad7d6;
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
 
-  .detailWindow {
-    box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
-  }
+.threadline .windowDots span {
+  background: #6a8288;
 }
 
 @media print {
