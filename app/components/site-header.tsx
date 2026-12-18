@@ -46,6 +46,15 @@ export function SiteHeader() {
             {label}
           </Link>
         ))}
+        {path.split("/")[1] === "subjects" && (
+          <Link
+            prefetch={false}
+            href="/subjects"
+            aria-current={path === "/subjects" ? "page" : "location"}
+          >
+            Subjects
+          </Link>
+        )}
         <a
           className="text-link"
           href={site.resume}
