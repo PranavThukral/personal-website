@@ -24,7 +24,8 @@ export function Sidebar() {
         </Link>
         <p>
           I study computer science at <strong>Waterloo</strong> and business at{" "}
-          <strong>Laurier</strong>.
+          <strong>Laurier</strong>. I&nbsp;like building where the two meet,
+          from AI tools and evaluations to products people use.
         </p>
         <p>
           Lately, I’ve been{" "}

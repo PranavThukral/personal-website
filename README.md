@@ -19,7 +19,7 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 - `app/projects/[slug]/page.tsx` and `app/work/[slug]/page.tsx`: individual article pages.
 - `app/globals.css`: layout, typography, responsive styles, and reduced-motion/print support.
 - `app/components/scroll-rail.tsx` tracks the current section on article pages.
-- `app/components/guitar-goose.tsx` plays a chord through Web Audio when a visitor activates the illustration. The notes cycle through G, D, Em and Cmaj7. The artwork is in `public/goose.png`.
+- Click the goose to loop a fingerpicked arpeggio at 75 bpm. Click again or switch tabs to stop. Each new play cycles through G, D, Em and Cmaj7. `app/components/guitar-goose.tsx` loads each loop from `public/goose-guitar/` only when requested. The illustration is in `public/goose.png`.
 - `app/components/sidebar.tsx` keeps the intro and contact links in view on desktop. On small screens the intro sits above the gallery and the navigation stays at the top.
 - `app/components/gallery-artwork.tsx` pairs project screenshots with a chart from the Execution Lab baseline simulation and an illustration of WATonomous path planning.
 - `app/components/project-artwork.tsx` and its CSS module: coordinated project covers with individual palettes, original product screenshots, and enlarged detail crops. RBC and FOES use complementary brand compositions in `entry-cover.tsx` and `globals.css`.

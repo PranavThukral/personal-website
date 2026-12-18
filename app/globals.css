@@ -159,6 +159,15 @@ ul {
 .header-links .text-link {
   margin-left: auto;
 }
+.header-links .header-name {
+  display: none;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--foreground);
+}
 .header-links [aria-current] {
   color: var(--ink);
 }
@@ -1036,12 +1045,12 @@ ul {
   .goose {
     width: clamp(105px, 27vw, 164px);
     align-self: start;
-    margin-bottom: 24px;
+    padding-bottom: 24px;
   }
   .goose-caption {
     left: 0;
     width: 88%;
-    top: 102%;
+    top: calc(100% - 22px);
     font-size: 16px;
     transform: rotate(-4deg);
   }
@@ -1088,6 +1097,9 @@ ul {
   }
   .header-links .text-link {
     gap: 2px;
+  }
+  .header-links .header-name {
+    display: inline-flex;
   }
   .gallery-footer {
     padding-block: 40px 24px;
@@ -1239,6 +1251,9 @@ ul {
   }
   .header-links svg {
     width: 13px;
+  }
+  .header-links .header-name {
+    font-size: 17px;
   }
   .intro-copy p {
     font-size: 14px;

@@ -26,11 +26,17 @@ export function SiteHeader() {
     window.addEventListener("hashchange", followSection);
     return () => window.removeEventListener("hashchange", followSection);
   }, [path, router]);
-  const current =
-    path.startsWith("/projects/") || path.startsWith("/work/") ? "/" : path;
+  const article = path.startsWith("/projects/") || path.startsWith("/work/");
+  const current = article ? "/" : path;
   return (
     <header className="site-header">
       <nav aria-label="Main" className="header-links">
+        {/* Phones hide the sidebar on articles, so its greeting moves here. */}
+        {article && (
+          <Link href="/" className="header-name">
+            Pranav Thukral
+          </Link>
+        )}
         {pages.map(({ href, label }) => (
           <Link
             key={href}
