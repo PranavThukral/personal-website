@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GalleryArtwork } from "./gallery-artwork";
 import type { Entry } from "../portfolio";
 import styles from "./project-artwork.module.css";
 
@@ -40,7 +41,7 @@ export function ProjectArtwork({
   article?: boolean;
 }) {
   const composition = compositions[entry.slug];
-  if (!entry.image) return null;
+  if (!article || !entry.image) return <GalleryArtwork entry={entry} />;
 
   if (!composition) {
     return (
@@ -58,9 +59,7 @@ export function ProjectArtwork({
 
   const { detail } = composition;
   // Both layers share the same source, including a higher resolution detail crop.
-  const sizes = article
-    ? "(max-width: 800px) 110vw, 960px"
-    : "(max-width: 700px) 110vw, (max-width: 1440px) 55vw, 800px";
+  const sizes = "(max-width: 800px) 110vw, 960px";
 
   return (
     <div

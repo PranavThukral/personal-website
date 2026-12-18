@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x=".5" y=".5" width="63" height="63" rx="12" fill="#ffffff" stroke="#e0e3e7"/>
-  <path d="M20 46V18h12c8 0 12 4 12 10s-4 10-12 10h-7v8zm5-13h7c4 0 7-1 7-5s-3-5-7-5h-7z" fill="#1c2125"/>
+  <title>Pranav’s goose</title>
+  <path fill="#1844b5" stroke="#fcfbf7" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+    d="M8 60C1 43 1 25 11 13C18 4 30 1 40 9L46 8Q49 8 48 15L47 20C52 20 61 16 62 22Q63 25 57 28L43 36C36 41 30 41 27 44Q21 48 33 60Z"/>
+  <path fill="#fcfbf7" d="M10 25C13 10 25 5 35 11L20 16ZM14 28L21 23C26 33 38 29 39 24L41 33C30 42 17 40 14 28Z"/>
+  <path fill="#1844b5" d="M10 22L21 15L41 11L44 17L40 18C40 32 24 35 20 21L10 27Z"/>
+  <path fill="#fcfbf7" d="M26 18L32 16L26 24ZM40 13L44 12L41 19ZM41 24C47 26 53 21 59 22L43 30Z"/>
 </svg>

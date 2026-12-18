@@ -17,7 +17,7 @@ export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
         ]}
       />
       <div className="article-nav">
-        <Link href={`/#${entry.kind === "work" ? "experience" : "projects"}`}>
+        <Link href={entry.kind === "work" ? "/#experience" : "/#projects"}>
           <Icon name="back" /> Back to{" "}
           {entry.kind === "work" ? "experience" : "projects"}
         </Link>
@@ -91,7 +91,7 @@ export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
         <p>
           Have a thought or something to build together?
           <br />
-          <Link href="/#contact">
+          <Link href="/about#contact">
             I’d love to hear from you. <Icon name="arrow" />
           </Link>
         </p>

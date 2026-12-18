@@ -8,7 +8,7 @@ export const site = {
   x: "https://x.com/_pranavthukral",
   resume: "/resume.pdf",
   description:
-    "CS + Business at Waterloo. Previously a software engineer at RBC. Exploring distributed systems, ML, and everything in between.",
+    "I study computer science at Waterloo and business at Laurier. I built incident response tools at RBC and researched private equity firms at FOES.",
 };
 
 type ArticleSection = { title: string; paragraphs: string[] };
@@ -18,6 +18,8 @@ export type Entry = {
   kind: "work" | "projects";
   title: string;
   subtitle: string;
+  caption?: string;
+  teaser?: string;
   summary: string;
   period?: string;
   tools: string[];
@@ -36,6 +38,7 @@ export const experience: Entry[] = [
     kind: "work",
     title: "RBC",
     subtitle: "Software Engineer Intern",
+    teaser: "Built a search tool that cut incident lookup time by 68%.",
     summary:
       "LLM-assisted incident tooling for a site reliability engineering team.",
     period: "Jul – Aug 2026",
@@ -45,7 +48,7 @@ export const experience: Entry[] = [
       { label: "Role", value: "Software Engineer Intern" },
       { label: "Timeline", value: "July – August 2026" },
       { label: "Focus", value: "Site reliability engineering" },
-      { label: "Result", value: "68% faster incident lookup" },
+      { label: "Result", value: "68% less time spent looking up incidents" },
     ],
     sections: [
       {
@@ -68,6 +71,8 @@ export const experience: Entry[] = [
     kind: "work",
     title: "FOES",
     subtitle: "Business Analyst Intern",
+    teaser:
+      "Researched 75 private equity firms and automated outreach workflows.",
     summary: "Private equity research and go-to-market automation.",
     period: "Oct 2025 – Mar 2026",
     tools: ["Market research", "Apollo", "Clay"],
@@ -102,6 +107,7 @@ export const projects: Entry[] = [
     kind: "projects",
     title: "The Pitch Deck",
     subtitle: "Founder & developer",
+    caption: "Student opportunity finder",
     summary:
       "A student opportunity platform bringing competitions and programs in business, medicine, and engineering into one place. A personalized finder and AI assistant help students turn a long list of possibilities into a shortlist worth applying to.",
     period: "Aug 2025 – present",
@@ -284,16 +290,79 @@ export const projects: Entry[] = [
       },
     ],
   },
+  {
+    slug: "execution-lab",
+    kind: "projects",
+    title: "Execution Lab",
+    subtitle: "Stock order simulator",
+    summary:
+      "A simulator that replays one stock order three ways. Keeping the market data fixed makes it easier to see what timing and liquidity change.",
+    tools: ["TypeScript", "React", "Python", "FastAPI"],
+    link: {
+      label: "Try Execution Lab",
+      href: "https://execution-lab-three.vercel.app/",
+    },
+    repository: "https://github.com/PranavThukral/execution-lab",
+    facts: [
+      { label: "Schedules", value: "Immediate, TWAP and forecast-volume VWAP" },
+      {
+        label: "Demo data",
+        value: "2,340 synthetic minutes across six trading sessions",
+      },
+      { label: "Outputs", value: "Linked charts and per-minute fills" },
+    ],
+    sections: [
+      {
+        title: "One order, three schedules",
+        paragraphs: [
+          "If I have an hour to buy 50,000 shares, what happens if I wait? Execution Lab runs the same order against the same price and volume history three times. One strategy tries to fill immediately, one divides the order evenly over time, and one follows a volume forecast based on earlier sessions.",
+          "The simulation caps the number of shares each minute can absorb. I track how many shares actually traded alongside the cost of the order, including any shares left over.",
+        ],
+      },
+      {
+        title: "When timing stops mattering",
+        paragraphs: [
+          "In the baseline example, prices rise while the simulated buyer is trading. Buying immediately has the lowest shortfall in that replay. Switching to a sell order changes the picture because later sales benefit from the higher prices.",
+          "My favourite example is the liquidity squeeze. All three schedules manage to fill exactly 57,925 of 200,000 shares. In that scenario, the volume limit matters more than how the order is split.",
+          "The demo runs on generated data with modeled costs. Each replay can be inspected minute by minute and exported for another look.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "watonomous",
+    kind: "projects",
+    title: "WATonomous",
+    subtitle: "Robot navigation",
+    summary:
+      "For the WATonomous autonomous systems training assignment, I built a ROS 2 pipeline that helps a simulated robot map its surroundings, plan a route and follow it.",
+    tools: ["C++", "ROS 2", "Docker", "Gazebo"],
+    repository: "https://github.com/PranavThukral/wato_asd_training",
+    facts: [
+      { label: "Setting", value: "Simulated mobile robot" },
+      { label: "Planning", value: "Eight-direction A* search" },
+      { label: "Control", value: "Pure Pursuit" },
+    ],
+    sections: [
+      {
+        title: "From a scan to a route",
+        paragraphs: [
+          "A lidar scan tells the robot what it can see right now. I wanted it to keep track of places it had already seen, even after it turned a corner.",
+          "The first two ROS 2 nodes turn the scan into a grid of free, occupied and unknown space, then line that grid up with earlier observations using the robot’s position at the time of the scan. The planner runs A* over the accumulated map, leaving room for the chassis and giving unexplored cells a higher cost.",
+        ],
+      },
+      {
+        title: "Following the route",
+        paragraphs: [
+          "A route is a series of points. The controller has to turn those points into speeds and steering commands. I used Pure Pursuit to aim toward a point ahead of the robot and rotate in place when it was facing too far away from the path.",
+          "Before sending a command, the controller checks the space the robot would sweep through as it turns. If the map, path or sensor readings are stale, it sends a stop command.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const entries = [...experience, ...projects];
-
-export const interests = [
-  "Guitar",
-  "Badminton",
-  "Reading",
-  "Exploring Toronto",
-];
 
 export const honours = [
   {

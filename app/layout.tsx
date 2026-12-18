@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Source_Serif_4 } from "next/font/google";
+import { Caveat, Manrope, Source_Serif_4 } from "next/font/google";
 import { site } from "./portfolio";
 import { SiteHeader } from "./components/site-header";
-import { SiteFooter } from "./components/site-footer";
-import { AmbientBackground } from "./components/ambient-background";
+import { Sidebar } from "./components/sidebar";
 import "./globals.css";
 
 const sans = Manrope({
@@ -18,7 +17,14 @@ const serif = Source_Serif_4({
   display: "swap",
   variable: "--font-serif",
 });
-const title = "Pranav Thukral — CS + Business at Waterloo";
+const handwriting = Caveat({
+  subsets: ["latin"],
+  weight: "500",
+  display: "swap",
+  variable: "--font-hand",
+});
+const title =
+  "Pranav Thukral — Computer Science at Waterloo & Business at Laurier";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fcfbf7",
   colorScheme: "light",
 };
 
@@ -49,15 +55,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA" className={`${sans.variable} ${serif.variable}`}>
+    <html
+      lang="en-CA"
+      className={`${sans.variable} ${serif.variable} ${handwriting.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <AmbientBackground />
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <div className="site-shell">
+          <Sidebar />
+          <SiteHeader />
+          {children}
+        </div>
       </body>
     </html>
   );

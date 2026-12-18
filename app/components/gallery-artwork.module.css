@@ -1,0 +1,86 @@
+.frame {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.frame > svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.window {
+  position: absolute;
+  border-radius: 1.8cqw;
+  overflow: hidden;
+  box-shadow:
+    0 1.5cqw 5cqw rgb(38 47 57 / 10%),
+    0 0.2cqw 0.5cqw rgb(38 47 57 / 5%);
+}
+.window img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+.window,
+.frame > svg {
+  transition: transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .window,
+  a:hover .frame > svg {
+    transform: scale(1.035);
+  }
+}
+.the-pitch-deck {
+  background: #dce8d9;
+}
+.the-pitch-deck .window {
+  left: 7.5%;
+  width: 85%;
+  top: 15%;
+}
+.the-pitch-deck img {
+  width: 101.3%;
+}
+.coin {
+  background: linear-gradient(132deg, #ebeaff, #c7d8fc);
+}
+.coin .window {
+  width: 62%;
+  aspect-ratio: 500 / 448;
+  border-radius: 2.4cqw;
+}
+.coin img {
+  width: 256%;
+  transform: translate(-23.1%, -16%);
+}
+.bankingbench {
+  background: linear-gradient(30deg, #e0daf6 10%, #f6d9d3 78%, #fae2c8);
+}
+.bankingbench .window {
+  width: 58%;
+  aspect-ratio: 470 / 461;
+  border-radius: 2.5cqw;
+}
+.bankingbench img {
+  width: 272.34%;
+  transform: translate(-56.25%, -20.5%);
+}
+.threadline {
+  background: #b9dcd3;
+}
+.threadline .window {
+  width: 117%;
+  left: 9%;
+  top: 12%;
+}
+.threadline img {
+  width: 100%;
+}
+.execution-lab {
+  background: #f4d7b8;
+}
+.watonomous {
+  background: #142636;
+}

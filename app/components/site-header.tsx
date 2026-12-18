@@ -1,63 +1,60 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { site } from "../portfolio";
 import { Icon } from "./glyph";
 
+const pages = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+];
+
 export function SiteHeader() {
+  const path = usePathname();
+  const router = useRouter();
+  useEffect(() => {
+    if (path !== "/") return;
+    // Preserve links shared before these sections had their own pages.
+    function followSection() {
+      const { hash } = window.location;
+      if (hash === "#about") router.replace("/about");
+      if (hash === "#contact") router.replace("/about#contact");
+    }
+    followSection();
+    window.addEventListener("hashchange", followSection);
+    return () => window.removeEventListener("hashchange", followSection);
+  }, [path, router]);
+  const current =
+    path.startsWith("/projects/") || path.startsWith("/work/") ? "/" : path;
   return (
     <header className="site-header">
-      <div className="header-inner">
-        <Link href="/" className="wordmark" aria-label="Pranav Thukral, home">
-          Pranav Thukral
-        </Link>
-        <nav aria-label="Contact and social links" className="header-links">
-          <a
-            className="icon-link"
-            href={site.x}
-            aria-label="X profile"
-            title="X"
-            target="_blank"
-            rel="noopener noreferrer"
+      <nav aria-label="Main" className="header-links">
+        {pages.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={
+              href === current
+                ? href === path
+                  ? "page"
+                  : "location"
+                : undefined
+            }
           >
-            <Icon name="x" />
-          </a>
-          <a
-            className="icon-link"
-            href={site.linkedin}
-            aria-label="LinkedIn profile"
-            title="LinkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="linkedin" />
-          </a>
-          <a
-            className="icon-link"
-            href={`mailto:${site.email}`}
-            aria-label="Email Pranav Thukral"
-            title="Email"
-          >
-            <Icon name="mail" />
-          </a>
-          <a
-            className="icon-link github-avatar-link"
-            href={site.github}
-            aria-label="GitHub profile"
-            title="GitHub"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="github-avatar"
-              src={site.avatar}
-              width={32}
-              height={32}
-              sizes="32px"
-              alt=""
-            />
-          </a>
-        </nav>
-      </div>
+            {label}
+          </Link>
+        ))}
+        <a
+          className="text-link"
+          href={site.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Résumé <Icon name="arrow" />
+        </a>
+      </nav>
     </header>
   );
 }

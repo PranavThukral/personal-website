@@ -1,6 +1,6 @@
 # pranavthukral.com
 
-My personal portfolio: work experience, selected projects, a few smaller things, and a way to get in touch. A white canvas with Manrope text and Source Serif accents, built with Next.js 16, React 19, TypeScript, and plain CSS.
+My personal portfolio, built with Next.js 16, React 19, TypeScript and plain CSS. Blue ink on warm white paper, with Source Serif headings, Manrope body text and a handwritten note in Caveat. The goose plays guitar.
 
 The design takes inspiration from the open image galleries and article pages at [ishaand.com](https://www.ishaand.com/), and the personal, restrained feel of [rajan.sh](https://www.rajan.sh/). The implementation, content, and artwork are specific to this portfolio.
 
@@ -15,15 +15,17 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 
 ## Content
 
-- `app/portfolio.ts`: profile, work experience, projects, interests, honours, and article text.
+- `app/portfolio.ts` holds the profile, experience, projects, honours and article text. The home page opens with RBC and FOES, followed by six projects. `/about` includes honours and the contact form.
 - `app/projects/[slug]/page.tsx` and `app/work/[slug]/page.tsx`: individual article pages.
 - `app/globals.css`: layout, typography, responsive styles, and reduced-motion/print support.
-- `app/components/scroll-rail.tsx`: section navigation with the current section marked while scrolling.
-- `app/components/ambient-background.tsx` and its CSS module: a cached character texture and a small cursor spotlight moved with transforms. No continuous render loop or idle redraws; the spotlight stays off for reduced motion, touch devices, hidden tabs, and unfocused windows.
+- `app/components/scroll-rail.tsx` tracks the current section on article pages.
+- `app/components/guitar-goose.tsx` plays a chord through Web Audio when a visitor activates the illustration. The notes cycle through G, D, Em and Cmaj7. The artwork is in `public/goose.png`.
+- `app/components/sidebar.tsx` keeps the intro and contact links in view on desktop. On small screens the intro sits above the gallery and the navigation stays at the top.
+- `app/components/gallery-artwork.tsx` pairs project screenshots with a chart from the Execution Lab baseline simulation and an illustration of WATonomous path planning.
 - `app/components/project-artwork.tsx` and its CSS module: coordinated project covers with individual palettes, original product screenshots, and enlarged detail crops. RBC and FOES use complementary brand compositions in `entry-cover.tsx` and `globals.css`.
 - `public/shots/`: project screenshots. `public/resume.pdf`: linked résumé.
 
-The selected projects include The Pitch Deck, Coin, BankingBench, and Threadline. Project articles include live demo and GitHub links. The descriptions were checked against their repositories; Coin uses synthetic financial data, BankingBench reports results on its authored task sets, and Threadline prepares replies for review and copying.
+The gallery features The Pitch Deck, Coin, BankingBench, Threadline, Execution Lab and WATonomous. The articles link to project repositories and available demos. Coin uses synthetic financial data, BankingBench reports results on its authored task sets, and Threadline prepares replies for review and copying.
 
 The contact form opens a prefilled draft in the visitor's email app. It does not submit to a server or claim to send an email. No credentials or external mail service are required.
 
