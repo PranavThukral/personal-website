@@ -170,9 +170,9 @@
 }
 
 .banking {
-  --ink: #28455e;
-  --accent: #6f91ad;
-  --paper: #dfe8ef;
+  --ink: #10372d;
+  --accent: #649e84;
+  --paper: #d1e9db;
 }
 
 .banking .light {
@@ -194,16 +194,29 @@
 }
 
 .banking .detailWindow {
-  width: 27%;
+  width: 34%;
   right: 5%;
   bottom: 10%;
   transform: rotate(4deg);
 }
 
+.execution {
+  --ink: #0c1c30;
+  --accent: #548eb2;
+  --paper: #d9e9f5;
+}
+
+.execution .detailWindow {
+  width: 44%;
+  bottom: 8%;
+  right: 4%;
+  transform: rotate(4deg);
+}
+
 .threadline {
-  --ink: #214e4b;
-  --accent: #638f87;
-  --paper: #dce9e5;
+  --ink: #202036;
+  --accent: #8471bf;
+  --paper: #e7e2f6;
 }
 
 .threadline .mainWindow {
@@ -222,7 +235,7 @@
 }
 
 .threadline .windowChrome {
-  background: #1e3540;
+  background: #282441;
   color: #cad7d6;
   border-bottom-color: rgb(255 255 255 / 10%);
 }

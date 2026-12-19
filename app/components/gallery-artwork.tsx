@@ -42,15 +42,15 @@ function ExecutionChart() {
       role="img"
       aria-label="Simulated shortfall for the same buy order. Immediate 1.39, TWAP 33.61, VWAP 27.65 basis points."
     >
-      <rect x="46" y="34" width="548" height="332" rx="12" fill="#fffdf8" />
-      <g fill="#39291e">
+      <rect x="46" y="34" width="548" height="332" rx="12" fill="#0c1c30" />
+      <g fill="#f2f7ff">
         <text x="82" y="88" fontSize="25" fontWeight="650" letterSpacing="-0.7">
           Execution shortfall
         </text>
         <text x="558" y="88" textAnchor="end" fontSize="15">
           50,000 shares
         </text>
-        <path d="M82 112H558" stroke="#dfd6ca" />
+        <path d="M82 112H558" stroke="#35506b" />
         {rows.map(([name, value], i) => (
           <g key={name} transform={`translate(82 ${151 + i * 64})`}>
             <text y="5" fontSize="15" fontWeight="600">
@@ -62,7 +62,7 @@ function ExecutionChart() {
               width="270"
               height="24"
               rx="3"
-              fill="#f4efe9"
+              fill="#233b53"
             />
             <rect
               x="114"
@@ -70,14 +70,14 @@ function ExecutionChart() {
               width={value * 7.5}
               height="24"
               rx="3"
-              fill={i === 0 ? "#266348" : "#d56532"}
+              fill={["#ff9a55", "#83adfc", "#69ead1"][i]}
             />
             <text x="476" y="5" textAnchor="end" fontSize="16" fontWeight="600">
               {value.toFixed(2)} bps
             </text>
           </g>
         ))}
-        <text x="82" y="339" fill="#806e5f" fontSize="14">
+        <text x="82" y="339" fill="#b6cada" fontSize="14">
           Simulated buy order · 10:00 – 11:00 ET
         </text>
       </g>

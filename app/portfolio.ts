@@ -207,8 +207,8 @@ export const projects: Entry[] = [
     summary:
       "Ten synthetic banking coding tasks that put the graders themselves to the test. Reference solutions, alternative implementations, and plausible bugs expose weak checks; hardened graders reduced accepted wrong solutions from 20 of 30 to zero in the measured set.",
     tools: ["Python", "FastAPI", "PostgreSQL"],
-    image: "/shots/bankingbench.jpg",
-    imageAlt: "BankingBench dashboard for evaluating synthetic banking tasks",
+    image: "/shots/bankingbench-graders.jpg",
+    imageAlt: "BankingBench comparing the bugs missed by the first and hardened tests",
     link: {
       label: "Explore BankingBench",
       href: "https://bankingbench.vercel.app",
@@ -238,7 +238,7 @@ export const projects: Entry[] = [
       {
         title: "Making the results inspectable",
         paragraphs: [
-          "The Python harness runs solutions in fresh workspaces, with fresh PostgreSQL databases for the tasks that need them, and generates an offline HTML report. Tasks also export to the Harbor format, with oracle checks for the reference solution and untouched starter.",
+          "You can search by task or tool, filter by difficulty, and open the test results for any solution. The Python harness runs solutions in fresh workspaces, with fresh PostgreSQL databases for the tasks that need them, and generates an offline HTML report. Tasks also export to the Harbor format, with oracle checks for the reference solution and untouched starter.",
           "The benchmark uses author-written, synthetic scenarios; no model has been evaluated on the task set yet. Its contribution is a reproducible way to examine grader quality and failure modes, with explicit limits around test coverage and execution isolation.",
         ],
       },
@@ -252,9 +252,9 @@ export const projects: Entry[] = [
     summary:
       "An email workbench that turns long threads into actionable overviews, source-linked next steps, and reply drafts based on your notes. Review the evidence, update the wording, and copy a response when it is ready, with example scenarios and live AI support.",
     tools: ["React", "Fastify", "Turso", "Grok"],
-    image: "/shots/threadline.jpg",
+    image: "/shots/threadline-queue.jpg",
     imageAlt:
-      "Threadline interface for understanding email threads and reviewing reply drafts",
+      "Threadline highlighting two interview requests beside the original email",
     link: {
       label: "Try Threadline",
       href: "https://threadline-five-rust.vercel.app",
@@ -270,7 +270,7 @@ export const projects: Entry[] = [
       {
         title: "Making a thread easier to act on",
         paragraphs: [
-          "Threadline is an email action workbench for the gap between reading a message and deciding what to do. The workspace brings an inbox, the original conversation, an actionable overview, and a reply composer into one view.",
+          "Threadline groups mail by what needs a reply, what’s waiting on someone else, and what’s done. You can expand the whole conversation or collapse older messages to focus on the latest reply.",
           "Overviews surface requests, open questions, commitments, dates, and suggested next actions. Numbered citations expand and highlight the exact source text, so you can inspect the evidence behind an interpretation instead of relying on a summary alone.",
         ],
       },
@@ -298,6 +298,9 @@ export const projects: Entry[] = [
     summary:
       "A simulator that replays one stock order three ways. Keeping the market data fixed makes it easier to see what timing and liquidity change.",
     tools: ["TypeScript", "React", "Python", "FastAPI"],
+    image: "/shots/execution-lab.jpg",
+    imageAlt:
+      "Execution Lab showing a simulated hour of prices and volume above the three order presets",
     link: {
       label: "Try Execution Lab",
       href: "https://execution-lab-three.vercel.app/",
@@ -324,7 +327,7 @@ export const projects: Entry[] = [
         paragraphs: [
           "In the baseline example, prices rise while the simulated buyer is trading. Buying immediately has the lowest shortfall in that replay. Switching to a sell order changes the picture because later sales benefit from the higher prices.",
           "My favourite example is the liquidity squeeze. All three schedules manage to fill exactly 57,925 of 200,000 shares. In that scenario, the volume limit matters more than how the order is split.",
-          "The demo runs on generated data with modeled costs. Each replay can be inspected minute by minute and exported for another look.",
+          "The demo opens with a recorded baseline. Move along the chart to inspect the simulated price and volume for each minute, then run another scenario to compare modeled costs and export the fills.",
         ],
       },
     ],

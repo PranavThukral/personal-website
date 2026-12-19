@@ -23,12 +23,17 @@ const compositions: Record<string, Composition> = {
   bankingbench: {
     theme: "banking",
     domain: "bankingbench.vercel.app",
-    detail: { x: 719, y: 164, width: 472, height: 461 },
+    detail: { x: 704, y: 138, width: 493, height: 401 },
+  },
+  "execution-lab": {
+    theme: "execution",
+    domain: "execution-lab-three.vercel.app",
+    detail: { x: 620, y: 78, width: 620, height: 310 },
   },
   threadline: {
     theme: "threadline",
     domain: "threadline-five-rust.vercel.app",
-    detail: { x: 964, y: 235, width: 285, height: 252 },
+    detail: { x: 976, y: 308, width: 284, height: 197 },
   },
 };
 

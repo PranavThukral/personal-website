@@ -56,19 +56,19 @@
   transform: translate(-23.1%, -16%);
 }
 .bankingbench {
-  background: linear-gradient(30deg, #e0daf6 10%, #f6d9d3 78%, #fae2c8);
+  background: linear-gradient(135deg, #e4eedb, #b7d8c9);
 }
 .bankingbench .window {
-  width: 58%;
-  aspect-ratio: 470 / 461;
-  border-radius: 2.5cqw;
+  width: 75%;
+  aspect-ratio: 493 / 401;
+  border-radius: 3cqw;
 }
 .bankingbench img {
-  width: 272.34%;
-  transform: translate(-56.25%, -20.5%);
+  width: 259.635%;
+  transform: translate(-55%, -17.25%);
 }
 .threadline {
-  background: #b9dcd3;
+  background: linear-gradient(135deg, #dcd4fb, #f4e0ed);
 }
 .threadline .window {
   width: 117%;
@@ -79,7 +79,7 @@
   width: 100%;
 }
 .execution-lab {
-  background: #f4d7b8;
+  background: linear-gradient(145deg, #d4eaf1, #a6c5dd);
 }
 .watonomous {
   background: #142636;
