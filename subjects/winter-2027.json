@@ -1,0 +1,536 @@
+{
+  "term": "winter-2027",
+  "title": "Winter 2027",
+  "courses": [
+    {
+      "id": "ec-140",
+      "code": "EC140",
+      "name": "Introduction to Macroeconomics",
+      "institution": "Wilfrid Laurier University",
+      "outline": {
+        "source": "outline",
+        "summary": "How do choices about spending, saving, investment and trade shape Canada’s economy? The course moves from measuring GDP, unemployment and inflation to building a model and using it to evaluate monetary and fiscal policy.",
+        "instructor": {
+          "name": "Dr. Ken Jackson",
+          "email": "kjackson@wlu.ca",
+          "office": "LH3008",
+          "hours": "Mon/Wed 12:30–2 p.m. and Tue/Thu 1:30–3 p.m. Individual or small-group meetings can also take place on Zoom."
+        },
+        "resources": ["myls", "book", "iclicker", "mpr", "interest-rate", "budget"],
+        "assessmentNote": "Both tests and the final are in person and cumulative. Expect more questions on recent material. Times are in Toronto time.",
+        "coursework": [
+          {
+            "label": "How marks count",
+            "detail": "Part 1 counts the best 16 of 20 or more items for 4%. Part 2 counts the best 24 of 30 or more for 6%. Part 3 counts the best 16 of 20 or more for 4%. These weights cover all four types of coursework together."
+          },
+          {
+            "label": "Before class",
+            "detail": "Complete one Learning Curve module per chapter in Achieve. The usual deadlines are midnight on Sundays and Tuesdays before class. Part 1 deadlines are delayed for access setup. Use the posted dates in Achieve."
+          },
+          {
+            "label": "During class",
+            "detail": "iClicker grades reflect participation and performance from Week 2. You can join any live EC140 lecture, including by livestream when available. Zoom streams and recordings are not guaranteed. Occasional Zoom tutorials will be recorded."
+          },
+          {
+            "label": "After class",
+            "detail": "Each chapter has an Achieve homework set. Retry questions until the posted deadline, usually about a week after class and earlier around tests."
+          },
+          {
+            "label": "Before tests",
+            "detail": "Watch for review quizzes on MyLS. Retry them until the deadline. Your best score on each counts toward coursework."
+          },
+          {
+            "label": "Late work",
+            "detail": "No late minor assessments or extensions. The best-score rules account for missed work. Contact the instructor promptly if a serious issue prevents participation for two weeks or longer."
+          }
+        ],
+        "scheduleNote": "Use the date on your timetable for each pair. The outline marks March 17 and 29 with an asterisk but gives no explanation. Check MyLS for updates.",
+        "textbook": "Principles of Macroeconomics, 2nd Canadian edition (2026), by Milligan, Oreopoulos, Stevenson and Wolfers. Chapters 9–23. The $83.13 digital package includes the e-text, Achieve and iClicker through MyLS.",
+        "policies": [
+          {
+            "label": "Exam aids and rooms",
+            "detail": "Write in your assigned campus room. Bring a non-programmable, non-graphing calculator and one 8.5 × 11 inch sheet of notes. Both sides may be handwritten or printed. No other aids are permitted."
+          },
+          {
+            "label": "Known test conflicts",
+            "detail": "For religious observance, a direct academic conflict or varsity athletics, notify the instructor as soon as possible, generally within the first two weeks. An alternate sitting close to the original time may be possible."
+          },
+          {
+            "label": "Missed tests",
+            "detail": "There are no deferred midterms. For another substantive reason, complete the Missed Midterm quiz explaining your absence. The test weight shifts to the final."
+          },
+          {
+            "label": "Final exam",
+            "detail": "Keep April 15–30 available. The university normally publishes the schedule in late February. For an eligible missed final, petition through Lazaridis with documentation. Deferred finals normally take place in late May or early June."
+          },
+          {
+            "label": "Integrity and privacy",
+            "detail": "Follow Laurier’s academic integrity rules. Sessions may be recorded for the class, including names, voices and images. Contact the instructor about privacy concerns. Obtain specific permission before recording. Keep teaching materials within the course and do not redistribute them."
+          },
+          {
+            "label": "Land acknowledgment",
+            "detail": "Laurier acknowledges the Haldimand tract, the traditional lands of the Neutral, Anishnaabe and Haudenosaunee peoples, and the Dish with One Spoon Treaty. The outline also discusses the 1784 Haldimand Treaty and the loss of Six Nations lands."
+          }
+        ],
+        "support": [
+          {
+            "label": "MyLS help",
+            "detail": "For technical help with MyLearningSpace, email",
+            "email": "myls@wlu.ca"
+          },
+          {
+            "label": "Economics advising",
+            "detail": "For progression, co-op and transfer requirements, contact",
+            "email": "econadvising@wlu.ca"
+          },
+          {
+            "label": "Lazaridis petitions",
+            "detail": "For final exam deferrals and other petitions, contact",
+            "email": "lazardispetitions@wlu.ca"
+          },
+          {
+            "label": "Accessible Learning",
+            "detail": "Contact Laurier’s Accessible Learning Centre for academic accommodations and support."
+          }
+        ]
+      },
+      "helpfulLinks": ["book", "myls", "iclicker"],
+      "sources": [
+        {
+          "id": "outline",
+          "title": "Winter 2027 course outline",
+          "evidence": "EC140 · Winter 2027. Check MyLearningSpace for changes to the schedule and assessment dates."
+        },
+        {
+          "id": "myls",
+          "title": "MyLearningSpace",
+          "url": "https://mylearningspace.wlu.ca/",
+          "evidence": "Open EC140 for announcements, slides, review quizzes and grades. Check here for schedule changes."
+        },
+        {
+          "id": "book",
+          "title": "Textbook & Achieve via MyLS",
+          "url": "https://mylearningspace.wlu.ca/",
+          "evidence": "Open the textbook link inside EC140 for Learning Curve, chapter homework and exact due dates."
+        },
+        {
+          "id": "iclicker",
+          "title": "iClicker Student",
+          "url": "https://student.iclicker.com/",
+          "evidence": "Follow the registration instructions in MyLS. Graded lecture questions start January 18."
+        },
+        {
+          "id": "mpr",
+          "title": "Monetary Policy Reports",
+          "url": "https://www.bankofcanada.ca/publications/mpr/",
+          "evidence": "Bank of Canada archive for the optional October report and the January report used in class."
+        },
+        {
+          "id": "interest-rate",
+          "title": "Policy rate announcements",
+          "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+          "evidence": "Bank of Canada decisions, including the March announcement when released."
+        },
+        {
+          "id": "budget",
+          "title": "Federal budget",
+          "url": "https://budget.canada.ca/",
+          "evidence": "Government of Canada budget documents for the April discussion of debt sustainability."
+        }
+      ],
+      "weeks": [
+        {
+          "id": "week-1",
+          "label": "Week 1",
+          "title": "Introduction to EC140 · Introduction to macroeconomics",
+          "start": "2027-01-11",
+          "end": "2027-01-17",
+          "source": "outline",
+          "part": "Part 1 · Measuring macroeconomics",
+          "sessions": [
+            {
+              "dates": "Jan 11/12",
+              "topic": "Introduction to EC140",
+              "reading": "Course outline"
+            },
+            {
+              "dates": "Jan 13/14",
+              "topic": "Introduction to macroeconomics",
+              "reading": "October Monetary Policy Report · optional",
+              "url": "https://www.bankofcanada.ca/publications/mpr/"
+            }
+          ]
+        },
+        {
+          "id": "week-2",
+          "label": "Week 2",
+          "title": "Measuring economic activity · Economic growth",
+          "start": "2027-01-18",
+          "end": "2027-01-24",
+          "source": "outline",
+          "part": "Part 1 · Measuring macroeconomics",
+          "sessions": [
+            {
+              "dates": "Jan 18/19",
+              "topic": "Measuring economic activity",
+              "reading": "Ch. 9"
+            },
+            {
+              "dates": "Jan 20/21",
+              "topic": "Economic growth",
+              "reading": "Ch. 10"
+            }
+          ]
+        },
+        {
+          "id": "week-3",
+          "label": "Week 3",
+          "title": "Employment and unemployment · Inflation and money",
+          "start": "2027-01-25",
+          "end": "2027-01-31",
+          "source": "outline",
+          "part": "Part 1 · Measuring macroeconomics",
+          "sessions": [
+            {
+              "dates": "Jan 25/26",
+              "topic": "Employment and unemployment",
+              "reading": "Ch. 11"
+            },
+            {
+              "dates": "Jan 27/28",
+              "topic": "Inflation and money",
+              "reading": "Ch. 12"
+            }
+          ]
+        },
+        {
+          "id": "week-4",
+          "label": "Week 4",
+          "title": "Tracking the business cycle · Review",
+          "start": "2027-02-01",
+          "end": "2027-02-07",
+          "source": "outline",
+          "part": "Part 1 · Measuring macroeconomics",
+          "sessions": [
+            {
+              "dates": "Feb 1/2",
+              "topic": "Tracking the business cycle",
+              "reading": "Ch. 17"
+            },
+            {
+              "dates": "Feb 3/4",
+              "topic": "Review",
+              "reading": "January Monetary Policy Report",
+              "url": "https://www.bankofcanada.ca/publications/mpr/"
+            }
+          ]
+        },
+        {
+          "id": "week-5",
+          "label": "Week 5",
+          "title": "Consumption and savings · Investment",
+          "start": "2027-02-08",
+          "end": "2027-02-14",
+          "source": "outline",
+          "part": "Part 2 · An economic model",
+          "sessions": [
+            {
+              "dates": "Feb 8/9",
+              "topic": "Consumption and savings",
+              "reading": "Ch. 13"
+            },
+            {
+              "dates": "Feb 10/11",
+              "topic": "Investment",
+              "reading": "Ch. 14"
+            }
+          ]
+        },
+        {
+          "id": "reading-week",
+          "label": "Reading week",
+          "title": "No classes",
+          "start": "2027-02-16",
+          "end": "2027-02-19",
+          "source": "outline",
+          "part": "Part 2 · An economic model",
+          "break": true
+        },
+        {
+          "id": "week-6",
+          "label": "Week 6",
+          "title": "Banks, bonds and stocks · Currency and exchange rates",
+          "start": "2027-02-22",
+          "end": "2027-02-28",
+          "source": "outline",
+          "part": "Part 2 · An economic model",
+          "sessions": [
+            {
+              "dates": "Feb 22/23",
+              "topic": "Banks, bonds and stocks",
+              "reading": "Ch. 15"
+            },
+            {
+              "dates": "Feb 24/25",
+              "topic": "Currency and exchange rates",
+              "reading": "Ch. 16"
+            }
+          ]
+        },
+        {
+          "id": "week-7",
+          "label": "Week 7",
+          "title": "IS–MP analysis · Phillips curve and inflation",
+          "start": "2027-03-01",
+          "end": "2027-03-07",
+          "source": "outline",
+          "part": "Part 2 · An economic model",
+          "sessions": [
+            {
+              "dates": "Mar 1/2",
+              "topic": "IS–MP analysis",
+              "reading": "Ch. 18"
+            },
+            {
+              "dates": "Mar 3/4",
+              "topic": "Phillips curve and inflation",
+              "reading": "Ch. 19"
+            }
+          ]
+        },
+        {
+          "id": "week-8",
+          "label": "Week 8",
+          "title": "Putting it together · Review",
+          "start": "2027-03-08",
+          "end": "2027-03-14",
+          "source": "outline",
+          "part": "Part 2 · An economic model",
+          "sessions": [
+            {
+              "dates": "Mar 8/9",
+              "topic": "Putting it together",
+              "reading": "Ch. 20"
+            },
+            {
+              "dates": "Mar 10/11",
+              "topic": "Review",
+              "reading": "March Bank of Canada announcement",
+              "url": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+            }
+          ]
+        },
+        {
+          "id": "week-9",
+          "label": "Week 9",
+          "title": "The AD/AS model · From the short run to the long run in AD/AS",
+          "start": "2027-03-15",
+          "end": "2027-03-21",
+          "source": "outline",
+          "part": "Part 3 · Economic policy",
+          "sessions": [
+            {
+              "dates": "Mar 15/16",
+              "topic": "The AD/AS model",
+              "reading": "Ch. 21"
+            },
+            {
+              "dates": "Mar 17*/18",
+              "topic": "From the short run to the long run in AD/AS",
+              "reading": "Ch. 21"
+            }
+          ]
+        },
+        {
+          "id": "week-10",
+          "label": "Week 10",
+          "title": "Monetary policy · Monetary policy in Canada",
+          "start": "2027-03-22",
+          "end": "2027-03-28",
+          "source": "outline",
+          "part": "Part 3 · Economic policy",
+          "sessions": [
+            {
+              "dates": "Mar 22/23",
+              "topic": "Monetary policy",
+              "reading": "Ch. 22"
+            },
+            {
+              "dates": "Mar 24/25",
+              "topic": "Monetary policy in Canada",
+              "reading": "January MPR and March rate announcement",
+              "url": "https://www.bankofcanada.ca/publications/mpr/"
+            }
+          ]
+        },
+        {
+          "id": "week-11",
+          "label": "Week 11",
+          "title": "Fiscal policy · Government budgets",
+          "start": "2027-03-29",
+          "end": "2027-04-04",
+          "source": "outline",
+          "part": "Part 3 · Economic policy",
+          "sessions": [
+            {
+              "dates": "Mar 29*/30",
+              "topic": "Fiscal policy",
+              "reading": "Ch. 23"
+            },
+            {
+              "dates": "Mar 31 / Apr 1",
+              "topic": "Government budgets",
+              "reading": "Ch. 23"
+            }
+          ]
+        },
+        {
+          "id": "week-12",
+          "label": "Week 12",
+          "title": "Government debt sustainability · Summary and review",
+          "start": "2027-04-05",
+          "end": "2027-04-11",
+          "source": "outline",
+          "part": "Part 3 · Economic policy",
+          "sessions": [
+            {
+              "dates": "Apr 5/6",
+              "topic": "Government debt sustainability",
+              "reading": "Federal budget",
+              "url": "https://budget.canada.ca/"
+            },
+            {
+              "dates": "Apr 7/8",
+              "topic": "Summary and review"
+            }
+          ]
+        }
+      ],
+      "assessments": [
+        {
+          "id": "minor",
+          "title": "Coursework",
+          "weeks": [
+            "week-1",
+            "week-2",
+            "week-3",
+            "week-4",
+            "week-5",
+            "week-6",
+            "week-7",
+            "week-8",
+            "week-9",
+            "week-10",
+            "week-11",
+            "week-12"
+          ],
+          "weight": 14,
+          "source": "outline",
+          "pointer": "Course outline · Grading",
+          "coverage": {
+            "confirmed": ["Part 1 · 4%   /   Part 2 · 6%   /   Part 3 · 4%"],
+            "later": [],
+            "source": "outline",
+            "pointer": "Detailed course schedule"
+          }
+        },
+        {
+          "id": "introductory-test",
+          "title": "Introductory test",
+          "weeks": ["week-1", "week-2", "week-3", "week-4"],
+          "weight": 18,
+          "timing": {
+            "kind": "test",
+            "start": "2027-02-05T19:00:00-05:00",
+            "end": "2027-02-05T20:30:00-05:00",
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Course outline · Grading",
+          "coverage": {
+            "confirmed": ["Chapters 9–12 and 17"],
+            "later": [],
+            "source": "outline",
+            "pointer": "Detailed course schedule"
+          }
+        },
+        {
+          "id": "midterm",
+          "title": "Midterm test",
+          "weeks": ["week-1", "week-2", "week-3", "week-4", "week-5", "week-6", "week-7", "week-8"],
+          "weight": 28,
+          "timing": {
+            "kind": "test",
+            "start": "2027-03-12T19:00:00-05:00",
+            "end": "2027-03-12T21:00:00-05:00",
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Course outline · Grading",
+          "coverage": {
+            "confirmed": ["Chapters 9–20"],
+            "later": [],
+            "source": "outline",
+            "pointer": "Detailed course schedule"
+          }
+        },
+        {
+          "id": "final",
+          "title": "Final exam",
+          "weeks": [
+            "week-1",
+            "week-2",
+            "week-3",
+            "week-4",
+            "week-5",
+            "week-6",
+            "week-7",
+            "week-8",
+            "week-9",
+            "week-10",
+            "week-11",
+            "week-12"
+          ],
+          "weight": 40,
+          "timing": {
+            "kind": "window",
+            "start": "2027-04-15",
+            "end": "2027-04-30",
+            "minutes": 150
+          },
+          "source": "outline",
+          "pointer": "Course outline · Grading",
+          "coverage": {
+            "confirmed": ["Chapters 9–23"],
+            "later": [],
+            "source": "outline",
+            "pointer": "Detailed course schedule"
+          }
+        },
+        {
+          "id": "iclicker",
+          "title": "Graded iClicker participation",
+          "weeks": [
+            "week-2",
+            "week-3",
+            "week-4",
+            "week-5",
+            "week-6",
+            "week-7",
+            "week-8",
+            "week-9",
+            "week-10",
+            "week-11",
+            "week-12"
+          ],
+          "timing": {
+            "kind": "starts",
+            "start": "2027-01-18"
+          },
+          "source": "outline",
+          "pointer": "Lecture quizzes"
+        }
+      ]
+    }
+  ]
+}

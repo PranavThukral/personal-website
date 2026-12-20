@@ -6,19 +6,30 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "subjects": "tsx subjects/preview.ts",
+    "test:reader": "node subjects/reader.test.mjs",
+    "test:access": "node subjects/access.test.mjs"
   },
   "dependencies": {
+    "katex": "^0.19.1",
+    "luxon": "^3.7.2",
     "next": "16.4.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/luxon": "^3.7.6",
     "@types/node": "25.9.1",
     "@types/react": "19.2.15",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.2",
     "eslint-config-next": "16.4.6",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "6.0.3"
   }
 }

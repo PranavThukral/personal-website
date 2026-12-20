@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "../portfolio";
 import { GuitarGoose } from "./guitar-goose";
 import { Icon } from "./glyph";
 
 export function Sidebar() {
+  const path = usePathname();
+  if (path === "/subjects" || path.startsWith("/subjects/")) return null;
   return (
     <aside className="sidebar" aria-label="About Pranav Thukral">
       <GuitarGoose />
