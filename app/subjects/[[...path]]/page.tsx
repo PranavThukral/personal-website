@@ -3,8 +3,9 @@ import { MonthCalendar, type CalendarEvent } from "../calendar";
 import { notFound } from "next/navigation";
 import { Icon } from "../../components/glyph";
 import { ScrollRail } from "../../components/scroll-rail";
-import { directory, privateLibrary } from "../access";
+import winter from "../../../subjects/winter-2027.json";
 import { LessonBody } from "../lesson";
+import { assessmentDate, CourseOutline } from "../outline";
 import { readerSample } from "../../../subjects/reader-sample";
 import {
   currentWeek,
@@ -13,6 +14,7 @@ import {
   localDay,
   stamp,
   timeLabel,
+  validate,
   type Course,
   type Assessment,
   type Week,
@@ -20,8 +22,9 @@ import {
 import "katex/dist/katex.min.css";
 import "../subjects.css";
 
-export const metadata: Metadata = { title: "Subjects", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Subjects" };
 export const dynamic = "force-dynamic";
+const library = validate(winter);
 type Props = {
   params: Promise<{ path?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -47,9 +50,6 @@ function WeekLinks({ href = "" }: { href?: string }) {
     </nav>
   );
 }
-function due(a: Assessment) {
-  return a.due ? dateLabel(a.due, true) + " · " + timeLabel(a.due) : "Date unknown";
-}
 function Scope({ a }: { a: Assessment }) {
   return a.coverage ? (
     <>
@@ -65,42 +65,13 @@ function Scope({ a }: { a: Assessment }) {
 export default async function Subjects({ params, searchParams }: Props) {
   const { path = [] } = await params;
   const query = await searchParams;
-  const demo = !directory;
+  const demo = process.env.SUBJECTS_SAMPLE === "1";
   const scenario =
     demo && typeof query.case === "string" && ["moved", "conflict"].includes(query.case)
       ? query.case
       : "";
   const now = new Date();
-  let lib;
-  try {
-    lib = demo ? readerSample(scenario, now) : await privateLibrary();
-  } catch {
-    return (
-      <main className="article-main subjects" id="main-content">
-        <h1>Reader unavailable</h1>
-        <p>Check the lesson data and reader configuration.</p>
-      </main>
-    );
-  }
-  if (!lib)
-    return (
-      <main className="article-main subjects" id="main-content">
-        <Heading label="Private reader" title="Subjects" detail="Sign in to read your courses." />
-        <form className="sign-in" action="/subjects/session" method="post">
-          <label htmlFor="reader-key">Reader key</label>
-          <input
-            id="reader-key"
-            name="key"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-          <button>Sign in</button>
-          {query.invalid && <p role="alert">Check your reader key and try again.</p>}
-        </form>
-      </main>
-    );
-  const { courses, term, title } = lib;
+  const { courses, term, title } = demo ? readerSample(scenario, now) : library;
   const today = day(now);
   const link = (part = "", anchor = "", assessment = "") => {
     const search = new URLSearchParams();
@@ -109,12 +80,16 @@ export default async function Subjects({ params, searchParams }: Props) {
     return "/subjects" + part + (search.size ? "?" + search : "") + (anchor ? "#" + anchor : "");
   };
   const base = (c: Course) => "/" + term + "/" + c.id;
+  const outlineLink = (c: Course, anchor = "") => link(base(c) + "/outline", anchor);
   const weekLink = (c: Course, id: string, assessment = "") =>
-    link(base(c) + "/" + id, "", assessment);
+    c.outline && !c.weeks.find((w) => w.id === id)?.lesson
+      ? outlineLink(c, id)
+      : link(base(c) + "/" + id, "", assessment);
   function evidence(c: Course) {
     return function Original(key: string, label?: string) {
       const s = c.sources.find((s) => s.id === key)!;
-      const href = s.url || link("/sources", c.id + "-" + key);
+      const href =
+        key === c.outline?.source ? outlineLink(c) : s.url || link("/sources", c.id + "-" + key);
       return (
         <a href={href} rel="noreferrer">
           {label ?? s.title}
@@ -125,8 +100,10 @@ export default async function Subjects({ params, searchParams }: Props) {
   }
 
   function assessmentLink(c: Course, a: Assessment) {
+    if (a.source === c.outline?.source) return outlineLink(c, "assessment-" + a.id);
     const current = currentWeek(c, now);
-    const id = current && a.weeks.includes(current.id) ? current.id : a.weeks[0];
+    const linked = c.weeks.filter((w) => a.weeks.includes(w.id) && (!c.outline || w.lesson));
+    const id = current && linked.includes(current) ? current.id : linked[0]?.id;
     return link(base(c) + (id ? "/" + id : ""), "", a.id);
   }
   function frame(body: React.ReactNode, c?: Course) {
@@ -145,21 +122,14 @@ export default async function Subjects({ params, searchParams }: Props) {
             </a>
             {reading && <span>{c.name}</span>}
             {c && !reading && (
-              <a className="mobile-deadlines" href="#deadlines">
-                Deadlines ↓
+              <a className="mobile-course-info" href="#course-info">
+                Links &amp; dates ↓
               </a>
             )}
           </nav>
         )}
         {body}
-        <footer className="study-footer">
-          <span>{demo ? "Fictional sample" : title} · Toronto time</span>
-          {!demo && (
-            <form action="/subjects/session" method="post">
-              <button name="logout">Sign out</button>
-            </form>
-          )}
-        </footer>
+        <footer className="study-footer">{demo ? "Fictional sample" : title} · Toronto time</footer>
       </main>
     );
   }
@@ -167,16 +137,38 @@ export default async function Subjects({ params, searchParams }: Props) {
     const events: CalendarEvent[] = [];
     for (const [index, c] of courses.entries()) {
       for (const a of c.assessments) {
-        if (!a.due) continue;
-        events.push({
+        const timing = a.timing;
+        const start = timing?.start ?? a.due;
+        if (!start) continue;
+        const event = {
           course: c.code,
-          title: a.title,
           color: index % 8,
-          date: localDay(a.due),
-          instant: Date.parse(a.due),
-          time: timeLabel(a.due),
           url: assessmentLink(c, a),
-        });
+        };
+        if (timing?.kind === "window") {
+          for (const [date, label] of [
+            [timing.start, "opens"],
+            [timing.end, "ends"],
+          ]) {
+            events.push({
+              ...event,
+              date,
+              instant: Date.parse(date),
+              title: a.title + " window " + label,
+              time: "Exam date TBD",
+            });
+          }
+        } else {
+          const title =
+            timing?.kind === "test" && timing.tentative ? "Tentative · " + a.title : a.title;
+          events.push({
+            ...event,
+            date: localDay(start),
+            instant: Date.parse(start),
+            title: timing?.kind === "starts" ? title + " begins" : title,
+            time: timing?.kind === "starts" ? "In class" : timeLabel(start),
+          });
+        }
       }
     }
     return frame(
@@ -236,6 +228,11 @@ export default async function Subjects({ params, searchParams }: Props) {
 
   const c = courses.find((item) => term === path[0] && item.id === path[1]) ?? notFound();
   if (path.length > 3) notFound();
+  if (path[2] === "outline" && c.outline)
+    return frame(
+      <CourseOutline course={c} outline={c.outline} term={title} courseHref={link(base(c))} />,
+      c,
+    );
   const ref = evidence(c);
   const current = currentWeek(c, now);
   const selected = c.assessments.find(
@@ -245,7 +242,7 @@ export default async function Subjects({ params, searchParams }: Props) {
     return (
       <div className="assessment" key={a.id}>
         <h3>
-          {a.title} <span>· {due(a)}</span>
+          {a.title} <span>· {assessmentDate(a)}</span>
         </h3>
         <p className="scope-lines">
           <Scope a={a} />
@@ -281,11 +278,15 @@ export default async function Subjects({ params, searchParams }: Props) {
     );
   }
   if (path.length === 2) {
-    const past = c.weeks.filter((item) => item.end < today).reverse();
-    const future = c.weeks.filter((item) => item.start > today);
+    const available = c.outline ? c.weeks.filter((w) => w.lesson) : c.weeks;
+    const past = available.filter((item) => item.end < today).reverse();
+    const future = available.filter((item) => item.start > today);
+    const start = (a: Assessment) => a.timing?.start ?? a.due ?? "";
     const upcoming = c.assessments
-      .filter((a) => a.due && localDay(a.due) >= today)
-      .sort((a, b) => Date.parse(a.due!) - Date.parse(b.due!));
+      .filter(
+        (a) => start(a) && localDay(a.timing?.kind === "window" ? a.timing.end : start(a)) >= today,
+      )
+      .sort((a, b) => Date.parse(start(a)) - Date.parse(start(b)));
     return frame(
       <>
         <header className="course-heading" data-color={courses.indexOf(c) % 8}>
@@ -298,22 +299,40 @@ export default async function Subjects({ params, searchParams }: Props) {
         <div className="study-grid course-layout">
           <div>
             {selected && <div className="scope">{details(selected)}</div>}
-            <section className="current-week">
-              <h2>Current week</h2>
-              {current ? (
-                <>
-                  <a className="open-week" href={weekLink(c, current.id)}>
-                    <strong>{current.label}</strong>
-                    <span>{range(current)}</span>
-                    <Icon name="back" />
-                    <span className="week-title">{current.title}</span>
-                  </a>
-                  {current.lesson && <WeekLinks href={weekLink(c, current.id)} />}
-                </>
-              ) : (
-                <p className="empty-week">No teaching week scheduled today.</p>
-              )}
-            </section>
+            {(!c.outline || current?.lesson) && (
+              <section className="current-week">
+                <h2>Current week</h2>
+                {current ? (
+                  <>
+                    <a className="open-week" href={weekLink(c, current.id)}>
+                      <strong>{current.label}</strong>
+                      <span>{range(current)}</span>
+                      <Icon name="back" />
+                      <span className="week-title">{current.title}</span>
+                    </a>
+                    {current.lesson && <WeekLinks href={weekLink(c, current.id)} />}
+                  </>
+                ) : (
+                  <p className="empty-week">No teaching week scheduled today.</p>
+                )}
+              </section>
+            )}
+            {c.outline && !available.length && (
+              <section className="course-intro">
+                <h2>Course overview</h2>
+                <p>{c.outline.summary}</p>
+                <p className="fine">
+                  {title} · {c.outline.instructor.name}
+                </p>
+                <h2>Weekly lessons</h2>
+                <p>
+                  No lessons posted yet.
+                  {c.weeks[0]?.start > today &&
+                    " First lectures · " +
+                      (c.weeks[0].sessions?.[0]?.dates ?? dateLabel(c.weeks[0].start))}
+                </p>
+              </section>
+            )}
             {!!past.length && (
               <section id="past">
                 <h2>Past weeks</h2>
@@ -337,22 +356,36 @@ export default async function Subjects({ params, searchParams }: Props) {
               </details>
             )}
           </div>
-          <aside id="deadlines" className="deadlines">
-            <h2>Upcoming deadlines</h2>
-            {!upcoming.length && <p className="fine">No upcoming dates listed.</p>}
-            {upcoming.map((a) => (
-              <div className="deadline" key={a.id}>
-                <a aria-current={a === selected ? "true" : undefined} href={assessmentLink(c, a)}>
-                  <strong>{a.title}</strong>
-                  <span>{due(a)}</span>
-                </a>
-                {a.conflict && a !== selected && (
-                  <p>
-                    {a.conflict.message} {ref(a.conflict.source, a.conflict.pointer)}
-                  </p>
-                )}
-              </div>
-            ))}
+          <aside id="course-info" className="course-info">
+            <nav className="helpful-links" aria-labelledby="helpful">
+              <h2 id="helpful">Helpful links</h2>
+              {c.outline && <a href={outlineLink(c)}>Course outline</a>}
+              {c.helpfulLinks
+                ?.filter((key) => key !== c.outline?.source)
+                .map((key) => (
+                  <div key={key}>{ref(key)}</div>
+                ))}
+              {!c.outline && !c.helpfulLinks?.length && (
+                <a href={link("/sources", c.id)}>Course sources</a>
+              )}
+            </nav>
+            <section id="deadlines">
+              <h2>Upcoming dates</h2>
+              {!upcoming.length && <p className="fine">No upcoming dates listed.</p>}
+              {upcoming.map((a) => (
+                <div className="deadline" key={a.id}>
+                  <a aria-current={a === selected ? "true" : undefined} href={assessmentLink(c, a)}>
+                    <strong>{a.title}</strong>
+                    <span>{assessmentDate(a)}</span>
+                  </a>
+                  {a.conflict && a !== selected && (
+                    <p>
+                      {a.conflict.message} {ref(a.conflict.source, a.conflict.pointer)}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </section>
           </aside>
         </div>
       </>,
@@ -361,6 +394,7 @@ export default async function Subjects({ params, searchParams }: Props) {
   }
   const w = c.weeks.find((week) => week.id === path[2]) ?? notFound();
   const lesson = w.lesson;
+  if (c.outline && !lesson) notFound();
   const index = c.weeks.indexOf(w);
   const quizzes = c.assessments.filter(
     (a) => a.weeks.includes(w.id) && /\bquiz(?:zes)?\b/i.test(a.title),

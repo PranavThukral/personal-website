@@ -110,6 +110,18 @@ try {
       );
       assert.equal(await page.locator("#past > a").count(), 2);
       assert.ok(await page.locator("#deadlines .deadline").count());
+      assert.ok(await page.locator(".helpful-links a").count());
+      assert.equal(
+        await page.locator(".helpful-links + #deadlines h2").innerText(),
+        "Upcoming dates",
+      );
+      const linksBox = await page.locator(".helpful-links").boundingBox();
+      const datesBox = await page.locator("#deadlines").boundingBox();
+      assert.ok(linksBox.y + linksBox.height <= datesBox.y);
+      if (width === 1440) {
+        const weekBox = await page.locator(".current-week").boundingBox();
+        assert.ok(weekBox.x + weekBox.width <= linksBox.x);
+      }
       assert.equal(
         await page.locator(".article-body,.problem,.answer,.katex,.week-reading").count(),
         0,
@@ -141,7 +153,7 @@ try {
     assert.equal(await page.locator("h1").innerText(), "Week 2");
     await link("All weeks").click();
     await page.waitForURL(origin + course);
-    if (width === 390) await link("Deadlines ↓").click();
+    if (width === 390) await link("Links & dates ↓").click();
     await page.locator("#deadlines a").filter({ hasText: "Problem set 2" }).click();
     await page.locator(".scope").getByText("Coverage unknown").waitFor();
     await page.locator(".scope").getByText("Week 2").click();

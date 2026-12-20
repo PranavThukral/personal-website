@@ -136,6 +136,7 @@ export function sample(scenario: string) {
     name: "Algebra for Honours Mathematics",
     section: "001",
     institution: "Waterloo",
+    helpfulLinks: ["outline", "reading", "calendar"],
     sources: [
       {
         id: "outline",

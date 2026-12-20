@@ -236,18 +236,9 @@
   color: var(--course);
 }
 .study-footer {
-  display: flex;
-  gap: 18px;
-  align-items: baseline;
   margin-top: 36px;
   color: var(--muted);
   font-size: 12px;
-}
-.study-footer span {
-  margin-right: auto;
-}
-.subjects .study-footer button {
-  color: var(--secondary);
 }
 .subjects .article-nav {
   justify-content: flex-start;
@@ -257,7 +248,7 @@
 .subjects .article-nav > a {
   flex: none;
 }
-.subjects .article-nav .mobile-deadlines {
+.subjects .article-nav .mobile-course-info {
   display: none;
 }
 .course-heading {
@@ -280,12 +271,142 @@
   width: 11px;
 }
 .subjects .current-week h2,
-.subjects .deadlines h2 {
+.subjects .course-intro h2,
+.subjects .course-info h2 {
   margin-bottom: 16px;
   font-size: 26px;
 }
 .course-layout .scope {
   margin-bottom: 32px;
+}
+.course-intro h2:not(:first-child),
+.course-outline section {
+  margin-top: 36px;
+}
+.course-intro > p:not(.fine) {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--secondary);
+  line-height: 1.75;
+}
+.helpful-links {
+  margin-bottom: 32px;
+}
+.subjects .helpful-links a {
+  display: block;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.outline-links,
+.course-outline header > a,
+.outline-notes,
+.outline-session {
+  font-size: 14px;
+}
+.course-outline p,
+.outline-notes dd,
+.outline-session {
+  color: var(--secondary);
+}
+.outline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+  margin: 20px 0 16px;
+}
+.course-outline {
+  margin-top: 32px;
+}
+.course-outline h1 {
+  font-size: clamp(36px, 5vw, 46px);
+}
+.course-outline h1 + p,
+.course-outline h2 + p {
+  margin-block: 12px;
+  line-height: 1.75;
+}
+.outline-notes {
+  margin: 16px 0 0;
+}
+.outline-notes > div,
+.outline-assessment {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  break-inside: avoid;
+}
+.outline-notes > div {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 4px 24px;
+}
+.outline-notes dt,
+.outline-assessment h3 {
+  font-weight: 650;
+}
+.outline-notes dd {
+  margin: 0;
+}
+.outline-assessment h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+}
+.outline-assessment h3 span {
+  font-variant-numeric: tabular-nums;
+}
+.outline-assessment p {
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.outline-assessment:target,
+.outline-week:target {
+  border-left: 2px solid var(--ink);
+  padding-left: 14px;
+}
+.outline-week {
+  break-inside: avoid;
+}
+.outline-week h3 {
+  font:
+    500 22px/1.3 var(--font-serif),
+    Georgia,
+    serif;
+  margin: 32px 0 16px;
+}
+.outline-week-label {
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.outline-session {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 0 18px;
+  padding: 4px 0;
+}
+.outline-session:last-child {
+  padding-bottom: 14px;
+}
+@media (max-width: 640px) {
+  .outline-notes > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outline-links {
+    gap: 12px 18px;
+  }
+  .outline-session {
+    grid-template-columns: 95px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .outline-session > :nth-child(3) {
+    grid-column: 2;
+    font-size: 13px;
+  }
 }
 .subjects a.open-week {
   display: grid;
@@ -546,7 +667,7 @@
   color: var(--secondary);
   flex-shrink: 0;
 }
-.subjects .deadlines {
+.subjects .course-info {
   position: sticky;
   top: 110px;
   max-height: calc(100dvh - 128px);
@@ -594,20 +715,11 @@
   font-size: 13px;
   color: var(--ink);
 }
-.subjects .sign-in {
-  display: grid;
-  gap: 16px;
-  max-width: 360px;
-  margin: auto;
-}
-.subjects .sign-in input,
 .subjects textarea {
   width: 100%;
   padding: 8px;
   background: transparent;
   border: 1px solid var(--control-line);
-}
-.subjects textarea {
   min-height: 140px;
 }
 .subjects .record {
@@ -645,12 +757,12 @@
   .study-main {
     padding: 16px 0 40px;
   }
-  .subjects .deadlines {
+  .subjects .course-info {
     position: static;
     max-height: none;
     overflow: visible;
   }
-  .subjects .article-nav .mobile-deadlines {
+  .subjects .article-nav .mobile-course-info {
     display: block;
     margin-left: auto;
   }
@@ -833,12 +945,13 @@
   .study-grid {
     display: block;
   }
-  .subjects .deadlines {
+  .subjects .course-info {
     position: static;
     max-height: none;
     margin-top: 32px;
   }
   .subjects .article-nav,
+  .subjects .outline-links,
   .subjects .week-turn,
   .subjects .week-links,
   .subjects .actions,

@@ -374,6 +374,7 @@ export function readerSample(scenario: string, now: Date) {
     code,
     institution,
     section: "001",
+    helpfulLinks: ["calendar", "notes-3"],
     sources: [
       { id: "calendar", title: "Course calendar" },
       ...topics.map((unit, i) => ({

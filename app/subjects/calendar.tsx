@@ -63,9 +63,7 @@ export function MonthCalendar({ today, events }: { today: string; events: Calend
         <button
           className="day-tap"
           aria-pressed={active === key}
-          aria-label={
-            label + ", " + entries.length + (entries.length === 1 ? " deadline" : " deadlines")
-          }
+          aria-label={label + ", " + entries.length + (entries.length === 1 ? " event" : " events")}
           onClick={() => setSelected(key)}
         >
           <span className="day-number">{date.getUTCDate()}</span>
@@ -150,10 +148,10 @@ export function MonthCalendar({ today, events }: { today: string; events: Calend
                 {entry.course} · {entry.title}
                 <span>{entry.time}</span>
               </a>
-            )) ?? <p>No deadlines on this day.</p>}
+            )) ?? <p>No events on this day.</p>}
           </>
         ) : (
-          <p>No deadlines this month.</p>
+          <p>No events this month.</p>
         )}
       </div>
     </div>

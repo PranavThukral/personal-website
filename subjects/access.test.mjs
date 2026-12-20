@@ -1,19 +1,9 @@
-import {
-  mkdtempSync,
-  rmSync,
-  writeFileSync,
-  readFileSync,
-  readdirSync,
-} from "node:fs";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
-import { createServer } from "node:net";
-import { randomBytes } from "node:crypto";
+import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { chromium } from "playwright";
-import assert from "node:assert/strict";
+import { createServer } from "node:net";
 import { setTimeout as wait } from "node:timers/promises";
+import { chromium } from "playwright";
 
 const socket = createServer();
 socket.listen(0, "127.0.0.1");
@@ -22,65 +12,14 @@ const { port } = socket.address();
 socket.close();
 await once(socket, "close");
 const origin = "http://127.0.0.1:" + port;
-const key = randomBytes(32).toString("hex"),
-  marker = "Synthetic-" + randomBytes(12).toString("hex");
-const dir = mkdtempSync(join(tmpdir(), "subjects-access-"));
-writeFileSync(join(dir, "reader.key"), key);
-const data = {
-  term: "test",
-  title: marker,
-  courses: [
-    {
-      id: "test",
-      code: marker,
-      name: "Example",
-      institution: "Fictional",
-      section: "0",
-      sources: [
-        { id: "outline", title: "Outline", evidence: marker },
-      ],
-      weeks: [
-        {
-          id: "week-1",
-          label: "Week 1",
-          source: "outline",
-          title: marker,
-          start: "2027-01-01",
-          end: "2027-01-07",
-        },
-      ],
-      assessments: [],
-    },
-  ],
-};
-writeFileSync(join(dir, "reviewed.json"), JSON.stringify(data));
+const root = origin + "/subjects";
+const course = root + "/winter-2027/ec-140";
+const outline = course + "/outline";
 const server = spawn(
   process.execPath,
-  [
-    "node_modules/next/dist/bin/next",
-    "start",
-    "-H",
-    "127.0.0.1",
-    "-p",
-    String(port),
-  ],
-  {
-    env: { ...process.env, SUBJECTS_READER_DIR: dir },
-    stdio: ["ignore", "pipe", "pipe"],
-  },
+  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
+  { env: { ...process.env, SUBJECTS_SAMPLE: "0" }, stdio: "inherit" },
 );
-let logs = "";
-for (const pipe of [server.stdout, server.stderr])
-  pipe.on("data", (buf) => {
-    logs += buf;
-  });
-const post = (body, source = origin) =>
-  fetch(origin + "/subjects/session", {
-    method: "POST",
-    redirect: "manual",
-    headers: { origin: source },
-    body: new URLSearchParams(body),
-  });
 try {
   for (let i = 0; i < 80; i++) {
     try {
@@ -90,86 +29,62 @@ try {
       await wait(150);
     }
   }
-  for (const route of [
-    "",
-    "/test/test",
-    "/test/test/week-1",
-    "/sources",
-    "/files/reader.key",
-    "/api/search?q=example",
-    "/reviewed.json",
-    "/test/test/week-1?_rsc=test",
+  // Each request is independent, including deep links opened by a new student.
+  for (const [url, content] of [
+    [root, "EC140"],
+    [course, "Helpful links"],
+    [outline, "Grading"],
+    [root + "/sources", "Course sources"],
   ]) {
-    const response = await fetch(origin + "/subjects" + route, {
-      headers: route.includes("_rsc")
-        ? { RSC: "1" }
-        : { cookie: "subjects-session=9999999999999.forged" },
-    });
-    const body = await response.text();
-    assert.match(response.headers.get("cache-control"), /private.*no-store/);
-    assert.ok(
-      !body.includes(marker) && !body.includes(key) && body.includes("Sign in"),
-    );
+    const response = await fetch(url, { redirect: "error" });
+    assert.equal(response.status, 200, url);
+    assert.equal(response.headers.get("set-cookie"), null);
+    const html = await response.text();
+    assert.ok(html.includes(content), url);
+    assert.doesNotMatch(html, /type="password"|Reader key|Sign in|Sign out|Fictional sample/i);
   }
-  assert.equal((await post({ key }, "https://example.org")).status, 403);
-  assert.equal((await post({ key }, "null")).status, 403);
-  const invalid = await post({ key: "incorrect" });
-  assert.equal(invalid.headers.get("set-cookie"), null);
-  const login = await post({ key });
-  const cookie = login.headers.get("set-cookie");
-  assert.ok(
-    cookie && cookie.includes("HttpOnly") && /samesite=strict/i.test(cookie),
-  );
-  const signed = await fetch(origin + "/subjects/test/test/week-1", {
-    headers: { cookie: cookie.split(";")[0] },
-  });
-  assert.match(signed.headers.get("cache-control"), /private.*no-store/);
-  const body = await signed.text();
-  assert.ok(body.includes(marker) && !body.includes(key));
-  assert.match(
-    (await post({ logout: "1" })).headers.get("set-cookie"),
-    /Max-Age=0/i,
-  );
+  const oldSession = await fetch(root + "/session", { method: "POST" });
+  assert.ok([404, 405].includes(oldSession.status));
   const browser = await chromium.launch(
     process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {},
   );
   try {
-    const page = await browser.newPage();
-    page.setDefaultTimeout(4500);
-    await page.goto(origin + "/subjects/test/test/week-1");
-    await page.getByLabel("Reader key").fill(key);
-    const submit = page.waitForResponse((response) =>
-      response.url().endsWith("/subjects/session"),
-    );
-    await page.getByRole("button", { name: "Sign in" }).click();
-    assert.equal((await submit).status(), 303);
-    await page.getByRole("button", { name: "Sign out" }).click();
-    await page.getByLabel("Reader key").waitFor();
-    await page.goto(origin + "/subjects/test/test/week-1");
-    assert.equal(await page.locator(".sidebar").count(), 0);
-    assert.ok(!(await page.content()).includes(marker));
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        reducedMotion: "reduce",
+      });
+      page.setDefaultTimeout(5000);
+      await page.goto(outline + "#schedule");
+      await page.locator("#schedule").waitFor();
+      assert.match(await page.locator("#schedule").innerText(), /Reading [Ww]eek/);
+      await page.locator(".article-nav a").first().click();
+      await page.waitForURL(course);
+      const links = page.locator(".helpful-links a");
+      assert.equal(await links.first().innerText(), "Course outline");
+      assert.ok(await page.locator('.helpful-links a[href^="https:"]').count());
+      assert.equal(
+        await page.locator(".helpful-links + #deadlines h2").innerText(),
+        "Upcoming dates",
+      );
+      await links.first().click();
+      await page.waitForURL(outline);
+      assert.equal(await page.locator("#grading .outline-assessment").count(), 5);
+      assert.equal(await page.locator(".outline-week").count(), 13);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      assert.equal((await page.context().cookies()).length, 0);
+      await page.close();
+    }
   } finally {
     await browser.close();
   }
-  for (const file of readdirSync(".next/static", { recursive: true }).filter(
-    (f) => f.endsWith(".js"),
-  )) {
-    const client = readFileSync(join(".next/static", file), "utf8");
-    assert.ok(
-      !client.includes(marker) &&
-        !client.includes("SUBJECTS_READER_DIR") &&
-        !client.includes("reader.key"),
-    );
-  }
-  assert.ok(!logs.includes(marker) && !logs.includes(key));
-  console.log(
-    "Production access, cache, cookie, bundle and log checks passed.",
-  );
+  console.log("Public Subjects, course, outline and source links passed without a session.");
 } finally {
   if (server.exitCode === null) {
     server.kill();
     await once(server, "exit");
   }
-  if (dir.startsWith(join(tmpdir(), "subjects-access-")))
-    rmSync(dir, { recursive: true });
 }

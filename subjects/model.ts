@@ -82,6 +82,17 @@ export const weekSchema = z.object({
   end: z.iso.date(),
   source: id,
   reading: text.optional(),
+  part: text.optional(),
+  sessions: z
+    .array(
+      z.object({
+        dates: text,
+        topic: text,
+        reading: text.optional(),
+        url: url.optional(),
+      }),
+    )
+    .optional(),
   break: z.boolean().optional(),
   warning: text.optional(),
   lesson: lessonSchema.optional(),
@@ -91,6 +102,19 @@ export const assessmentSchema = z.object({
   title: text,
   weeks: z.array(id),
   due: date.optional(),
+  weight: z.number().min(0).max(100).optional(),
+  timing: z
+    .discriminatedUnion("kind", [
+      z.object({ kind: z.literal("starts"), start: z.iso.date() }),
+      z.object({ kind: z.literal("test"), start: moment, end: moment, tentative: z.boolean() }),
+      z.object({
+        kind: z.literal("window"),
+        start: z.iso.date(),
+        end: z.iso.date(),
+        minutes: z.number().int().positive(),
+      }),
+    ])
+    .optional(),
   release: date.optional(),
   close: date.optional(),
   source: id,
@@ -108,17 +132,33 @@ export const assessmentSchema = z.object({
     })
     .optional(),
 });
+const note = z.object({ label: text, detail: text, email: z.email().optional() });
+const outlineSchema = z.object({
+  source: id,
+  summary: text,
+  instructor: z.object({ name: text, email: z.email(), office: text, hours: text }),
+  resources: z.array(id).min(1),
+  assessmentNote: text,
+  coursework: z.array(note),
+  scheduleNote: text,
+  textbook: text,
+  policies: z.array(note),
+  support: z.array(note),
+});
 export const courseSchema = z.object({
   id,
   code: text,
   name: text,
   institution: text,
-  section: text,
+  section: text.optional(),
+  outline: outlineSchema.optional(),
+  helpfulLinks: z.array(id).optional(),
   sources: z.array(sourceSchema),
   weeks: z.array(weekSchema),
   assessments: z.array(assessmentSchema),
 });
 export type Course = z.infer<typeof courseSchema>;
+export type Outline = z.infer<typeof outlineSchema>;
 export type Source = Course["sources"][number];
 export type Week = Course["weeks"][number];
 export type Lesson = NonNullable<Week["lesson"]>;
@@ -177,6 +217,12 @@ export function validate(value: unknown) {
     function week(key: string) {
       if (!c.weeks.some((w) => w.id === key)) throw new Error("Unknown week");
     }
+    for (const key of c.helpfulLinks ?? []) ref(key);
+    if (c.outline) {
+      ref(c.outline.source, true);
+      for (const key of c.outline.resources) ref(key);
+      if (c.weeks.some((w) => w.id === "outline")) throw new Error("Reserved outline route");
+    }
     for (const [i, w] of c.weeks.entries()) {
       if (w.start > w.end || (i && c.weeks[i - 1].end >= w.start))
         throw new Error("Overlapping week map");
@@ -204,6 +250,13 @@ export function validate(value: unknown) {
       }
     }
     for (const a of c.assessments) {
+      if (a.timing && a.due) throw new Error("Ambiguous assessment date");
+      if (
+        a.timing &&
+        a.timing.kind !== "starts" &&
+        Date.parse(a.timing.end) <= Date.parse(a.timing.start)
+      )
+        throw new Error("Invalid assessment interval");
       ref(a.source);
       a.weeks.forEach((key) => week(key));
       if (a.coverage) ref(a.coverage.source);
