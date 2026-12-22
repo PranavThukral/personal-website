@@ -4,7 +4,17 @@ import { EntryCover } from "./entry-cover";
 import { Icon } from "./glyph";
 import { ScrollRail } from "./scroll-rail";
 
-export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
+export function EntryArticle({
+  entry,
+  next,
+  cover,
+  extras,
+}: {
+  entry: Entry;
+  next?: Entry;
+  cover?: React.ReactNode;
+  extras?: React.ReactNode[];
+}) {
   return (
     <main id="main-content" className="article-main">
       <ScrollRail
@@ -49,7 +59,7 @@ export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
             {entry.period ? ` · ${entry.period}` : ""}
           </p>
         </header>
-        <EntryCover entry={entry} article />
+        {cover ?? <EntryCover entry={entry} article />}
         <div id="overview" className="article-overview">
           <dl className="article-facts">
             {entry.facts.map((fact) => (
@@ -73,6 +83,7 @@ export function EntryArticle({ entry, next }: { entry: Entry; next?: Entry }) {
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {extras?.[index]}
             </section>
           ))}
         </div>

@@ -103,6 +103,87 @@ export const experience: Entry[] = [
 
 export const projects: Entry[] = [
   {
+    slug: "miscell",
+    kind: "projects",
+    title: "Miscell",
+    subtitle: "Spreadsheet checker trained in Excel",
+    summary:
+      "A small neural network that finds mistakes in spreadsheets. I trained it inside Excel, using nothing but formulas for the math.",
+    period: "Dec 2026",
+    tools: ["Excel", "Python", "NumPy", "PowerShell"],
+    image: "/miscell/network.jpg",
+    imageAlt:
+      "All 3,264 connections in the network, green for positive and red for negative",
+    repository: "https://github.com/PranavThukral/Miscell",
+    facts: [
+      { label: "Network", value: "101 inputs, 32 neurons, 1 output" },
+      { label: "Size", value: "3,297 parameters, each one an Excel cell" },
+      { label: "Training", value: "11,024 steps, all calculated by Excel" },
+      {
+        label: "Practice data",
+        value:
+          "10,544 spreadsheets I broke on purpose, then 41 with real mistakes",
+      },
+    ],
+    sections: [
+      {
+        title: "What it is",
+        paragraphs: [
+          "Miscell checks spreadsheets for mistakes. You give it an Excel file, and it gives you a list of the cells that look wrong, with the most suspicious ones at the top.",
+          "It mainly looks for easy-to-make mistakes, such as a plus that should be a minus, a total that stops a row early, or a number typed where a formula should be.",
+          "The whole network lives in an Excel workbook, where every weight is a cell and every neuron is a formula. The following video shows the training process and how it checks a spreadsheet filled with errors.",
+        ],
+      },
+      {
+        title: "Architecture",
+        paragraphs: [
+          "Miscell has two parts. The first is Python code that reads a cell and describes it with 101 numbers. The second is a neural network that turns those 101 numbers into one score between 0 and 1. The higher the score, the more suspicious the cell.",
+          "The network itself consists of 101 inputs, one hidden layer of 32 neurons, and one output. That size lets it all fit in one spreadsheet.",
+          "Here’s what happens to one cell, H4, which adds two numbers when it should subtract them:",
+        ],
+      },
+      {
+        title: "The 101 inputs",
+        paragraphs: [
+          "While the network cannot actually read the formula, it sees answers to 101 questions about the cell, and a lot of them come down to the same thing: does this cell match the ones around it?",
+          "I picked the questions, and training worked out how much each one matters. Switch between the three versions of H4 to see how the answers change the score.",
+        ],
+      },
+      {
+        title: "Backprop in Excel",
+        paragraphs: [
+          "To train a neural network, you show it some examples, measure how wrong it was, and nudge every weight so it’s a little less wrong next time. A library usually does that for you, but here, each step is its own worksheet and Excel formulas do all the math.",
+          "A short script copies the new weights back in, loads the next 32 examples and goes again.",
+        ],
+      },
+      {
+        title: "Where it breaks",
+        paragraphs: [
+          "Miscell looks for cells that don’t match their neighbours. That works when one cell is wrong. It doesn’t work when they’re all wrong in the same way.",
+          "In this table, Change should be this year minus last year. With one wrong sign, six rows subtract and one adds, so the odd one out is easy to find. Now make the whole column wrong. Every row adds, so they all match again, and Miscell doesn’t catch any of them.",
+        ],
+      },
+      {
+        title: "Two more networks",
+        paragraphs: [
+          "I trained two more networks to catch copied mistakes like that. Neither one solved it on real spreadsheets.",
+        ],
+      },
+      {
+        title: "Results",
+        paragraphs: [
+          "I tested Miscell on real spreadsheets where people had already found the mistakes.",
+        ],
+      },
+      {
+        title: "Try it",
+        paragraphs: [
+          "Download the ZIP, unzip it and open Start here.html. You’ll need Python 3.11 or newer.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "the-pitch-deck",
     kind: "projects",
     title: "The Pitch Deck",
