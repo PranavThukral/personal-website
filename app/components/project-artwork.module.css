@@ -170,9 +170,9 @@
 }
 
 .banking {
-  --ink: #10372d;
-  --accent: #649e84;
-  --paper: #d1e9db;
+  --ink: #141a33;
+  --accent: #6483dc;
+  --paper: #dbe4fa;
 }
 
 .banking .light {
@@ -207,7 +207,7 @@
 }
 
 .execution .detailWindow {
-  width: 44%;
+  width: 36%;
   bottom: 8%;
   right: 4%;
   transform: rotate(4deg);

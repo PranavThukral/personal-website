@@ -24,6 +24,7 @@ export function EntryArticle({
             id: `article-section-${index + 1}`,
             label: section.title,
           })),
+          ...(entry.changes ? [{ id: "changes", label: "What changed" }] : []),
         ]}
       />
       <div className="article-nav">
@@ -86,6 +87,21 @@ export function EntryArticle({
               {extras?.[index]}
             </section>
           ))}
+          {entry.changes ? (
+            <section id="changes" className="article-changes">
+              <h2>What changed</h2>
+              {entry.changes.map(({ date, items }) => (
+                <div key={date}>
+                  <h3>{date}</h3>
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          ) : null}
         </div>
         {entry.link ? (
           <a

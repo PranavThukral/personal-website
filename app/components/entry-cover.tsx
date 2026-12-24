@@ -9,7 +9,7 @@ export function EntryCover({
   entry: Entry;
   article?: boolean;
 }) {
-  if (entry.kind === "projects" && entry.slug !== "miscell") {
+  if (entry.kind === "projects") {
     return <ProjectArtwork entry={entry} article={article} />;
   }
 

@@ -4,6 +4,7 @@ import styles from "./study.module.css";
 
 export const Column = dynamic(() => import("./sheet"));
 export const Trace = dynamic(() => import("./trace"));
+export const Checker = dynamic(() => import("./checker"));
 
 export function Cover({ alt }: { alt?: string }) {
   return (

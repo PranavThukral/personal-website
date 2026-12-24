@@ -70,7 +70,7 @@ function ExecutionChart() {
               width={value * 7.5}
               height="24"
               rx="3"
-              fill={["#ff9a55", "#83adfc", "#69ead1"][i]}
+              fill={["#ff9a55", "#83adfc", "#e08ac4"][i]}
             />
             <text x="476" y="5" textAnchor="end" fontSize="16" fontWeight="600">
               {value.toFixed(2)} bps
@@ -98,8 +98,8 @@ function RouteMap() {
           <circle cx="1" cy="1" r="1.05" fill="#6a8899" opacity=".5" />
         </pattern>
         <linearGradient id="scan" x1="0" y1="1" x2="1" y2="0">
-          <stop stopColor="#75ecd1" stopOpacity=".35" />
-          <stop offset="1" stopColor="#75ecd1" stopOpacity="0" />
+          <stop stopColor="#8fb4ff" stopOpacity=".35" />
+          <stop offset="1" stopColor="#8fb4ff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <rect y="-48" width="640" height="496" fill="url(#grid)" />
@@ -115,21 +115,21 @@ function RouteMap() {
       </g>
       <path
         d="M124 285L186 223L222 187H339L396 244"
-        stroke="#66ceb9"
+        stroke="#6f8fd6"
         strokeWidth="4"
         strokeDasharray="4 8"
       />
       <path
         d="M124 286L202 208L224 186H342L400 186L467 186L517 136V99"
-        stroke="#7dfbce"
+        stroke="#8fb4ff"
         strokeWidth="4"
         strokeLinejoin="round"
       />
-      <circle cx="124" cy="286" r="8" fill="#7dfbce" />
+      <circle cx="124" cy="286" r="8" fill="#8fb4ff" />
       <circle cx="517" cy="99" r="16" stroke="#ffb46c" strokeWidth="2" />
       <circle cx="517" cy="99" r="6" fill="#ffb46c" />
       <path d="M286 186L410 62A175 175 0 0 1 410 310Z" fill="url(#scan)" />
-      <g stroke="#7dfbce" opacity=".5">
+      <g stroke="#8fb4ff" opacity=".5">
         {[53, 89, 125, 161].map((r) => (
           <path
             key={r}
@@ -147,7 +147,7 @@ function RouteMap() {
           strokeLinecap="round"
         />
         <circle cx="7" r="7" fill="#142839" />
-        <circle cx="7" r="3" fill="#7dfbce" />
+        <circle cx="7" r="3" fill="#8fb4ff" />
       </g>
     </svg>
   );

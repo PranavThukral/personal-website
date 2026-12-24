@@ -6,15 +6,33 @@ import {
   Worksheets,
 } from "../miscell-demo/architecture";
 import {
+  Checker,
   Column,
   Cover,
   Downloads,
   Trace,
   Walkthrough,
 } from "../miscell-demo/study";
+import { RobotDemo } from "../robot-demo";
 import { notFound } from "next/navigation";
 import { projects } from "../../portfolio";
 import { EntryArticle } from "../../components/entry-article";
+
+// One per section of the article, in order.
+const extras: Record<string, React.ReactNode[]> = {
+  miscell: [
+    <Walkthrough key="video" />,
+    <Checker key="checker" />,
+    <Pipeline key="pipeline" />,
+    <Trace key="trace" />,
+    <Worksheets key="worksheets" />,
+    <Column key="column" />,
+    <Networks key="networks" />,
+    <Results key="results" />,
+    <Downloads key="downloads" />,
+  ],
+  watonomous: [<RobotDemo key="robot" />],
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,20 +77,7 @@ export default async function ProjectPage({ params }: Props) {
           <Cover alt={projects[index].imageAlt} />
         ) : undefined
       }
-      extras={
-        slug === "miscell"
-          ? [
-              <Walkthrough key="video" />,
-              <Pipeline key="pipeline" />,
-              <Trace key="trace" />,
-              <Worksheets key="worksheets" />,
-              <Column key="column" />,
-              <Networks key="networks" />,
-              <Results key="results" />,
-              <Downloads key="downloads" />,
-            ]
-          : undefined
-      }
+      extras={extras[slug]}
       entry={projects[index]}
       next={projects[(index + 1) % projects.length]}
     />

@@ -32,6 +32,16 @@
     transform: scale(1.035);
   }
 }
+.miscell {
+  background: linear-gradient(135deg, #e6edfd, #c3d3f7);
+}
+.miscell .window {
+  width: 82%;
+  aspect-ratio: 4 / 3;
+}
+.miscell img {
+  width: 100%;
+}
 .the-pitch-deck {
   background: #dce8d9;
 }
@@ -48,15 +58,15 @@
 }
 .coin .window {
   width: 62%;
-  aspect-ratio: 500 / 448;
+  aspect-ratio: 500 / 476;
   border-radius: 2.4cqw;
 }
 .coin img {
   width: 256%;
-  transform: translate(-23.1%, -16%);
+  transform: translate(-23.1%, -13.5%);
 }
 .bankingbench {
-  background: linear-gradient(135deg, #e4eedb, #b7d8c9);
+  background: linear-gradient(135deg, #e3eafc, #b4c5f1);
 }
 .bankingbench .window {
   width: 75%;
@@ -71,7 +81,7 @@
   background: linear-gradient(135deg, #dcd4fb, #f4e0ed);
 }
 .threadline .window {
-  width: 117%;
+  width: 118.5%;
   left: 9%;
   top: 12%;
 }

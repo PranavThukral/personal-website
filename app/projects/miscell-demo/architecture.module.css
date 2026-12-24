@@ -94,8 +94,8 @@
 }
 .cases button[aria-pressed="true"] {
   color: white;
-  background: #1e7145;
-  border-color: #1e7145;
+  background: var(--ink);
+  border-color: var(--ink);
 }
 .layers {
   display: grid;
@@ -165,7 +165,7 @@
   gap: 4px;
 }
 .score output {
-  color: #1e7145;
+  color: var(--ink);
   font-size: 34px;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
@@ -268,8 +268,8 @@
   height: 5px;
   max-width: 230px;
   margin-top: 8px;
-  background: linear-gradient(#1e7145, #1e7145) 0 / var(--share) 100% no-repeat
-    #e6e8e2;
+  background: linear-gradient(var(--ink), var(--ink)) 0 / var(--share) 100%
+    no-repeat #e6e8e2;
 }
 
 .networks {

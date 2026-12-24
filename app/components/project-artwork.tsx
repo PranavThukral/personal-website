@@ -6,7 +6,10 @@ import styles from "./project-artwork.module.css";
 type Composition = {
   theme: string;
   domain: string;
-  detail: { x: number; y: number; width: number; height: number };
+  /** The second window: part of the main screenshot, or another view of the app. */
+  detail: { width: number; height: number } & (
+    { x: number; y: number } | { src: string; alt: string }
+  );
 };
 
 const compositions: Record<string, Composition> = {
@@ -18,17 +21,27 @@ const compositions: Record<string, Composition> = {
   coin: {
     theme: "coin",
     domain: "askcoin.vercel.app",
-    detail: { x: 867, y: 78, width: 380, height: 326 },
+    detail: { x: 312, y: 112, width: 262, height: 150 },
   },
   bankingbench: {
     theme: "banking",
     domain: "bankingbench.vercel.app",
-    detail: { x: 704, y: 138, width: 493, height: 401 },
+    detail: {
+      src: "/shots/bankingbench-challenge.jpg",
+      alt: "Testing a fee of CAD 100.00 catches one of three wrong solutions.",
+      width: 1068,
+      height: 804,
+    },
   },
   "execution-lab": {
     theme: "execution",
     domain: "execution-lab-three.vercel.app",
-    detail: { x: 620, y: 78, width: 620, height: 310 },
+    detail: {
+      src: "/shots/execution-lab-costs.jpg",
+      alt: "Total cost of the order: Immediate $697.68, TWAP $16,873.47, Forecast VWAP $13,885.00.",
+      width: 1158,
+      height: 740,
+    },
   },
   threadline: {
     theme: "threadline",
@@ -63,14 +76,19 @@ export function ProjectArtwork({
   }
 
   const { detail } = composition;
-  // Both layers share the same source, including a higher resolution detail crop.
+  // A crop is enlarged from the main screenshot, so both layers share one file.
   const sizes = "(max-width: 800px) 110vw, 960px";
 
   return (
     <div
       className={`entry-cover ${styles.artwork} ${styles[composition.theme]}`}
       role="img"
-      aria-label={`${entry.title}: ${entry.imageAlt ?? entry.title}`}
+      aria-label={[
+        `${entry.title}: ${entry.imageAlt ?? entry.title}`,
+        "alt" in detail ? detail.alt : "",
+      ]
+        .join(" ")
+        .trim()}
     >
       <div className={styles.light} aria-hidden="true" />
       <div className={styles.orbit} aria-hidden="true" />
@@ -100,20 +118,29 @@ export function ProjectArtwork({
         style={{ aspectRatio: `${detail.width} / ${detail.height}` }}
         aria-hidden="true"
       >
-        <Image
-          className={styles.detailScreenshot}
-          src={entry.image}
-          width={1280}
-          height={800}
-          sizes={sizes}
-          style={{
-            width: `${(1280 / detail.width) * 100}%`,
-            height: `${(800 / detail.height) * 100}%`,
-            left: `${(-detail.x / detail.width) * 100}%`,
-            top: `${(-detail.y / detail.height) * 100}%`,
-          }}
-          alt=""
-        />
+        {"src" in detail ? (
+          <Image
+            src={detail.src}
+            fill
+            sizes="(max-width: 800px) 45vw, 350px"
+            alt=""
+          />
+        ) : (
+          <Image
+            className={styles.detailScreenshot}
+            src={entry.image}
+            width={1280}
+            height={800}
+            sizes={sizes}
+            style={{
+              width: `${(1280 / detail.width) * 100}%`,
+              height: `${(800 / detail.height) * 100}%`,
+              left: `${(-detail.x / detail.width) * 100}%`,
+              top: `${(-detail.y / detail.height) * 100}%`,
+            }}
+            alt=""
+          />
+        )}
       </div>
     </div>
   );

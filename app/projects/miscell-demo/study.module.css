@@ -11,7 +11,6 @@
   background: var(--surface);
 }
 .demo {
-  --ink: #1e7145;
   margin-top: 22px;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -113,7 +112,7 @@
   font-weight: 600;
 }
 .links a {
-  color: #1e7145;
+  color: var(--ink);
 }
 .demo .result p,
 .demo > p {
@@ -131,7 +130,7 @@
 }
 .links a:first-child {
   color: white;
-  background: #1e7145;
+  background: var(--ink);
   padding: 12px 16px;
   border-radius: 8px;
 }

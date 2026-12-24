@@ -15,8 +15,10 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 
 ## Content
 
-- `app/portfolio.ts` holds the profile, experience, projects, honours and article text. The home page opens with RBC and FOES, followed by six projects. `/about` includes honours and the contact form.
+- `app/portfolio.ts` holds the profile, experience, projects, honours and article text. The home page opens with RBC and FOES, followed by seven projects. A project’s `changes` are its dated “What changed” notes, shown at the end of its page. `/about` includes honours and the contact form.
 - `app/projects/[slug]/page.tsx` and `app/work/[slug]/page.tsx`: individual article pages.
+- `app/projects/miscell-demo/checker.tsx` checks a spreadsheet in the browser. `public/miscell/checker/worker.js` loads Python through [Pyodide](https://pyodide.org) from jsDelivr on the first check, then runs Miscell’s own code from `checker.zip`. Rebuild that file in the Miscell repository with `python -m tools.package_browser "<this repo>/public/miscell/checker/checker.zip"`. The wheels beside it come from PyPI, unchanged.
+- `app/projects/robot-demo/` runs the WATonomous navigation nodes. Rebuild `public/robot/navigation.wasm` with `make wasm` in `web/` of the `wato_asd_training` repository, then copy it over from `web/build/`.
 - `app/globals.css`: layout, typography, responsive styles, and reduced-motion/print support.
 - `app/components/scroll-rail.tsx` tracks the current section on article pages.
 - Click the goose to loop a fingerpicked arpeggio at 75 bpm. Click again or switch tabs to stop. Each new play cycles through G, D, Em and Cmaj7. `app/components/guitar-goose.tsx` loads each loop from `public/goose-guitar/` only when requested. The illustration is in `public/goose.png`.
@@ -25,7 +27,7 @@ Open http://localhost:3000. `npm run build` builds production, `npm run lint` ru
 - `app/components/project-artwork.tsx` and its CSS module: coordinated project covers with individual palettes, original product screenshots, and enlarged detail crops. RBC and FOES use complementary brand compositions in `entry-cover.tsx` and `globals.css`.
 - `public/shots/`: project screenshots. `public/resume.pdf`: linked résumé.
 
-The gallery features The Pitch Deck, Coin, BankingBench, Threadline, Execution Lab and WATonomous. The articles link to project repositories and available demos. Coin uses synthetic financial data, BankingBench reports results on its authored task sets, and Threadline prepares replies for review and copying.
+The gallery features Miscell, The Pitch Deck, Coin, BankingBench, Threadline, Execution Lab and WATonomous. The articles link to project repositories and available demos. Coin uses made-up accounts and real stock prices, BankingBench reports results on its authored task sets, and Threadline prepares replies for review and copying.
 
 The contact form opens a prefilled draft in the visitor's email app. It does not submit to a server or claim to send an email. No credentials or external mail service are required.
 

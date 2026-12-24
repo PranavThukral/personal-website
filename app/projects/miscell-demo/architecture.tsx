@@ -157,7 +157,7 @@ const results = [
     found: "842 of 1,028",
     share: 82,
     flagged: "1,183",
-    note: "The first set is 14 spreadsheets that researchers checked by hand. Most of the mistakes were numbers typed where a formula should be, and Miscell is quite effective at catching those.",
+    note: "The first set is 14 spreadsheets that researchers checked by hand. Most of the mistakes were numbers typed where a formula should be, and Miscell is quite effective at catching those. One spreadsheet had a lot of them, though, and supplied 537 of the 842. Without it, Miscell found 63% of the mistakes, and a little under half of the cells it flagged were real ones.",
   },
   {
     name: "Enron",

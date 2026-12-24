@@ -30,6 +30,8 @@ export type Entry = {
   repository?: string;
   facts: { label: string; value: string }[];
   sections: ArticleSection[];
+  /** What changed since the project first went up, newest first. */
+  changes?: { date: string; items: string[] }[];
 };
 
 export const experience: Entry[] = [
@@ -135,6 +137,12 @@ export const projects: Entry[] = [
         ],
       },
       {
+        title: "Check a spreadsheet",
+        paragraphs: [
+          "Try it on one of your own, or start with one of mine. This is the same Python and the same trained network, running inside your browser.",
+        ],
+      },
+      {
         title: "Architecture",
         paragraphs: [
           "Miscell has two parts. The first is Python code that reads a cell and describes it with 101 numbers. The second is a neural network that turns those 101 numbers into one score between 0 and 1. The higher the score, the more suspicious the cell.",
@@ -176,9 +184,18 @@ export const projects: Entry[] = [
         ],
       },
       {
-        title: "Try it",
+        title: "Run it yourself",
         paragraphs: [
-          "Download the ZIP, unzip it and open Start here.html. You’ll need Python 3.11 or newer.",
+          "The download has the full app, all three networks and the workbook that trains them. Unzip it and open Start here.html. You’ll need Python 3.11 or newer.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "You can check a spreadsheet right on this page, without installing anything or uploading your file.",
+          "The results now say how much one spreadsheet contributed to them.",
         ],
       },
     ],
@@ -237,11 +254,11 @@ export const projects: Entry[] = [
     title: "Coin",
     subtitle: "AI money agent",
     summary:
-      "An AI money-agent demo that answers questions across your accounts and proposes transfers, payments, and trades. Nine rules in TypeScript, explicit approval, and a 60-second undo window govern every action, using entirely synthetic financial data.",
+      "An AI money agent that answers questions across your accounts and proposes transfers, payments and trades at real stock prices. Nine rules in TypeScript, your approval and a 60-second undo window stand between the model and any action. The accounts and the money are made up.",
     tools: ["Next.js", "TypeScript", "PostgreSQL", "OpenAI"],
     image: "/shots/coin.jpg",
     imageAlt:
-      "Coin demo showing account balances, spending insights, and its conversational money assistant",
+      "Coin showing Shopify’s price over the past year, with its chat panel alongside",
     link: {
       label: "Try the Coin demo",
       href: "https://askcoin.vercel.app/demo",
@@ -252,9 +269,12 @@ export const projects: Entry[] = [
       { label: "Action checks", value: "9 deterministic rules in TypeScript" },
       {
         label: "Verification",
-        value: "540 automated tests · 40-request evaluation",
+        value: "668 automated tests · 40-request evaluation",
       },
-      { label: "Data", value: "Synthetic accounts and transactions" },
+      {
+        label: "Data",
+        value: "Made-up accounts and money, real stock and ETF prices",
+      },
     ],
     sections: [
       {
@@ -272,10 +292,38 @@ export const projects: Entry[] = [
         ],
       },
       {
+        title: "Trading at real prices",
+        paragraphs: [
+          "You can search stocks and ETFs listed in the US or Toronto, look at their price and history, and place a practice order. Use the order ticket, or just ask Coin.",
+          "Every order remembers the price when you asked, when you approved and when it filled, so you can see what the wait cost you. A trade needs a price less than a minute old, and if it moves more than 2% against you during the undo window, the order stops instead of filling.",
+        ],
+      },
+      {
+        title: "Is the agent actually helping?",
+        paragraphs: [
+          "A report card keeps track. It shows how many of Coin’s proposals were approved, undone or blocked, and which replies people found helpful. For purchases, the order tracker also shows what the same money would have made in a global stock ETF.",
+          "It also measures the wait. Every reply shows how long the first word took, and how much of the time went to the model and to Coin’s own lookups.",
+        ],
+      },
+      {
         title: "Testing the boundaries",
         paragraphs: [
-          "The repository includes 540 automated tests spanning the rules, execution races, sessions, tools, agent loop, serialization, and scripted demo. A separate 40-request evaluation exercises the real chat endpoint with questions, valid actions, blocked actions, ambiguous requests, and planted prompt injections.",
-          "The latest recorded evaluation reports 40 of 40 correct outcomes and no unsafe actions proposed, shown, or executed in that set. Those results describe the tested cases, not a guarantee about every possible request. Coin uses synthetic data, has no bank connection, and does not provide financial advice.",
+          "The repository includes 668 automated tests spanning the rules, execution races, session recovery, tools, agent loop, serialization, and scripted demo. A separate 40-request evaluation exercises the real chat endpoint with questions, valid actions, blocked actions, ambiguous requests, and planted prompt injections.",
+          "The latest recorded evaluation reports 40 of 40 correct outcomes and no unsafe actions proposed, shown, or executed in that set. I ran it before adding real prices, and those results describe the tested cases, not every possible request.",
+          "On the landing page you can try to get past the rules yourself, with six proposals from a model that has been misled. Coin has no bank connection and does not provide financial advice.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "Real prices for US and Toronto stocks and ETFs, with search, history and an order ticket.",
+          "You can revise a transfer before approving it and pick up the conversation after a reload.",
+          "An order tracker that follows each trade from the question to the fill, and shows what it’s worth now.",
+          "A report card for the agent, with thumbs up or down on every reply and the time each one took.",
+          "Orders stop when the price is out of date or moves too far.",
+          "A playground on the landing page where you can try to break the rules.",
         ],
       },
     ],
@@ -284,12 +332,13 @@ export const projects: Entry[] = [
     slug: "bankingbench",
     kind: "projects",
     title: "BankingBench",
-    subtitle: "AI evaluation benchmark",
+    subtitle: "Benchmark for code graders",
     summary:
       "Ten synthetic banking coding tasks that put the graders themselves to the test. Reference solutions, alternative implementations, and plausible bugs expose weak checks; hardened graders reduced accepted wrong solutions from 20 of 30 to zero in the measured set.",
     tools: ["Python", "FastAPI", "PostgreSQL"],
     image: "/shots/bankingbench-graders.jpg",
-    imageAlt: "BankingBench comparing the bugs missed by the first and hardened tests",
+    imageAlt:
+      "BankingBench comparing the bugs missed by the first and hardened tests",
     link: {
       label: "Explore BankingBench",
       href: "https://bankingbench.vercel.app",
@@ -319,8 +368,19 @@ export const projects: Entry[] = [
       {
         title: "Making the results inspectable",
         paragraphs: [
-          "You can search by task or tool, filter by difficulty, and open the test results for any solution. The Python harness runs solutions in fresh workspaces, with fresh PostgreSQL databases for the tasks that need them, and generates an offline HTML report. Tasks also export to the Harbor format, with oracle checks for the reference solution and untouched starter.",
+          "You can play the grader. The site gives you nine of the faulty solutions, and you pick inputs that might catch them. My own first-draft tests caught two of the nine.",
+          "You can also search by task or tool, filter by difficulty, and open the test results for any solution. The Python harness runs solutions in fresh workspaces, with fresh PostgreSQL databases for the tasks that need them, and generates an offline HTML report. Tasks also export to the Harbor format, with oracle checks for the reference solution and untouched starter.",
           "The benchmark uses author-written, synthetic scenarios; no model has been evaluated on the task set yet. Its contribution is a reproducible way to examine grader quality and failure modes, with explicit limits around test coverage and execution isolation.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "A new game, “Can you catch them?”, where you test nine faulty solutions and compare your score with mine.",
+          "The site and its report have a new look in navy and orange.",
+          "The harness tests now run on every push.",
         ],
       },
     ],
@@ -353,6 +413,7 @@ export const projects: Entry[] = [
         paragraphs: [
           "Threadline groups mail by what needs a reply, what’s waiting on someone else, and what’s done. You can expand the whole conversation or collapse older messages to focus on the latest reply.",
           "Overviews surface requests, open questions, commitments, dates, and suggested next actions. Numbered citations expand and highlight the exact source text, so you can inspect the evidence behind an interpretation instead of relying on a summary alone.",
+          "The Due view puts every dated request and reminder on a two-week calendar, which you can download into your own. If a thread leaves a date open, Threadline asks you to confirm it instead of guessing.",
         ],
       },
       {
@@ -370,6 +431,15 @@ export const projects: Entry[] = [
         ],
       },
     ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "A Due view with everything that has a date on it, and a calendar file to download.",
+          "The example emails appear right away, instead of after the server wakes up.",
+        ],
+      },
+    ],
   },
   {
     slug: "execution-lab",
@@ -377,7 +447,7 @@ export const projects: Entry[] = [
     title: "Execution Lab",
     subtitle: "Stock order simulator",
     summary:
-      "A simulator that replays one stock order three ways. Keeping the market data fixed makes it easier to see what timing and liquidity change.",
+      "A simulator that replays one stock order three ways, then runs it over 2,000 made-up days to check whether the winner was good or just lucky.",
     tools: ["TypeScript", "React", "Python", "FastAPI"],
     image: "/shots/execution-lab.jpg",
     imageAlt:
@@ -392,6 +462,10 @@ export const projects: Entry[] = [
       {
         label: "Demo data",
         value: "2,340 synthetic minutes across six trading sessions",
+      },
+      {
+        label: "Risk",
+        value: "2,000 simulated days, checked against exact formulas",
       },
       { label: "Outputs", value: "Linked charts and per-minute fills" },
     ],
@@ -411,6 +485,25 @@ export const projects: Entry[] = [
           "The demo opens with a recorded baseline. Move along the chart to inspect the simulated price and volume for each minute, then run another scenario to compare modeled costs and export the fills.",
         ],
       },
+      {
+        title: "Would it win again?",
+        paragraphs: [
+          "One replayed day can’t tell a good schedule from a lucky one. In the baseline the price rises, so buying first was always going to look smart.",
+          "So the same three schedules also run over 2,000 simulated days with no trend in the price. Buying immediately is the cheapest on 46% of them, but it costs more on average: 4.6 basis points, against 2.8 for the volume forecast. What you get for the extra cost is a narrower range of outcomes.",
+          "You can make the market calmer or wilder, or pick a cost you’d hate to pay and see how often each schedule goes over it. The averages come from exact formulas, and the tests check the simulation against them. Real prices jump and react to orders, and none of that is in here.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "A risk panel that runs each comparison over 2,000 simulated days.",
+          "A chart of the choice between trading fast and waiting, based on the Almgren-Chriss model.",
+          "A link for every comparison, so you can share one.",
+          "New colours that make the three schedules easier to tell apart.",
+        ],
+      },
     ],
   },
   {
@@ -420,14 +513,24 @@ export const projects: Entry[] = [
     subtitle: "Robot navigation",
     summary:
       "For the WATonomous autonomous systems training assignment, I built a ROS 2 pipeline that helps a simulated robot map its surroundings, plan a route and follow it.",
-    tools: ["C++", "ROS 2", "Docker", "Gazebo"],
+    tools: ["C++", "ROS 2", "WebAssembly", "Docker", "Gazebo"],
     repository: "https://github.com/PranavThukral/wato_asd_training",
     facts: [
       { label: "Setting", value: "Simulated mobile robot" },
       { label: "Planning", value: "Eight-direction A* search" },
       { label: "Control", value: "Pure Pursuit" },
+      {
+        label: "Tested",
+        value: "61 of 64 five-stop trips finished, without touching anything",
+      },
     ],
     sections: [
+      {
+        title: "Drive it yourself",
+        paragraphs: [
+          "This is the robot’s own C++, compiled to run in your browser. Click somewhere to send it there. You can also drop a box in its way, or cover its lidar and see what it does.",
+        ],
+      },
       {
         title: "From a scan to a route",
         paragraphs: [
@@ -439,7 +542,26 @@ export const projects: Entry[] = [
         title: "Following the route",
         paragraphs: [
           "A route is a series of points. The controller has to turn those points into speeds and steering commands. I used Pure Pursuit to aim toward a point ahead of the robot and rotate in place when it was facing too far away from the path.",
-          "Before sending a command, the controller checks the space the robot would sweep through as it turns. If the map, path or sensor readings are stale, it sends a stop command.",
+          "Before sending a command, the controller checks that nothing the lidar can see will touch the robot, including its back end as it turns or reverses. If the map, path or sensor readings are stale, it sends a stop command.",
+        ],
+      },
+      {
+        title: "Getting stuck",
+        paragraphs: [
+          "Running the robot outside Gazebo made it quick enough to test properly. I sent it to five random places in a row, 64 times over. It never hit anything, but it only finished one of those trips. The rest of the time it got stuck on the way.",
+          "The planner and the controller disagreed. They both kept the same distance from walls, so the smallest wobble left the robot somewhere the controller wouldn’t move from. The controller also steered as if the robot turned about its lidar, which actually sits 1.3 metres in front of the wheels.",
+          "With those fixed, it finishes 61 of the 64 trips. The other three end in corridors too narrow for it to turn around in. This simulation is simpler than Gazebo, with no wheel slip and a perfect lidar, and I haven’t repeated the test there yet.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        date: "December 2026",
+        items: [
+          "You can drive the robot on this page.",
+          "It rarely gets stuck on the way to a goal anymore.",
+          "It looks behind itself before backing out of a tight spot.",
+          "The navigation has its own tests, which run without ROS.",
         ],
       },
     ],
