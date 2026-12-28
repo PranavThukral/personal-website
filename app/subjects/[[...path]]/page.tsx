@@ -160,7 +160,9 @@ export default async function Subjects({ params, searchParams }: Props) {
           }
         } else {
           const title =
-            timing?.kind === "test" && timing.tentative ? "Tentative · " + a.title : a.title;
+            timing && "tentative" in timing && timing.tentative
+              ? "Tentative · " + a.title
+              : a.title;
           events.push({
             ...event,
             date: localDay(start),
@@ -331,6 +333,7 @@ export default async function Subjects({ params, searchParams }: Props) {
                     " First lectures · " +
                       (c.weeks[0].sessions?.[0]?.dates ?? dateLabel(c.weeks[0].start))}
                 </p>
+                <a href={outlineLink(c, "schedule")}>View schedule and readings →</a>
               </section>
             )}
             {!!past.length && (
@@ -376,7 +379,7 @@ export default async function Subjects({ params, searchParams }: Props) {
                 <div className="deadline" key={a.id}>
                   <a aria-current={a === selected ? "true" : undefined} href={assessmentLink(c, a)}>
                     <strong>{a.title}</strong>
-                    <span>{assessmentDate(a)}</span>
+                    <span>{assessmentDate(a, true)}</span>
                   </a>
                   {a.conflict && a !== selected && (
                     <p>

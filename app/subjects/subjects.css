@@ -675,6 +675,11 @@
   padding-inline: 6px;
   margin-inline: -6px;
 }
+.course-layout:has(.course-intro) .course-info {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
 .deadline {
   padding: 15px 0;
   border-top: 1px solid var(--line);

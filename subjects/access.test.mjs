@@ -15,6 +15,8 @@ const origin = "http://127.0.0.1:" + port;
 const root = origin + "/subjects";
 const course = root + "/winter-2027/ec-140";
 const outline = course + "/outline";
+const math = root + "/winter-2027/math-138";
+const mathOutline = math + "/outline";
 const server = spawn(
   process.execPath,
   ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
@@ -34,6 +36,8 @@ try {
     [root, "EC140"],
     [course, "Helpful links"],
     [outline, "Grading"],
+    [math, "Calculus 2 for Honours Mathematics"],
+    [mathOutline, "Best 8 of 9"],
     [root + "/sources", "Course sources"],
   ]) {
     const response = await fetch(url, { redirect: "error" });
@@ -76,6 +80,56 @@ try {
         false,
       );
       assert.equal((await page.context().cookies()).length, 0);
+      await page.goto(root);
+      await page.locator(".course-list a").filter({ hasText: "MATH 138" }).click();
+      await page.waitForURL(math);
+      assert.equal(await page.locator(".sidebar,.goose,.open-week").count(), 0);
+      assert.equal(await links.first().getAttribute("href"), new URL(mathOutline).pathname);
+      assert.equal(await page.locator(".helpful-links a[href*='odyssey.uwaterloo.ca']").count(), 1);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
+      await links.first().click();
+      await page.waitForURL(mathOutline);
+      assert.deepEqual(await page.locator("#grading h3 span").allTextContents(), [
+        "20%",
+        "30%",
+        "50%",
+      ]);
+      assert.match(
+        await page.locator("#assessment-midterm").innerText(),
+        /Wednesday, Mar 3.*7:00.*8:50/,
+      );
+      assert.match(await page.locator("#assessment-final").innerText(), /Registrar/);
+      assert.equal(await page.locator("#contacts a[href^='mailto:']").count(), 10);
+      assert.equal(await page.locator(".outline-week").count(), 13);
+      assert.equal(await page.locator("#quizzes .outline-assessment").count(), 9);
+      const dates = [
+        "Jan 20",
+        "Jan 27",
+        "Feb 3",
+        "Feb 10",
+        "Feb 24",
+        "Mar 10",
+        "Mar 17",
+        "Mar 24",
+        "Mar 31",
+      ];
+      for (const [i, date] of dates.entries()) {
+        const quiz = page.locator("#assessment-quiz-" + (i + 1));
+        const text = await quiz.innerText();
+        assert.ok(text.includes("Tentative · Wednesday, " + date + " · 4:00"));
+        assert.match(text, /50 min.*\n+Expected/);
+        assert.equal(await quiz.locator("a").getAttribute("href"), "#week-" + (i + 1));
+      }
+      await page.locator("#assessment-quiz-5 a").click();
+      await page.waitForURL(mathOutline + "#week-5");
+      assert.match(await page.locator("#week-5").innerText(), /Differential equations/);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+      );
       await page.close();
     }
   } finally {

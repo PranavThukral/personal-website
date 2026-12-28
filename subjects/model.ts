@@ -103,9 +103,16 @@ export const assessmentSchema = z.object({
   weeks: z.array(id),
   due: date.optional(),
   weight: z.number().min(0).max(100).optional(),
+  note: text.optional(),
   timing: z
     .discriminatedUnion("kind", [
       z.object({ kind: z.literal("starts"), start: z.iso.date() }),
+      z.object({
+        kind: z.literal("quiz"),
+        start: moment,
+        minutes: z.number().int().positive(),
+        tentative: z.boolean(),
+      }),
       z.object({ kind: z.literal("test"), start: moment, end: moment, tentative: z.boolean() }),
       z.object({
         kind: z.literal("window"),
@@ -136,7 +143,8 @@ const note = z.object({ label: text, detail: text, email: z.email().optional() }
 const outlineSchema = z.object({
   source: id,
   summary: text,
-  instructor: z.object({ name: text, email: z.email(), office: text, hours: text }),
+  instructor: z.object({ name: text, email: z.email(), office: text.optional(), hours: text }),
+  quizNote: text.optional(),
   resources: z.array(id).min(1),
   assessmentNote: text,
   coursework: z.array(note),
@@ -251,11 +259,7 @@ export function validate(value: unknown) {
     }
     for (const a of c.assessments) {
       if (a.timing && a.due) throw new Error("Ambiguous assessment date");
-      if (
-        a.timing &&
-        a.timing.kind !== "starts" &&
-        Date.parse(a.timing.end) <= Date.parse(a.timing.start)
-      )
+      if (a.timing && "end" in a.timing && Date.parse(a.timing.end) <= Date.parse(a.timing.start))
         throw new Error("Invalid assessment interval");
       ref(a.source);
       a.weeks.forEach((key) => week(key));

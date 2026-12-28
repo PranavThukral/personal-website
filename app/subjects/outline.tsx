@@ -7,20 +7,16 @@ import {
   type Outline,
 } from "../../subjects/model";
 
-export function assessmentDate(a: Assessment) {
+export function assessmentDate(a: Assessment, compact = false) {
   const t = a.timing;
   if (!t) return a.due ? dateLabel(a.due, true) + " · " + timeLabel(a.due) : "Date unknown";
   if (t.kind === "starts") return "Starts " + dateLabel(t.start, true);
   if (t.kind === "window")
     return dateLabel(t.start) + " – " + dateLabel(t.end) + " · Exact date TBD";
-  return (
-    (t.tentative ? "Tentative · " : "") +
-    dateLabel(t.start, true) +
-    " · " +
-    timeLabel(t.start) +
-    " – " +
-    timeLabel(t.end)
-  );
+  const start =
+    (t.tentative ? "Tentative · " : "") + dateLabel(t.start, true) + " · " + timeLabel(t.start);
+  if (t.kind === "quiz") return compact ? start : start + " · " + t.minutes + " min";
+  return start + " – " + timeLabel(t.end);
 }
 
 const sections = [
@@ -32,10 +28,10 @@ const sections = [
   { id: "contacts", label: "Contacts" },
 ];
 
-function OutlineLinks() {
+function OutlineLinks({ items }: { items: typeof sections }) {
   return (
     <nav className="outline-links" aria-label="Course outline sections">
-      {sections.map(({ id, label }) => (
+      {items.map(({ id, label }) => (
         <a href={"#" + id} key={id}>
           {label}
         </a>
@@ -101,9 +97,14 @@ export function CourseOutline({
   courseHref: string;
 }) {
   const teacher = outline.instructor;
+  const original = course.sources.find((s) => s.id === outline.source);
+  const assessments = course.assessments.filter((a) => a.source === outline.source);
+  const quizzes = assessments.filter((a) => a.timing?.kind === "quiz");
+  const items = [...sections];
+  if (quizzes.length) items.splice(1, 0, { id: "quizzes", label: "Quizzes" });
   return (
     <article className="course-outline" id="outline">
-      <ScrollRail items={[{ id: "outline", label: "Course outline" }, ...sections]} />
+      <ScrollRail items={[{ id: "outline", label: "Course outline" }, ...items]} />
       <header>
         <p className="fine">
           {term} · {course.institution}
@@ -111,13 +112,22 @@ export function CourseOutline({
         <h1>Course outline</h1>
         <p>{outline.summary}</p>
         <a href="#contacts">{teacher.name}</a>
+        {original?.url && (
+          <>
+            {" "}
+            ·{" "}
+            <a href={original.url} rel="noreferrer">
+              {original.title} ↗
+            </a>
+          </>
+        )}
       </header>
-      <OutlineLinks />
+      <OutlineLinks items={items} />
       <section id="grading">
         <h2>Grading</h2>
         <p>{outline.assessmentNote}</p>
-        {course.assessments
-          .filter((a) => a.source === outline.source)
+        {assessments
+          .filter((a) => a.timing?.kind !== "quiz")
           .map((a) => (
             <div className="outline-assessment" key={a.id} id={"assessment-" + a.id}>
               <h3>
@@ -131,10 +141,37 @@ export function CourseOutline({
                 </p>
               )}
               {a.coverage && <p className="fine">{a.coverage.confirmed.join(" · ")}</p>}
+              {a.note && <p>{a.note}</p>}
               {a.conflict && <p>{a.conflict.message}</p>}
             </div>
           ))}
       </section>
+      {!!quizzes.length && (
+        <section id="quizzes">
+          <h2>Quizzes</h2>
+          {outline.quizNote && <p>{outline.quizNote}</p>}
+          {quizzes.map((quiz) => (
+            <div className="outline-assessment" key={quiz.id} id={"assessment-" + quiz.id}>
+              <h3>{quiz.title}</h3>
+              <p>{assessmentDate(quiz)}</p>
+              {quiz.weeks.map((id) => {
+                const week = course.weeks.find((w) => w.id === id)!;
+                return (
+                  <p key={id}>
+                    Expected ·{" "}
+                    <a href={"#" + id}>
+                      {week.label}
+                      {week.reading && " · " + week.reading}
+                    </a>
+                    {" · "}
+                    {week.title}
+                  </p>
+                );
+              })}
+            </div>
+          ))}
+        </section>
+      )}
       <section id="schedule">
         <h2>Schedule</h2>
         <p>{outline.scheduleNote}</p>
@@ -162,7 +199,10 @@ export function CourseOutline({
             ) : (
               <div className="outline-session">
                 <span>
-                  {dateLabel(w.start)} – {dateLabel(w.end)}
+                  {dateLabel(w.start)}–
+                  {w.start.slice(0, 7) === w.end.slice(0, 7)
+                    ? Number(w.end.slice(-2))
+                    : dateLabel(w.end)}
                 </span>
                 <strong>{w.title}</strong>
                 <span>{w.reading}</span>
@@ -190,7 +230,7 @@ export function CourseOutline({
           notes={[
             {
               label: teacher.name,
-              detail: teacher.office + " · " + teacher.hours,
+              detail: [teacher.office, teacher.hours].filter(Boolean).join(" · "),
               email: teacher.email,
             },
             ...outline.support,

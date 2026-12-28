@@ -531,6 +531,493 @@
           "pointer": "Lecture quizzes"
         }
       ]
+    },
+    {
+      "id": "math-138",
+      "code": "MATH 138",
+      "name": "Calculus 2 for Honours Mathematics",
+      "institution": "University of Waterloo",
+      "outline": {
+        "source": "outline",
+        "summary": "How can you find an area, model a cooling object or approximate a function with a polynomial? MATH 138 builds from integrals and their applications to differential equations, infinite series and Taylor approximations.",
+        "instructor": {
+          "name": "MATH 138 teaching team",
+          "email": "math138@uwaterloo.ca",
+          "hours": "Office hours and locations will be announced in class. For enrolment, exemptions, technical help or remark requests, email"
+        },
+        "resources": [
+          "outline",
+          "plan",
+          "assessment-rules",
+          "learn",
+          "odyssey",
+          "crowdmark",
+          "ed",
+          "tutoring",
+          "absence",
+          "requirements",
+          "access",
+          "wellness"
+        ],
+        "assessmentNote": "All assessments are in person. Check Odyssey for your assigned room and seat. There are no assignments. Times are local to Waterloo.",
+        "quizNote": "Dates follow the tentative plan and Wednesday tutorial time. Quiz N usually tests Week N. Check LEARN for any changes to the expected coverage.",
+        "scheduleNote": "Tentative lecture dates and course note sections. The February 22–26 block is labelled MT in the outline. Week 6 starts March 1.",
+        "textbook": "Calculus 2 for Honours Mathematics is recommended and free on LEARN. Use the current notes. LEARN and Crowdmark are required, and Ed is recommended. There are no additional course costs.",
+        "coursework": [
+          {
+            "label": "Integration",
+            "detail": "Set up a Riemann sum, evaluate a definite integral and explain why the method works. Choose a substitution, integration by parts or partial fractions. Apply the result to areas, volumes and average values."
+          },
+          {
+            "label": "Differential equations",
+            "detail": "Solve separable and first-order linear equations. Use initial conditions to model population growth and Newton’s law of cooling."
+          },
+          {
+            "label": "Series",
+            "detail": "Choose a convergence test and justify the conclusion. Find the radius and interval of convergence, then use Taylor polynomials and series to approximate functions."
+          },
+          {
+            "label": "Quiz preparation",
+            "detail": "Try the practice problems in the notes before the practice quiz on LEARN. Expect at least one closely related problem on each quiz. Write out your reasoning and practise finishing in 50 minutes without aids."
+          },
+          {
+            "label": "Tutorials",
+            "detail": "Wednesdays, 4–5:20 p.m. Tutorial rooms are 101 · STC 1012, 102 · M3 1006, 103 · UTD 105 and 104 · EXP 1689. For quizzes, always use the seat and room in Odyssey."
+          }
+        ],
+        "policies": [
+          {
+            "label": "Missing an assessment",
+            "detail": "Use Accommodations in LEARN. The two-day short-term absence option can cover a quiz or midterm. A missed assessment without a valid exemption receives zero."
+          },
+          {
+            "label": "Quiz exemptions",
+            "detail": "With one to three exemptions, the remaining quizzes share the 20% and the lowest mark still drops. With four or more, each remaining quiz counts for 2%, none drop, and the rest of the weight moves to the final."
+          },
+          {
+            "label": "Missed midterm",
+            "detail": "An approved exemption moves the 30% to the final, making it worth 80% before any quiz adjustments. There is no makeup midterm."
+          },
+          {
+            "label": "Missed final",
+            "detail": "Submit documentation to the Math Undergraduate Office. An incomplete is discretionary and requires at least 50% on the midterm and a quiz average of at least 50%. A DNW grade is also possible."
+          },
+          {
+            "label": "AI and academic integrity",
+            "detail": "AI tools are allowed for studying. Check their answers independently. The course recommends Copilot with your Waterloo account. Do not use AI or any device during a quiz, midterm or final."
+          },
+          {
+            "label": "Recordings",
+            "detail": "Class recordings are for authorized participants only. Do not distribute recordings or event links. See Waterloo’s outline for the full recording notice and university policies."
+          },
+          {
+            "label": "Accommodations",
+            "detail": "Discuss religious observances and preferred names or pronouns early. Contact AccessAbility Services for accommodation support."
+          }
+        ],
+        "support": [
+          {
+            "label": "Math questions",
+            "detail": "Use Ed for content questions or visit the Math Tutoring Centre. Lectures run Mondays, Wednesdays and Fridays from January 11 through April 12, with breaks shown in the schedule."
+          },
+          {
+            "label": "001 · MC 2066",
+            "detail": "9:30–10:20 a.m. · Eric Bembenek ·",
+            "email": "abembenek@uwaterloo.ca"
+          },
+          {
+            "label": "002 · STC 0050",
+            "detail": "9:30–10:20 a.m. · Carrie Knoll ·",
+            "email": "caknoll@uwaterloo.ca"
+          },
+          {
+            "label": "003 · RCH 301",
+            "detail": "10:30–11:20 a.m. · Matthew Satriano ·",
+            "email": "msatriano@uwaterloo.ca"
+          },
+          {
+            "label": "004 · STC 0050",
+            "detail": "10:30–11:20 a.m. · Ian Payne ·",
+            "email": "ipayne@uwaterloo.ca"
+          },
+          {
+            "label": "005 · UTD 105",
+            "detail": "11:30 a.m.–12:20 p.m. · Fateme Peimany ·",
+            "email": "qpeimany@uwaterloo.ca"
+          },
+          {
+            "label": "006 · STC 0040",
+            "detail": "11:30 a.m.–12:20 p.m. · Carrie Knoll ·",
+            "email": "caknoll@uwaterloo.ca"
+          },
+          {
+            "label": "007 · AL 116",
+            "detail": "1:30–2:20 p.m. · Matthew Satriano ·",
+            "email": "msatriano@uwaterloo.ca"
+          },
+          {
+            "label": "008 · RCH 301",
+            "detail": "12:30–1:20 p.m. · Anthony Spanopoulos ·",
+            "email": "anthony.spanopoulos@uwaterloo.ca"
+          },
+          {
+            "label": "009 · AL 116",
+            "detail": "12:30–1:20 p.m. · Ian Payne ·",
+            "email": "ipayne@uwaterloo.ca"
+          }
+        ]
+      },
+      "helpfulLinks": ["learn", "odyssey", "tutoring"],
+      "sources": [
+        {
+          "id": "outline",
+          "title": "Waterloo course outline",
+          "url": "https://outline.uwaterloo.ca/viewer/view/n7z3kq",
+          "evidence": "Original Winter 2027 outline for all sections. Check LEARN for changes."
+        },
+        {
+          "id": "plan",
+          "title": "Tentative class plan",
+          "url": "https://outline.uwaterloo.ca/viewer/view/n7z3kq#tentative_class_plan",
+          "evidence": "The numbered week indicates the usual material for each quiz. The quiz itself takes place later."
+        },
+        {
+          "id": "assessment-rules",
+          "title": "Assessment rules",
+          "url": "https://outline.uwaterloo.ca/viewer/view/n7z3kq#assessments_amp_activities",
+          "evidence": "Quiz format, grading, exam dates and rules for missed assessments."
+        },
+        {
+          "id": "learn",
+          "title": "LEARN · notes & practice quizzes",
+          "url": "https://learn.uwaterloo.ca/",
+          "evidence": "Open MATH 138 for the free notes, practice quizzes, announcements and accommodations."
+        },
+        {
+          "id": "odyssey",
+          "title": "Odyssey · rooms and seats",
+          "url": "https://odyssey.uwaterloo.ca/teaching/schedule",
+          "evidence": "Check your assigned seat a few days before each quiz and exam. Follow Odyssey even if Quest shows a different room."
+        },
+        {
+          "id": "crowdmark",
+          "title": "Crowdmark via LEARN",
+          "url": "https://learn.uwaterloo.ca/",
+          "evidence": "Open Crowdmark from the course homepage to see marked work and feedback."
+        },
+        {
+          "id": "ed",
+          "title": "Ed Discussion via LEARN",
+          "url": "https://learn.uwaterloo.ca/",
+          "evidence": "For math questions, use the course discussion board. You can post publicly, anonymously or privately and use LaTeX."
+        },
+        {
+          "id": "tutoring",
+          "title": "Math Tutoring Centre",
+          "url": "https://uwaterloo.ca/math/tutoring-centre",
+          "evidence": "Check LEARN for tutoring hours. Bring your attempts and questions."
+        },
+        {
+          "id": "absence",
+          "title": "Absence declarations",
+          "url": "https://uwaterloo.ca/math/absence-declarations",
+          "evidence": "Check the documentation requirements and use Accommodations in LEARN."
+        },
+        {
+          "id": "requirements",
+          "title": "Course requirements",
+          "url": "https://acal.fast.uwaterloo.ca/course/1271/MATH/138",
+          "evidence": "Waterloo’s academic calendar entry for MATH 138."
+        },
+        {
+          "id": "access",
+          "title": "AccessAbility Services",
+          "url": "https://uwaterloo.ca/accessability-services/",
+          "evidence": "Register early and activate approved accommodations for each course every term."
+        },
+        {
+          "id": "wellness",
+          "title": "Campus Wellness",
+          "url": "https://uwaterloo.ca/campus-wellness/",
+          "evidence": "Counselling, health services and student support."
+        }
+      ],
+      "weeks": [
+        {
+          "id": "week-1",
+          "label": "Week 1",
+          "title": "Riemann sums, definite integrals and average value",
+          "start": "2027-01-11",
+          "end": "2027-01-15",
+          "source": "plan",
+          "reading": "§ 1.1–1.3"
+        },
+        {
+          "id": "week-2",
+          "label": "Week 2",
+          "title": "Fundamental Theorem of Calculus I and II, substitution",
+          "start": "2027-01-18",
+          "end": "2027-01-22",
+          "source": "plan",
+          "reading": "§ 1.4–1.6"
+        },
+        {
+          "id": "week-3",
+          "label": "Week 3",
+          "title": "Trigonometric substitution, integration by parts and partial fractions",
+          "start": "2027-01-25",
+          "end": "2027-01-29",
+          "source": "plan",
+          "reading": "§ 1.7–1.9"
+        },
+        {
+          "id": "week-4",
+          "label": "Week 4",
+          "title": "Improper integrals, areas between curves and volumes of revolution",
+          "start": "2027-02-01",
+          "end": "2027-02-05",
+          "source": "plan",
+          "reading": "§ 1.10–1.12.1"
+        },
+        {
+          "id": "week-5",
+          "label": "Week 5",
+          "title": "Differential equations, direction fields, separable and first-order linear equations",
+          "start": "2027-02-08",
+          "end": "2027-02-12",
+          "source": "plan",
+          "reading": "§ 2.1–2.2.2, 2.3"
+        },
+        {
+          "id": "reading-week",
+          "label": "Reading week",
+          "title": "No classes",
+          "start": "2027-02-13",
+          "end": "2027-02-21",
+          "source": "plan",
+          "break": true
+        },
+        {
+          "id": "mt",
+          "label": "MT · Applications",
+          "title": "Applications of ordinary differential equations",
+          "start": "2027-02-22",
+          "end": "2027-02-26",
+          "source": "plan",
+          "reading": "§ 2.2.3, 2.4"
+        },
+        {
+          "id": "week-6",
+          "label": "Week 6",
+          "title": "Series, geometric series, divergence, integral, comparison and limit comparison tests",
+          "start": "2027-03-01",
+          "end": "2027-03-05",
+          "source": "plan",
+          "reading": "§ 3.1–3.4"
+        },
+        {
+          "id": "week-7",
+          "label": "Week 7",
+          "title": "Alternating series, absolute and conditional convergence, ratio and root tests",
+          "start": "2027-03-08",
+          "end": "2027-03-12",
+          "source": "plan",
+          "reading": "§ 3.5–3.7"
+        },
+        {
+          "id": "week-8",
+          "label": "Week 8",
+          "title": "Power series, representing functions, term-by-term differentiation and integration",
+          "start": "2027-03-15",
+          "end": "2027-03-19",
+          "source": "plan",
+          "reading": "§ 4.1–4.3"
+        },
+        {
+          "id": "week-9",
+          "label": "Week 9",
+          "title": "Taylor polynomials, Taylor’s theorem, Taylor series and convergence",
+          "start": "2027-03-22",
+          "end": "2027-03-24",
+          "source": "plan",
+          "reading": "§ 4.4–4.5"
+        },
+        {
+          "id": "week-10",
+          "label": "Week 10",
+          "title": "Binomial series and applications of series",
+          "start": "2027-03-29",
+          "end": "2027-04-02",
+          "source": "plan",
+          "reading": "§ 4.6–4.7"
+        },
+        {
+          "id": "fe",
+          "label": "FE · Final review",
+          "title": "Big-O notation, catch-up and review",
+          "start": "2027-04-05",
+          "end": "2027-04-12",
+          "source": "plan",
+          "reading": "§ 4.8"
+        }
+      ],
+      "assessments": [
+        {
+          "id": "quizzes",
+          "title": "Quizzes",
+          "weight": 20,
+          "weeks": [],
+          "source": "outline",
+          "pointer": "Assessments and activities",
+          "note": "Best 8 of 9. Each quiz is closed book, with no aids. You have 50 minutes during the Wednesday tutorial."
+        },
+        {
+          "id": "midterm",
+          "title": "Midterm exam",
+          "weight": 30,
+          "weeks": [],
+          "source": "outline",
+          "pointer": "Class schedule and midterm instructions",
+          "timing": {
+            "kind": "test",
+            "start": "2027-03-03T19:00:00-05:00",
+            "end": "2027-03-03T20:50:00-05:00",
+            "tentative": false
+          },
+          "note": "Coverage has not been specified.",
+          "conflict": {
+            "message": "The grading table says Monday. The class schedule and exam instructions both say Wednesday, March 3. Check LEARN for updates.",
+            "source": "assessment-rules",
+            "pointer": "Waterloo outline"
+          }
+        },
+        {
+          "id": "final",
+          "title": "Final exam",
+          "weight": 50,
+          "weeks": [],
+          "source": "outline",
+          "pointer": "Midterm and final exam",
+          "note": "The Registrar will set the date. Check LEARN for timing and coverage."
+        },
+        {
+          "id": "quiz-1",
+          "title": "Quiz 1",
+          "weeks": ["week-1"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-01-20T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-2",
+          "title": "Quiz 2",
+          "weeks": ["week-2"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-01-27T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-3",
+          "title": "Quiz 3",
+          "weeks": ["week-3"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-02-03T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-4",
+          "title": "Quiz 4",
+          "weeks": ["week-4"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-02-10T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-5",
+          "title": "Quiz 5",
+          "weeks": ["week-5"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-02-24T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-6",
+          "title": "Quiz 6",
+          "weeks": ["week-6"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-03-10T16:00:00-05:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-7",
+          "title": "Quiz 7",
+          "weeks": ["week-7"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-03-17T16:00:00-04:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-8",
+          "title": "Quiz 8",
+          "weeks": ["week-8"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-03-24T16:00:00-04:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        },
+        {
+          "id": "quiz-9",
+          "title": "Quiz 9",
+          "weeks": ["week-9"],
+          "timing": {
+            "kind": "quiz",
+            "start": "2027-03-31T16:00:00-04:00",
+            "minutes": 50,
+            "tentative": true
+          },
+          "source": "outline",
+          "pointer": "Tentative class plan and Wednesday tutorial time"
+        }
+      ]
     }
   ]
 }
