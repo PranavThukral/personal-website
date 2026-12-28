@@ -7,7 +7,7 @@ import {
   type Outline,
 } from "../../subjects/model";
 
-export function assessmentDate(a: Assessment, compact = false) {
+export function assessmentDate(a: Assessment) {
   const t = a.timing;
   if (!t) return a.due ? dateLabel(a.due, true) + " · " + timeLabel(a.due) : "Date unknown";
   if (t.kind === "starts") return "Starts " + dateLabel(t.start, true);
@@ -15,7 +15,7 @@ export function assessmentDate(a: Assessment, compact = false) {
     return dateLabel(t.start) + " – " + dateLabel(t.end) + " · Exact date TBD";
   const start =
     (t.tentative ? "Tentative · " : "") + dateLabel(t.start, true) + " · " + timeLabel(t.start);
-  if (t.kind === "quiz") return compact ? start : start + " · " + t.minutes + " min";
+  if (t.kind === "quiz") return start + " · " + t.minutes + " min";
   return start + " – " + timeLabel(t.end);
 }
 
@@ -85,6 +85,139 @@ function Notes({ notes }: { notes: Outline["policies"] }) {
   );
 }
 
+function TableHead({ labels }: { labels: [string, string, string] }) {
+  return (
+    <thead>
+      <tr>
+        {labels.map((label) => (
+          <th scope="col" key={label}>
+            {label}
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
+}
+
+export function Grading({ course, outlineHref }: { course: Course; outlineHref?: string }) {
+  const rows = course.assessments.filter(
+    (a) =>
+      a.source === course.outline?.source &&
+      a.timing?.kind !== "quiz" &&
+      (!outlineHref || a.weight !== undefined),
+  );
+  if (!rows.length) return null;
+  return (
+    <section id="grading">
+      <h2>Grading</h2>
+      {!outlineHref && <p>{course.outline?.assessmentNote}</p>}
+      <table className="course-table grades" aria-label="Assessment weights">
+        <TableHead labels={["Assessment", "Weight", outlineHref ? "When" : "Details"]} />
+        <tbody>
+          {rows.map((a) => (
+            <tr className="outline-assessment" key={a.id} id={"assessment-" + a.id}>
+              <th scope="row">
+                {outlineHref ? (
+                  <a href={outlineHref + "#assessment-" + a.id}>{a.title}</a>
+                ) : (
+                  a.title
+                )}
+              </th>
+              <td className="weight">
+                {a.weight !== undefined ? a.weight + "%" : <small>{a.weightNote ?? "—"}</small>}
+              </td>
+              <td>
+                {outlineHref ? (
+                  a.timing || a.due ? (
+                    <ShortDate assessment={a} />
+                  ) : (
+                    (a.scheduleLabel ?? "To be announced")
+                  )
+                ) : (
+                  <>
+                    {(a.due || a.timing) && (
+                      <strong>
+                        {assessmentDate(a)}
+                        {a.timing?.kind === "window" && " · " + a.timing.minutes + " minutes"}
+                      </strong>
+                    )}
+                    {a.coverage && <p>{a.coverage.confirmed.join(" · ")}</p>}
+                    {a.note && <p>{a.note}</p>}
+                    {a.conflict && <p className="date-warning">{a.conflict.message}</p>}
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+function ShortDate({ assessment: a }: { assessment: Assessment }) {
+  const t = a.timing;
+  if (t?.kind === "window")
+    return (
+      <>
+        {dateLabel(t.start)}–{dateLabel(t.end)} <small>Exact date TBD</small>
+      </>
+    );
+  return (
+    <>
+      {dateLabel(t?.start ?? a.due!)}
+      {t && "tentative" in t && t.tentative && <small>Tentative</small>}
+    </>
+  );
+}
+
+function Schedule({ course, courseHref }: { course: Course; courseHref: string }) {
+  return (
+    <table className="course-table schedule" aria-label="Weekly topics and readings">
+      <TableHead labels={["Week & dates", "Topic", "Reading"]} />
+      {course.weeks.map((w, i) => {
+        const dates =
+          dateLabel(w.start) +
+          "–" +
+          (w.start.slice(0, 7) === w.end.slice(0, 7) ? Number(w.end.slice(-2)) : dateLabel(w.end));
+        const sessions = w.sessions?.length
+          ? w.sessions
+          : [{ dates, topic: w.title, reading: w.reading, url: undefined }];
+        return (
+          <tbody key={w.id} id={w.id} className="outline-week">
+            {w.part && w.part !== course.weeks[i - 1]?.part && (
+              <tr className="part">
+                <th colSpan={3} scope="rowgroup">
+                  {w.part}
+                </th>
+              </tr>
+            )}
+            {sessions.map((s, j) => (
+              <tr key={s.dates} className="outline-session">
+                <th scope="row">
+                  {j === 0 &&
+                    (w.lesson ? <a href={courseHref + "/" + w.id}>{w.label} →</a> : w.label)}
+                  <small>{s.dates}</small>
+                </th>
+                <td>{s.topic}</td>
+                <td>
+                  {s.url ? (
+                    <a href={s.url} rel="noreferrer">
+                      {s.reading} ↗
+                    </a>
+                  ) : (
+                    (s.reading ?? "—")
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        );
+      })}
+    </table>
+  );
+}
+
 export function CourseOutline({
   course,
   outline,
@@ -123,93 +256,52 @@ export function CourseOutline({
         )}
       </header>
       <OutlineLinks items={items} />
-      <section id="grading">
-        <h2>Grading</h2>
-        <p>{outline.assessmentNote}</p>
-        {assessments
-          .filter((a) => a.timing?.kind !== "quiz")
-          .map((a) => (
-            <div className="outline-assessment" key={a.id} id={"assessment-" + a.id}>
-              <h3>
-                {a.title}
-                {a.weight !== undefined && <span>{a.weight}%</span>}
-              </h3>
-              {(a.due || a.timing) && (
-                <p>
-                  {assessmentDate(a)}
-                  {a.timing?.kind === "window" && " · " + a.timing.minutes + " minutes"}
-                </p>
-              )}
-              {a.coverage && <p className="fine">{a.coverage.confirmed.join(" · ")}</p>}
-              {a.note && <p>{a.note}</p>}
-              {a.conflict && <p>{a.conflict.message}</p>}
-            </div>
-          ))}
-      </section>
+      <Grading course={course} />
       {!!quizzes.length && (
         <section id="quizzes">
           <h2>Quizzes</h2>
           {outline.quizNote && <p>{outline.quizNote}</p>}
-          {quizzes.map((quiz) => (
-            <div className="outline-assessment" key={quiz.id} id={"assessment-" + quiz.id}>
-              <h3>{quiz.title}</h3>
-              <p>{assessmentDate(quiz)}</p>
-              {quiz.weeks.map((id) => {
-                const week = course.weeks.find((w) => w.id === id)!;
-                return (
-                  <p key={id}>
-                    Expected ·{" "}
-                    <a href={"#" + id}>
-                      {week.label}
-                      {week.reading && " · " + week.reading}
-                    </a>
-                    {" · "}
-                    {week.title}
-                  </p>
-                );
-              })}
-            </div>
-          ))}
+          <table className="course-table quiz-plan" aria-label="Quiz dates and expected coverage">
+            <TableHead labels={["Quiz", "Date & time", "Expected coverage"]} />
+            <tbody>
+              {quizzes.map((quiz) => (
+                <tr className="outline-assessment" key={quiz.id} id={"assessment-" + quiz.id}>
+                  <th scope="row">{quiz.title}</th>
+                  <td>
+                    {quiz.timing?.kind === "quiz" && (
+                      <>
+                        {dateLabel(quiz.timing.start, true)}
+                        <small>
+                          {timeLabel(quiz.timing.start)} · {quiz.timing.minutes} min
+                          {quiz.timing.tentative && " · Tentative"}
+                        </small>
+                      </>
+                    )}
+                  </td>
+                  <td>
+                    {quiz.weeks.map((id) => {
+                      const week = course.weeks.find((w) => w.id === id)!;
+                      return (
+                        <div key={id}>
+                          <a href={"#" + id}>
+                            {week.label}
+                            {week.reading && " · " + week.reading}
+                          </a>
+                          <p>{week.title}</p>
+                        </div>
+                      );
+                    })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
       <section id="schedule">
         <h2>Schedule</h2>
         <p>{outline.scheduleNote}</p>
-        {course.weeks.map((w, i) => (
-          <div key={w.id} id={w.id} className="outline-week">
-            {w.part && w.part !== course.weeks[i - 1]?.part && <h3>{w.part}</h3>}
-            <div className="outline-week-label">
-              {w.lesson ? <a href={courseHref + "/" + w.id}>{w.label} →</a> : w.label}
-            </div>
-            {w.sessions?.length ? (
-              w.sessions.map((s) => (
-                <div key={s.dates} className="outline-session">
-                  <span>{s.dates}</span>
-                  <strong>{s.topic}</strong>
-                  {s.reading &&
-                    (s.url ? (
-                      <a href={s.url} rel="noreferrer">
-                        {s.reading} ↗
-                      </a>
-                    ) : (
-                      <span>{s.reading}</span>
-                    ))}
-                </div>
-              ))
-            ) : (
-              <div className="outline-session">
-                <span>
-                  {dateLabel(w.start)}–
-                  {w.start.slice(0, 7) === w.end.slice(0, 7)
-                    ? Number(w.end.slice(-2))
-                    : dateLabel(w.end)}
-                </span>
-                <strong>{w.title}</strong>
-                <span>{w.reading}</span>
-              </div>
-            )}
-          </div>
-        ))}
+        <Schedule course={course} courseHref={courseHref} />
       </section>
       <section id="coursework">
         <h2>Coursework</h2>
@@ -236,6 +328,28 @@ export function CourseOutline({
             ...outline.support,
           ]}
         />
+        {outline.lectures && (
+          <table className="course-table lectures" aria-label="Lecture sections">
+            <TableHead labels={["Section & room", "Lecture time", "Instructor"]} />
+            <tbody>
+              {outline.lectures.map((lecture) => (
+                <tr key={lecture.section}>
+                  <th scope="row">
+                    {lecture.section}
+                    <small>{lecture.room}</small>
+                  </th>
+                  <td>{lecture.time}</td>
+                  <td>
+                    {lecture.name}
+                    <small>
+                      <a href={"mailto:" + lecture.email}>{lecture.email}</a>
+                    </small>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
       <nav className="week-turn" aria-label="Outline navigation">
         <a href={courseHref}>← {course.code}</a>

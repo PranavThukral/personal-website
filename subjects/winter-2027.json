@@ -432,7 +432,8 @@
             "later": [],
             "source": "outline",
             "pointer": "Detailed course schedule"
-          }
+          },
+          "scheduleLabel": "Throughout term"
         },
         {
           "id": "introductory-test",
@@ -528,7 +529,8 @@
             "start": "2027-01-18"
           },
           "source": "outline",
-          "pointer": "Lecture quizzes"
+          "pointer": "Lecture quizzes",
+          "weightNote": "In coursework"
         }
       ]
     },
@@ -619,50 +621,70 @@
           {
             "label": "Math questions",
             "detail": "Use Ed for content questions or visit the Math Tutoring Centre. Lectures run Mondays, Wednesdays and Fridays from January 11 through April 12, with breaks shown in the schedule."
-          },
+          }
+        ],
+        "lectures": [
           {
-            "label": "001 · MC 2066",
-            "detail": "9:30–10:20 a.m. · Eric Bembenek ·",
+            "section": "001",
+            "room": "MC 2066",
+            "time": "9:30–10:20 a.m.",
+            "name": "Eric Bembenek",
             "email": "abembenek@uwaterloo.ca"
           },
           {
-            "label": "002 · STC 0050",
-            "detail": "9:30–10:20 a.m. · Carrie Knoll ·",
+            "section": "002",
+            "room": "STC 0050",
+            "time": "9:30–10:20 a.m.",
+            "name": "Carrie Knoll",
             "email": "caknoll@uwaterloo.ca"
           },
           {
-            "label": "003 · RCH 301",
-            "detail": "10:30–11:20 a.m. · Matthew Satriano ·",
+            "section": "003",
+            "room": "RCH 301",
+            "time": "10:30–11:20 a.m.",
+            "name": "Matthew Satriano",
             "email": "msatriano@uwaterloo.ca"
           },
           {
-            "label": "004 · STC 0050",
-            "detail": "10:30–11:20 a.m. · Ian Payne ·",
+            "section": "004",
+            "room": "STC 0050",
+            "time": "10:30–11:20 a.m.",
+            "name": "Ian Payne",
             "email": "ipayne@uwaterloo.ca"
           },
           {
-            "label": "005 · UTD 105",
-            "detail": "11:30 a.m.–12:20 p.m. · Fateme Peimany ·",
+            "section": "005",
+            "room": "UTD 105",
+            "time": "11:30 a.m.–12:20 p.m.",
+            "name": "Fateme Peimany",
             "email": "qpeimany@uwaterloo.ca"
           },
           {
-            "label": "006 · STC 0040",
-            "detail": "11:30 a.m.–12:20 p.m. · Carrie Knoll ·",
+            "section": "006",
+            "room": "STC 0040",
+            "time": "11:30 a.m.–12:20 p.m.",
+            "name": "Carrie Knoll",
             "email": "caknoll@uwaterloo.ca"
           },
           {
-            "label": "007 · AL 116",
-            "detail": "1:30–2:20 p.m. · Matthew Satriano ·",
+            "section": "007",
+            "room": "AL 116",
+            "time": "1:30–2:20 p.m.",
+            "name": "Matthew Satriano",
             "email": "msatriano@uwaterloo.ca"
           },
           {
-            "label": "008 · RCH 301",
-            "detail": "12:30–1:20 p.m. · Anthony Spanopoulos ·",
+            "section": "008",
+            "room": "RCH 301",
+            "time": "12:30–1:20 p.m.",
+            "name": "Anthony Spanopoulos",
             "email": "anthony.spanopoulos@uwaterloo.ca"
           },
           {
-            "label": "009 · AL 116",
-            "detail": "12:30–1:20 p.m. · Ian Payne ·",
+            "section": "009",
+            "room": "AL 116",
+            "time": "12:30–1:20 p.m.",
+            "name": "Ian Payne",
             "email": "ipayne@uwaterloo.ca"
           }
         ]
@@ -869,7 +891,8 @@
           "weeks": [],
           "source": "outline",
           "pointer": "Assessments and activities",
-          "note": "Best 8 of 9. Each quiz is closed book, with no aids. You have 50 minutes during the Wednesday tutorial."
+          "note": "Best 8 of 9. Each quiz is closed book, with no aids. You have 50 minutes during the Wednesday tutorial.",
+          "scheduleLabel": "Wednesdays"
         },
         {
           "id": "midterm",

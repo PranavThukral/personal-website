@@ -10,28 +10,28 @@
 .study-main {
   padding: 24px 0 48px;
 }
-.subjects [data-color="0"] {
+:is(.subjects, .subjects *)[data-color="0"] {
   --course: #214eb3;
 }
-.subjects [data-color="1"] {
+:is(.subjects, .subjects *)[data-color="1"] {
   --course: #14735c;
 }
-.subjects [data-color="2"] {
+:is(.subjects, .subjects *)[data-color="2"] {
   --course: #884596;
 }
-.subjects [data-color="3"] {
+:is(.subjects, .subjects *)[data-color="3"] {
   --course: #a74622;
 }
-.subjects [data-color="4"] {
+:is(.subjects, .subjects *)[data-color="4"] {
   --course: #956310;
 }
-.subjects [data-color="5"] {
+:is(.subjects, .subjects *)[data-color="5"] {
   --course: #a7345c;
 }
-.subjects [data-color="6"] {
+:is(.subjects, .subjects *)[data-color="6"] {
   --course: #036481;
 }
-.subjects [data-color="7"] {
+:is(.subjects, .subjects *)[data-color="7"] {
   --course: #555c92;
 }
 .subjects button {
@@ -251,161 +251,379 @@
 .subjects .article-nav .mobile-course-info {
   display: none;
 }
-.course-heading {
-  margin: 30px 0 38px;
-  display: flex;
-  align-items: baseline;
-  gap: 4px 18px;
-  flex-wrap: wrap;
-  color: var(--secondary);
-  font-size: 16px;
+.subjects[data-color] {
+  --tint: color-mix(in srgb, var(--course) 8%, var(--background));
+  --rule: color-mix(in srgb, var(--course) 28%, var(--background));
 }
-.course-heading h1 {
-  display: flex;
-  color: var(--foreground);
-  align-items: center;
-  gap: 14px;
+.subjects:has(.course-outline) {
+  width: min(100%, 920px);
 }
-.course-heading .course-dot {
-  height: 11px;
-  width: 11px;
+.course-heading,
+.course-outline header,
+.course-intro,
+.course-info,
+.course-outline section > p,
+.subjects[data-color] .study-footer {
+  text-align: center;
 }
-.subjects .current-week h2,
-.subjects .course-intro h2,
-.subjects .course-info h2 {
-  margin-bottom: 16px;
-  font-size: 26px;
+.course-heading,
+.course-outline header {
+  margin: 20px auto 36px;
+  text-wrap: balance;
+}
+.subjects .course-heading h1,
+.subjects .course-outline h1 {
+  font-size: clamp(36px, 5vw, 48px);
+  color: var(--course);
+  margin-bottom: 6px;
+}
+.course-heading span {
+  font-size: clamp(16px, 1.7vw, 19px);
+}
+.course-layout {
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: clamp(32px, 5vw, 72px);
 }
 .course-layout .scope {
   margin-bottom: 32px;
 }
-.course-intro h2:not(:first-child),
-.course-outline section {
-  margin-top: 36px;
+.subjects :is(.course-layout, .course-outline) h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  color: var(--course);
+  font-size: clamp(25px, 2.4vw, 30px);
+  text-align: center;
 }
-.course-intro > p:not(.fine) {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  color: var(--secondary);
+:is(.course-layout, .course-outline) h2::before,
+:is(.course-layout, .course-outline) h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+.course-main > div > * + section,
+.course-outline section {
+  margin-top: 44px;
+}
+.course-intro p:not(.fine),
+.course-outline header > p:not(.fine),
+.course-outline section > p {
+  max-width: 68ch;
+  margin: 0 auto 16px;
   line-height: 1.75;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.course-intro p:not(.fine) {
+  margin-bottom: 8px;
 }
 .helpful-links {
-  margin-bottom: 32px;
+  margin-bottom: 44px;
+}
+.course-main > div {
+  margin-top: 34px;
+}
+.current-week {
+  text-align: center;
+}
+.week-plan {
+  padding: 18px 14px;
+  border-block: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--course) 4%, var(--background));
+  text-wrap: balance;
+}
+.week-plan strong {
+  color: var(--course);
+  font-size: 14px;
+}
+.week-plan p:not(.fine) {
+  font:
+    500 clamp(20px, 2vw, 25px)/1.35 var(--font-serif),
+    Georgia,
+    serif;
+  margin: 6px 0;
+}
+.week-plan a {
+  font-size: 14px;
+}
+.course-main #past:first-child {
+  margin-top: 0;
+}
+@media screen and (min-width: 861px) {
+  .course-summary {
+    row-gap: 36px;
+    align-items: stretch;
+    grid-template-rows: auto 1fr;
+  }
+  .course-summary .course-main,
+  .course-summary .course-info {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .course-summary .helpful-links,
+  .course-summary .course-main > div {
+    margin-block: 0;
+  }
 }
 .subjects .helpful-links a {
   display: block;
   padding-block: 9px;
-  border-top: 1px solid var(--line);
   font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.subjects .helpful-links > a:first-of-type {
+  font-weight: 700;
+  background: var(--tint);
+  color: var(--course);
+  border-color: var(--rule);
 }
 .outline-links,
 .course-outline header > a,
-.outline-notes,
-.outline-session {
+.outline-notes {
   font-size: 14px;
 }
-.course-outline p,
-.outline-notes dd,
-.outline-session {
-  color: var(--secondary);
+.course-outline header {
+  margin-bottom: 24px;
+}
+.course-outline header > .fine {
+  font-weight: 650;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+.course-outline header > p:not(.fine) {
+  margin-top: 12px;
 }
 .outline-links {
   display: flex;
+  justify-content: space-evenly;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  padding-block: 16px;
-  border-block: 1px solid var(--line);
-  margin: 20px 0 16px;
+  gap: 10px 20px;
+  padding: 14px 12px;
+  border-block: 1px solid var(--rule);
+  background: var(--tint);
 }
-.course-outline {
-  margin-top: 32px;
-}
-.course-outline h1 {
-  font-size: clamp(36px, 5vw, 46px);
-}
-.course-outline h1 + p,
-.course-outline h2 + p {
-  margin-block: 12px;
-  line-height: 1.75;
+.subjects .outline-links a {
+  color: var(--course);
+  font-weight: 650;
 }
 .outline-notes {
-  margin: 16px 0 0;
-}
-.outline-notes > div,
-.outline-assessment {
-  border-top: 1px solid var(--line);
-  padding: 14px 0;
-  break-inside: avoid;
+  margin: 20px 0 0;
 }
 .outline-notes > div {
   display: grid;
-  grid-template-columns: 185px minmax(0, 1fr);
-  gap: 4px 24px;
+  grid-template-columns: minmax(0, 28%) 1fr;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
 }
 .outline-notes dt,
-.outline-assessment h3 {
+.outline-notes dd {
+  padding: 16px 20px;
+  align-content: center;
+}
+.outline-notes dt {
   font-weight: 650;
+  text-align: center;
+  background: color-mix(in srgb, var(--course) 5%, var(--background));
 }
 .outline-notes dd {
   margin: 0;
+  min-width: 0;
+  color: var(--secondary);
 }
-.outline-assessment h3 {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 16px;
-}
-.outline-assessment h3 span {
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-.outline-assessment p {
-  font-size: 14px;
-  margin: 4px 0 0;
+.course-table :is(th, td) {
+  padding: 15px 12px;
+  vertical-align: middle;
 }
-.outline-assessment:target,
-.outline-week:target {
-  border-left: 2px solid var(--ink);
-  padding-left: 14px;
+.course-table thead th {
+  background: var(--tint);
+  border-block: 1px solid var(--rule);
+  color: var(--course);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  padding-block: 11px;
 }
-.outline-week {
+.course-table tr {
   break-inside: avoid;
 }
-.outline-week h3 {
+.course-table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.course-table tbody th {
+  font-weight: 650;
+}
+.course-table tbody td {
+  color: var(--secondary);
+}
+.course-table small {
+  display: block;
   font:
-    500 22px/1.3 var(--font-serif),
+    450 13px/1.55 var(--font-sans),
+    sans-serif;
+  margin-top: 3px;
+  color: var(--secondary);
+}
+.course-table .weight {
+  font:
+    600 23px/1.25 var(--font-serif),
     Georgia,
     serif;
-  margin: 32px 0 16px;
+  color: var(--course);
 }
-.outline-week-label {
-  padding: 14px 0 4px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--muted);
+.course-table p {
+  margin: 0;
 }
-.outline-session {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: 0 18px;
-  padding: 4px 0;
+.course-table :is(strong, a) + p,
+.course-table p + p {
+  margin-top: 4px;
 }
-.outline-session:last-child {
-  padding-bottom: 14px;
+.course-table .date-warning {
+  color: #884414;
 }
-@media (max-width: 640px) {
-  .outline-notes > div {
-    grid-template-columns: minmax(0, 1fr);
+.course-table.grades thead th:first-child {
+  width: 24%;
+}
+.course-table.grades thead th:nth-child(2) {
+  width: 16%;
+}
+.course-main .grades thead th:first-child {
+  width: 39%;
+}
+.course-main .grades thead th:nth-child(2) {
+  width: 22%;
+}
+.quiz-plan thead th:first-child {
+  width: 14%;
+}
+.quiz-plan thead th:nth-child(2) {
+  width: 30%;
+}
+.schedule thead th:first-child {
+  width: 21%;
+}
+.schedule thead th:last-child {
+  width: 27%;
+}
+.lectures {
+  margin-top: 24px;
+}
+.lectures thead th:first-child {
+  width: 24%;
+}
+.lectures thead th:last-child {
+  width: 43%;
+}
+.course-table :is(td, th) {
+  text-wrap: balance;
+}
+.schedule .part th {
+  font:
+    500 21px/1.4 var(--font-serif),
+    Georgia,
+    serif;
+  padding: 22px 8px 12px;
+  color: var(--course);
+}
+.schedule .outline-session:not(:last-child) {
+  border-bottom: 1px dashed var(--line);
+}
+.schedule .outline-session + .outline-session small {
+  margin-top: 0;
+}
+.course-table :is(tbody, tr):target {
+  box-shadow: inset 3px 0 var(--course);
+  background: var(--tint);
+}
+@media (max-width: 680px) {
+  .course-main > div > * + section,
+  .course-outline section {
+    margin-top: 34px;
   }
   .outline-links {
-    gap: 12px 18px;
+    gap: 10px 18px;
+    justify-content: center;
   }
-  .outline-session {
-    grid-template-columns: 95px minmax(0, 1fr);
-    column-gap: 12px;
+  .outline-notes > div {
+    grid-template-columns: 1fr;
   }
-  .outline-session > :nth-child(3) {
-    grid-column: 2;
+  .outline-notes dt {
+    padding: 9px 12px;
+  }
+  .outline-notes dd {
+    padding: 12px 4px 18px;
+  }
+  .course-table :is(th, td) {
+    padding: 10px 5px;
+  }
+  .course-main .grades {
     font-size: 13px;
+  }
+  .course-main .grades thead th {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .course-table .weight {
+    font-size: 20px;
+  }
+  .course-outline .course-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .course-outline .course-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 6px 0;
+    align-items: center;
+  }
+  .course-outline .course-table tbody {
+    display: block;
+  }
+  .course-outline .course-table {
+    display: block;
+    border-top: 1px solid var(--rule);
+  }
+  .course-outline .course-table tbody tr:not(.outline-session) > :last-child {
+    grid-column: 1/-1;
+    text-align: center;
+    padding-top: 0;
+  }
+  .course-outline .grades tbody tr {
+    grid-template-columns: 2fr 1fr;
+  }
+  .course-outline .schedule .outline-session {
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .course-outline .schedule .outline-session th {
+    grid-row: 1/3;
+  }
+  .course-outline .schedule .outline-session td {
+    grid-column: 2;
+    text-align: left;
+  }
+  .course-outline .schedule .outline-session td:nth-child(3) {
+    padding-top: 0;
+    color: var(--course);
+    font-size: 13px;
+  }
+  .course-outline .quiz-plan tbody tr {
+    grid-template-columns: 1fr 2fr;
   }
 }
 .subjects a.open-week {
@@ -681,17 +899,34 @@
   overflow: visible;
 }
 .deadline {
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
 }
-.subjects .deadline a {
-  display: block;
-  width: fit-content;
+.subjects .deadline > a {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  align-items: center;
   font-size: 15px;
+}
+.deadline time {
+  grid-row: 1/3;
+  font-weight: 700;
+  color: var(--course);
+  border-right: 1px solid var(--rule);
+  line-height: 1.4;
+}
+.deadline time small {
+  display: block;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.deadline em {
+  font-style: normal;
+  color: #884414;
 }
 .deadline a[aria-current] strong,
 .deadline a:hover strong {
-  color: var(--ink);
+  color: var(--course);
 }
 .deadline span,
 .deadline p {
@@ -700,6 +935,9 @@
   color: var(--secondary);
   margin-top: 3px;
   font-weight: 450;
+}
+.deadline p {
+  color: #884414;
 }
 .subjects .deadline p a {
   font-size: 13px;

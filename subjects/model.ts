@@ -103,6 +103,8 @@ export const assessmentSchema = z.object({
   weeks: z.array(id),
   due: date.optional(),
   weight: z.number().min(0).max(100).optional(),
+  weightNote: text.optional(),
+  scheduleLabel: text.optional(),
   note: text.optional(),
   timing: z
     .discriminatedUnion("kind", [
@@ -152,6 +154,9 @@ const outlineSchema = z.object({
   textbook: text,
   policies: z.array(note),
   support: z.array(note),
+  lectures: z
+    .array(z.object({ section: text, room: text, time: text, name: text, email: z.email() }))
+    .optional(),
 });
 export const courseSchema = z.object({
   id,

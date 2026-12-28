@@ -5,7 +5,7 @@ import { Icon } from "../../components/glyph";
 import { ScrollRail } from "../../components/scroll-rail";
 import winter from "../../../subjects/winter-2027.json";
 import { LessonBody } from "../lesson";
-import { assessmentDate, CourseOutline } from "../outline";
+import { assessmentDate, CourseOutline, Grading } from "../outline";
 import { readerSample } from "../../../subjects/reader-sample";
 import {
   currentWeek,
@@ -112,6 +112,7 @@ export default async function Subjects({ params, searchParams }: Props) {
     return (
       <main
         id="main-content"
+        data-color={c ? courses.indexOf(c) % 8 : undefined}
         className={"subjects " + (sources || reading ? "article-main" : "study-main")}
       >
         {(c || sources) && (
@@ -281,8 +282,9 @@ export default async function Subjects({ params, searchParams }: Props) {
   }
   if (path.length === 2) {
     const available = c.outline ? c.weeks.filter((w) => w.lesson) : c.weeks;
+    const featured = current ?? c.weeks.find((week) => week.start > today && !week.break);
     const past = available.filter((item) => item.end < today).reverse();
-    const future = available.filter((item) => item.start > today);
+    const future = available.filter((item) => item.start > today && item !== featured);
     const start = (a: Assessment) => a.timing?.start ?? a.due ?? "";
     const upcoming = c.assessments
       .filter(
@@ -291,73 +293,78 @@ export default async function Subjects({ params, searchParams }: Props) {
       .sort((a, b) => Date.parse(start(a)) - Date.parse(start(b)));
     return frame(
       <>
-        <header className="course-heading" data-color={courses.indexOf(c) % 8}>
-          <h1>
-            <i className="course-dot" />
-            {c.code}
-          </h1>
+        <header className="course-heading">
+          <h1>{c.code}</h1>
           <span>{c.name}</span>
         </header>
-        <div className="study-grid course-layout">
-          <div>
-            {selected && <div className="scope">{details(selected)}</div>}
-            {(!c.outline || current?.lesson) && (
-              <section className="current-week">
-                <h2>Current week</h2>
-                {current ? (
-                  <>
-                    <a className="open-week" href={weekLink(c, current.id)}>
-                      <strong>{current.label}</strong>
-                      <span>{range(current)}</span>
-                      <Icon name="back" />
-                      <span className="week-title">{current.title}</span>
+        <div className={"study-grid course-layout" + (c.outline ? " course-summary" : "")}>
+          <div className="course-main">
+            <section className="current-week">
+              <h2>Weekly lessons</h2>
+              {featured?.lesson ? (
+                <>
+                  <a className="open-week" href={weekLink(c, featured.id)}>
+                    <strong>{featured.label}</strong>
+                    <span>{range(featured)}</span>
+                    <Icon name="back" />
+                    <span className="week-title">{featured.title}</span>
+                  </a>
+                  <WeekLinks href={weekLink(c, featured.id)} />
+                </>
+              ) : c.outline && featured ? (
+                <div className="week-plan">
+                  <strong>
+                    {featured.label} · {range(featured)}
+                  </strong>
+                  <p>{featured.title}</p>
+                  {!featured.break && (
+                    <p className="fine">
+                      {available.length ? "Lesson not posted yet." : "No lessons posted yet."}
+                    </p>
+                  )}
+                  <a href={outlineLink(c, featured.id)}>View schedule and readings →</a>
+                </div>
+              ) : (
+                <p className="empty-week">No teaching week scheduled today.</p>
+              )}
+            </section>
+            <div>
+              {selected && <div className="scope">{details(selected)}</div>}
+              {!!past.length && (
+                <section id="past">
+                  <h2>Past weeks</h2>
+                  {past.map((item) => (
+                    <a href={weekLink(c, item.id)} key={item.id}>
+                      <strong>{item.label}</strong>
+                      <span>{item.title}</span>
+                      <small>{range(item)}</small>
                     </a>
-                    {current.lesson && <WeekLinks href={weekLink(c, current.id)} />}
-                  </>
-                ) : (
-                  <p className="empty-week">No teaching week scheduled today.</p>
-                )}
-              </section>
-            )}
-            {c.outline && !available.length && (
-              <section className="course-intro">
-                <h2>Course overview</h2>
-                <p>{c.outline.summary}</p>
-                <p className="fine">
-                  {title} · {c.outline.instructor.name}
-                </p>
-                <h2>Weekly lessons</h2>
-                <p>
-                  No lessons posted yet.
-                  {c.weeks[0]?.start > today &&
-                    " First lectures · " +
-                      (c.weeks[0].sessions?.[0]?.dates ?? dateLabel(c.weeks[0].start))}
-                </p>
-                <a href={outlineLink(c, "schedule")}>View schedule and readings →</a>
-              </section>
-            )}
-            {!!past.length && (
-              <section id="past">
-                <h2>Past weeks</h2>
-                {past.map((item) => (
-                  <a href={weekLink(c, item.id)} key={item.id}>
-                    <strong>{item.label}</strong>
-                    <span>{item.title}</span>
-                    <small>{range(item)}</small>
-                  </a>
-                ))}
-              </section>
-            )}
-            {!!future.length && (
-              <details className="later-weeks">
-                <summary>Upcoming weeks</summary>
-                {future.map((item) => (
-                  <a key={item.id} href={weekLink(c, item.id)}>
-                    {item.label} · {item.title} · {range(item)}
-                  </a>
-                ))}
-              </details>
-            )}
+                  ))}
+                </section>
+              )}
+              {!!future.length && (
+                <details className="later-weeks">
+                  <summary>Upcoming weeks</summary>
+                  {future.map((item) => (
+                    <a key={item.id} href={weekLink(c, item.id)}>
+                      {item.label} · {item.title} · {range(item)}
+                    </a>
+                  ))}
+                </details>
+              )}
+              {c.outline && (
+                <>
+                  <Grading course={c} outlineHref={outlineLink(c)} />
+                  <section className="course-intro">
+                    <h2>Course overview</h2>
+                    <p>{c.outline.summary}</p>
+                    <p className="fine">
+                      {title} · <a href={outlineLink(c, "contacts")}>{c.outline.instructor.name}</a>
+                    </p>
+                  </section>
+                </>
+              )}
+            </div>
           </div>
           <aside id="course-info" className="course-info">
             <nav className="helpful-links" aria-labelledby="helpful">
@@ -378,8 +385,31 @@ export default async function Subjects({ params, searchParams }: Props) {
               {upcoming.map((a) => (
                 <div className="deadline" key={a.id}>
                   <a aria-current={a === selected ? "true" : undefined} href={assessmentLink(c, a)}>
+                    <time dateTime={start(a)}>
+                      {dateLabel(start(a))}
+                      <small>
+                        {a.timing?.kind === "window"
+                          ? "Window"
+                          : new Date(localDay(start(a)) + "T12:00Z").toLocaleDateString("en-CA", {
+                              weekday: "short",
+                              timeZone: "UTC",
+                            })}
+                      </small>
+                    </time>
                     <strong>{a.title}</strong>
-                    <span>{assessmentDate(a, true)}</span>
+                    <span>
+                      {a.timing?.kind === "window" ? (
+                        "Through " + dateLabel(a.timing.end) + " · Exact date TBD"
+                      ) : a.timing?.kind === "starts" ? (
+                        "Starts in class"
+                      ) : (
+                        <>
+                          {a.timing?.tentative && <em>Tentative · </em>}
+                          {timeLabel(start(a))}
+                          {a.timing?.kind === "test" && " – " + timeLabel(a.timing.end)}
+                        </>
+                      )}
+                    </span>
                   </a>
                   {a.conflict && a !== selected && (
                     <p>

@@ -100,6 +100,7 @@ try {
       const code = await page.locator("h1").innerText();
       assert.equal(code.toLowerCase().replace(" ", "-"), url.split("/").at(-1));
       const open = page.locator(".open-week");
+      assert.equal(await page.locator(".course-main h2").first().innerText(), "Weekly lessons");
       assert.equal(await open.locator("strong").innerText(), "Week 3");
       assert.equal(await open.getAttribute("href"), url + "/week-3");
       assert.deepEqual(

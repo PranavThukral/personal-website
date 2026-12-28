@@ -59,11 +59,31 @@ try {
         reducedMotion: "reduce",
       });
       page.setDefaultTimeout(5000);
+      async function checkCourseLayout() {
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator(".course-main h2").first().innerText(), "Weekly lessons");
+        assert.equal(
+          await page.locator(".course-main .week-plan a").getAttribute("href"),
+          new URL(page.url()).pathname + "/outline#week-1",
+        );
+        const lessons = await page.locator(".current-week h2").boundingBox();
+        const helpful = await page.locator("#helpful").boundingBox();
+        const grading = await page.locator("#grading h2").boundingBox();
+        const dates = await page.locator("#deadlines h2").boundingBox();
+        assert.ok(lessons.y < grading.y);
+        if (width === 1440) {
+          assert.ok(lessons.x + lessons.width <= helpful.x);
+          assert.ok(Math.abs(lessons.y - helpful.y) < 1);
+          assert.ok(Math.abs(grading.y - dates.y) < 1);
+        } else assert.ok(lessons.y < helpful.y);
+        assert.equal(await page.locator("#grading thead th").count(), 3);
+      }
       await page.goto(outline + "#schedule");
       await page.locator("#schedule").waitFor();
       assert.match(await page.locator("#schedule").innerText(), /Reading [Ww]eek/);
       await page.locator(".article-nav a").first().click();
       await page.waitForURL(course);
+      await checkCourseLayout();
       const links = page.locator(".helpful-links a");
       assert.equal(await links.first().innerText(), "Course outline");
       assert.ok(await page.locator('.helpful-links a[href^="https:"]').count());
@@ -83,6 +103,7 @@ try {
       await page.goto(root);
       await page.locator(".course-list a").filter({ hasText: "MATH 138" }).click();
       await page.waitForURL(math);
+      await checkCourseLayout();
       assert.equal(await page.locator(".sidebar,.goose,.open-week").count(), 0);
       assert.equal(await links.first().getAttribute("href"), new URL(mathOutline).pathname);
       assert.equal(await page.locator(".helpful-links a[href*='odyssey.uwaterloo.ca']").count(), 1);
@@ -92,7 +113,7 @@ try {
       );
       await links.first().click();
       await page.waitForURL(mathOutline);
-      assert.deepEqual(await page.locator("#grading h3 span").allTextContents(), [
+      assert.deepEqual(await page.locator("#grading .weight").allTextContents(), [
         "20%",
         "30%",
         "50%",
@@ -119,8 +140,9 @@ try {
       for (const [i, date] of dates.entries()) {
         const quiz = page.locator("#assessment-quiz-" + (i + 1));
         const text = await quiz.innerText();
-        assert.ok(text.includes("Tentative · Wednesday, " + date + " · 4:00"));
-        assert.match(text, /50 min.*\n+Expected/);
+        assert.ok(text.includes("Wednesday, " + date));
+        assert.match(text, /4:00.*50 min.*Tentative/);
+        assert.equal(await quiz.locator("th,td").count(), 3);
         assert.equal(await quiz.locator("a").getAttribute("href"), "#week-" + (i + 1));
       }
       await page.locator("#assessment-quiz-5 a").click();
